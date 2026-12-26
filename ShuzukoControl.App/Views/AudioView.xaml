@@ -5,12 +5,16 @@
         <StackPanel>
             <!-- Header -->
             <Grid Margin="0,0,0,18">
-                <StackPanel>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Margin="0,0,14,0">
                     <TextBlock Text="{DynamicResource AudioTitle}" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
                     <TextBlock x:Name="HeadsetSubText" Text="{DynamicResource AudioSub}"
-                               FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,3,0,0"/>
+                               FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,3,0,0"/>
                 </StackPanel>
-                <Button x:Name="RefreshAudioBtn" Content="{DynamicResource BtnRefreshAudio}"
+                <Button Grid.Column="1" x:Name="RefreshAudioBtn" Content="{DynamicResource BtnRefreshAudio}"
                         Style="{StaticResource GhostButtonStyle}" HorizontalAlignment="Right" VerticalAlignment="Center"
                         Click="RefreshAudio_Click"/>
             </Grid>
@@ -19,9 +23,13 @@
             <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16">
                 <StackPanel>
                     <Grid Margin="0,0,0,12">
-                        <TextBlock Text="{DynamicResource SecEarbudBat}" FontSize="15" FontWeight="SemiBold"
-                                   Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="ConnectionStatusText" Text="..." FontSize="12" FontWeight="SemiBold"
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{DynamicResource SecEarbudBat}" FontSize="15" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <TextBlock Grid.Column="1" x:Name="ConnectionStatusText" Text="..." FontSize="12" FontWeight="SemiBold"
                                    HorizontalAlignment="Right" VerticalAlignment="Center"/>
                     </Grid>
 
@@ -66,20 +74,19 @@
             <!-- Hardware 10-Band Equalizer -->
             <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16">
                 <StackPanel>
-                    <Grid Margin="0,0,0,12">
-                        <StackPanel>
-                            <TextBlock Text="{DynamicResource SecHeadsetEq}" FontSize="15" FontWeight="SemiBold"
-                                       Foreground="{DynamicResource TextPrimaryBrush}"/>
-                            <TextBlock Text="{DynamicResource EqDesc}" FontSize="11.5"
-                                       Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0"/>
-                        </StackPanel>
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                            <Button x:Name="BtnPresetGame" Content="{DynamicResource EqGame}" Style="{StaticResource GhostButtonStyle}" Margin="0,0,8,0" Click="PresetGame_Click"/>
-                            <Button x:Name="BtnPresetMusic" Content="{DynamicResource EqMusic}" Style="{StaticResource GhostButtonStyle}" Margin="0,0,8,0" Click="PresetMusic_Click"/>
-                            <Button x:Name="BtnPresetMovie" Content="{DynamicResource EqMovie}" Style="{StaticResource GhostButtonStyle}" Margin="0,0,8,0" Click="PresetMovie_Click"/>
-                            <Button x:Name="BtnPresetCustom" Content="{DynamicResource EqCustom}" Style="{StaticResource GhostButtonStyle}" Click="PresetCustom_Click"/>
-                        </StackPanel>
-                    </Grid>
+                    <StackPanel Margin="0,0,0,10">
+                        <TextBlock Text="{DynamicResource SecHeadsetEq}" FontSize="15" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        <TextBlock Text="{DynamicResource EqDesc}" FontSize="11.5"
+                                   Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                    </StackPanel>
+
+                    <WrapPanel Margin="0,0,0,12">
+                        <Button x:Name="BtnPresetGame" Content="{DynamicResource EqGame}" Style="{StaticResource GhostButtonStyle}" Margin="0,0,8,6" Click="PresetGame_Click"/>
+                        <Button x:Name="BtnPresetMusic" Content="{DynamicResource EqMusic}" Style="{StaticResource GhostButtonStyle}" Margin="0,0,8,6" Click="PresetMusic_Click"/>
+                        <Button x:Name="BtnPresetMovie" Content="{DynamicResource EqMovie}" Style="{StaticResource GhostButtonStyle}" Margin="0,0,8,6" Click="PresetMovie_Click"/>
+                        <Button x:Name="BtnPresetCustom" Content="{DynamicResource EqCustom}" Style="{StaticResource GhostButtonStyle}" Margin="0,0,0,6" Click="PresetCustom_Click"/>
+                    </WrapPanel>
 
                     <!-- 10-Band Vertical Sliders Container -->
                     <Border Style="{StaticResource InnerCardStyle}" Padding="14,16">
@@ -87,9 +94,13 @@
                     </Border>
 
                     <Grid Margin="0,12,0,0">
-                        <TextBlock x:Name="AudioActionStatusText" FontSize="12" Foreground="{DynamicResource StatusOkBrush}"
-                                   VerticalAlignment="Center"/>
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" x:Name="AudioActionStatusText" FontSize="12" Foreground="{DynamicResource StatusOkBrush}"
+                                   TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
                             <Button Content="{DynamicResource BtnEqFlat}" Style="{StaticResource GhostButtonStyle}" Margin="0,0,10,0" Click="EqFlat_Click"/>
                             <Button Content="{DynamicResource BtnEqApply}" Style="{StaticResource AccentButtonStyle}" Click="EqApply_Click"/>
                         </StackPanel>

@@ -6,13 +6,17 @@
         <StackPanel>
             <!-- Header -->
             <Grid Margin="0,0,0,16">
-                <StackPanel>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Margin="0,0,14,0">
                     <TextBlock Text="{DynamicResource RgbTitle}" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                    <TextBlock Text="{DynamicResource RgbSub}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,3,0,0"/>
+                    <TextBlock Text="{DynamicResource RgbSub}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,3,0,0"/>
                 </StackPanel>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                     <CheckBox x:Name="SyncAllCheckBox" Content="{DynamicResource ChkSyncAll}" FontWeight="SemiBold"
-                              Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="0,0,16,0"
+                              Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="0,0,14,0"
                               Checked="SyncAll_Changed" Unchecked="SyncAll_Changed"/>
                     <Button Content="{DynamicResource BtnApplyColor}" Style="{StaticResource AccentButtonStyle}" Click="ApplyRgb_Click"/>
                 </StackPanel>
