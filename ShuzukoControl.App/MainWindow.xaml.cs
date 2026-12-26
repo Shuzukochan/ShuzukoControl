@@ -128,8 +128,10 @@ public partial class MainWindow : Window
             Height = work.Height / dpi.DpiScaleY;
 
             RootWindowBorder.CornerRadius = new CornerRadius(0);
+            SidebarBorder.CornerRadius = new CornerRadius(0);
             MaximizeGlyph.Data = Geometry.Parse("M 0.5,2.5 L 7.5,2.5 L 7.5,9.5 L 0.5,9.5 Z M 2.5,2.5 L 2.5,0.5 L 9.5,0.5 L 9.5,7.5 L 7.5,7.5");
             _isCustomMaximized = true;
+            UpdateRootClip();
         }
         else
         {
@@ -139,9 +141,21 @@ public partial class MainWindow : Window
             Height = _restoreBounds.Height;
 
             RootWindowBorder.CornerRadius = new CornerRadius(16);
+            SidebarBorder.CornerRadius = new CornerRadius(15, 0, 0, 15);
             MaximizeGlyph.Data = Geometry.Parse("M 0.5,0.5 L 9.5,0.5 L 9.5,9.5 L 0.5,9.5 Z");
             _isCustomMaximized = false;
+            UpdateRootClip();
         }
+    }
+
+    private void RootContentGrid_SizeChanged(object sender, SizeChangedEventArgs e) => UpdateRootClip();
+
+    private void UpdateRootClip()
+    {
+        if (RootContentGrid == null || RootContentGrid.ActualWidth <= 0 || RootContentGrid.ActualHeight <= 0) return;
+        double r = _isCustomMaximized ? 0 : 15;
+        RootContentGrid.Clip = new RectangleGeometry(
+            new Rect(0, 0, RootContentGrid.ActualWidth, RootContentGrid.ActualHeight), r, r);
     }
 
     private void Close_Click(object sender, RoutedEventArgs e) => Close();

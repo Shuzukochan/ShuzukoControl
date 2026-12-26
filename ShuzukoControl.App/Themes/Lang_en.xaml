@@ -2,7 +2,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:sys="clr-namespace:System;assembly=mscorlib">
     <!-- Sidebar -->
-    <sys:String x:Key="BrandSub">Control Hub • NZXT • MSI • GPU</sys:String>
+    <sys:String x:Key="BrandSub">PC Control Hub</sys:String>
     <sys:String x:Key="NavDashboard">Dashboard</sys:String>
     <sys:String x:Key="NavCooling">Cooling &amp; Fans</sys:String>
     <sys:String x:Key="NavLighting">RGB Studio</sys:String>
@@ -89,11 +89,11 @@
     <sys:String x:Key="SetTitle">Settings</sys:String>
     <sys:String x:Key="SetSub">Customize appearance, language, battery alerts, and Windows startup</sys:String>
     <sys:String x:Key="SecTheme">Appearance Theme</sys:String>
-    <sys:String x:Key="ThemeDarkDesc">Minimalist dark obsidian inspired by NZXT CAM with electric violet &amp; cyan accents.</sys:String>
-    <sys:String x:Key="ThemeWhiteDesc">Crisp pearl white with Pink / Violet / Ice accents matching your White Case &amp; RTX 5060 Ti Ultra W.</sys:String>
+    <sys:String x:Key="ThemeDarkDesc">Sleek dark obsidian interface for low-light comfort.</sys:String>
+    <sys:String x:Key="ThemeWhiteDesc">Crisp pearl white theme with clean vibrant accents.</sys:String>
     <sys:String x:Key="SecLanguage">Display Language</sys:String>
-    <sys:String x:Key="LangViDesc">Full Vietnamese interface with zero mixed English labels.</sys:String>
-    <sys:String x:Key="LangEnDesc">Clean 100% English interface across all tabs and controls.</sys:String>
+    <sys:String x:Key="LangViDesc">Display the application in Vietnamese.</sys:String>
+    <sys:String x:Key="LangEnDesc">Display the application in English.</sys:String>
     <sys:String x:Key="BtnReconnect">Reconnect Hardware</sys:String>
     <sys:String x:Key="SecStartup">Startup &amp; System</sys:String>
     <sys:String x:Key="ChkTray">Minimize to System Tray when closing window</sys:String>
@@ -101,13 +101,13 @@
     <sys:String x:Key="BtnEnableAuto">Enable Start with Windows</sys:String>
     <sys:String x:Key="BtnDisableAuto">Remove Autostart</sys:String>
     <sys:String x:Key="SecBatteryAlert">Low Battery Charge Reminders (Mouse • Keyboard • Earbuds)</sys:String>
-    <sys:String x:Key="ChkBatteryAlert">Show Windows notification when Logitech G Pro, Xinmeng M75 Pro or Razer Hammerhead battery is low</sys:String>
+    <sys:String x:Key="ChkBatteryAlert">Send a Windows notification when a wireless device is running low</sys:String>
     <sys:String x:Key="LblBatteryThreshold">Notify when battery drops to:</sys:String>
     <sys:String x:Key="BtnTestAlert">Test Notification</sys:String>
 
     <!-- Razer Audio -->
     <sys:String x:Key="AudioTitle">Razer Hammerhead Audio</sys:String>
-    <sys:String x:Key="AudioSub">Razer Hammerhead V3 X HyperSpeed • Direct hardware control without Razer Synapse</sys:String>
+    <sys:String x:Key="AudioSub">Razer Hammerhead V3 X HyperSpeed • Battery, 10-Band EQ &amp; quick settings</sys:String>
     <sys:String x:Key="BtnRefreshAudio">Refresh Headset</sys:String>
     <sys:String x:Key="SecEarbudBat">Left &amp; Right Earbud Battery</sys:String>
     <sys:String x:Key="LblLeftEarbud">Left Earbud (L)</sys:String>

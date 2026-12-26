@@ -9,14 +9,15 @@
         Closing="Window_Closing">
     <Border x:Name="RootWindowBorder" Background="{DynamicResource BgCanvasBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}"
             BorderThickness="1" CornerRadius="16" ClipToBounds="True">
-        <Grid>
+        <Grid x:Name="RootContentGrid" SizeChanged="RootContentGrid_SizeChanged">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="232"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <!-- Clean Minimalist Left Sidebar (No Quick Theme clutter) -->
-            <Border Grid.Column="0" Background="{DynamicResource BgSidebarBrush}"
+            <!-- Clean Minimalist Left Sidebar -->
+            <Border x:Name="SidebarBorder" Grid.Column="0" Background="{DynamicResource BgSidebarBrush}"
+                    CornerRadius="15,0,0,15"
                     BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,1,0" Padding="16,20">
                 <Grid>
                     <Grid.RowDefinitions>

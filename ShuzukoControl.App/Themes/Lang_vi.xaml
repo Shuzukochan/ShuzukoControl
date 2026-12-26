@@ -2,7 +2,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:sys="clr-namespace:System;assembly=mscorlib">
     <!-- Sidebar -->
-    <sys:String x:Key="BrandSub">Trung tâm điều khiển • NZXT • MSI • GPU</sys:String>
+    <sys:String x:Key="BrandSub">Trung tâm điều khiển PC</sys:String>
     <sys:String x:Key="NavDashboard">Tổng quan</sys:String>
     <sys:String x:Key="NavCooling">Quạt &amp; Tản nhiệt</sys:String>
     <sys:String x:Key="NavLighting">Đèn LED RGB</sys:String>
@@ -89,11 +89,11 @@
     <sys:String x:Key="SetTitle">Cài đặt</sys:String>
     <sys:String x:Key="SetSub">Tùy chỉnh giao diện, ngôn ngữ, nhắc sạc pin và khởi động cùng Windows</sys:String>
     <sys:String x:Key="SecTheme">Giao diện ứng dụng</sys:String>
-    <sys:String x:Key="ThemeDarkDesc">Tối giản màu đen sang trọng theo phong cách NZXT CAM với điểm nhấn tím &amp; xanh cyan.</sys:String>
-    <sys:String x:Key="ThemeWhiteDesc">Trắng ngọc trai phối Hồng / Tím / Xanh băng khớp tông case trắng &amp; card RTX 5060 Ti Ultra W.</sys:String>
+    <sys:String x:Key="ThemeDarkDesc">Giao diện tối hiện đại, dịu mắt khi sử dụng ban đêm.</sys:String>
+    <sys:String x:Key="ThemeWhiteDesc">Giao diện sáng trắng ngọc trai, thanh lịch và hiện đại.</sys:String>
     <sys:String x:Key="SecLanguage">Ngôn ngữ hiển thị</sys:String>
-    <sys:String x:Key="LangViDesc">Toàn bộ giao diện bằng Tiếng Việt đồng nhất, không đan xen.</sys:String>
-    <sys:String x:Key="LangEnDesc">Clean 100% English interface across all tabs and controls.</sys:String>
+    <sys:String x:Key="LangViDesc">Hiển thị giao diện ứng dụng bằng Tiếng Việt.</sys:String>
+    <sys:String x:Key="LangEnDesc">Hiển thị giao diện ứng dụng bằng Tiếng Anh.</sys:String>
     <sys:String x:Key="BtnReconnect">Kết nối lại phần cứng</sys:String>
     <sys:String x:Key="SecStartup">Khởi động &amp; Hệ thống</sys:String>
     <sys:String x:Key="ChkTray">Thu gọn xuống khay hệ thống khi bấm dấu X</sys:String>
@@ -101,13 +101,13 @@
     <sys:String x:Key="BtnEnableAuto">Bật tự khởi động cùng Windows</sys:String>
     <sys:String x:Key="BtnDisableAuto">Tắt tự khởi động</sys:String>
     <sys:String x:Key="SecBatteryAlert">Thông báo nhắc sạc pin (Chuột • Bàn phím • Tai nghe)</sys:String>
-    <sys:String x:Key="ChkBatteryAlert">Bật thông báo Windows khi Logitech G Pro, Xinmeng M75 Pro hoặc Razer Hammerhead sắp hết pin</sys:String>
+    <sys:String x:Key="ChkBatteryAlert">Gửi thông báo Windows khi thiết bị không dây sắp hết pin</sys:String>
     <sys:String x:Key="LblBatteryThreshold">Nhắc sạc khi pin xuống dưới:</sys:String>
     <sys:String x:Key="BtnTestAlert">Thử thông báo</sys:String>
 
     <!-- Razer Audio -->
     <sys:String x:Key="AudioTitle">Tai nghe Razer Hammerhead</sys:String>
-    <sys:String x:Key="AudioSub">Razer Hammerhead V3 X HyperSpeed • Điều khiển phần cứng trực tiếp không cần Razer Synapse</sys:String>
+    <sys:String x:Key="AudioSub">Razer Hammerhead V3 X HyperSpeed • Pin, Equalizer 10 dải tần và cài đặt nhanh</sys:String>
     <sys:String x:Key="BtnRefreshAudio">Đọc lại tai nghe</sys:String>
     <sys:String x:Key="SecEarbudBat">Pin từng bên tai nghe</sys:String>
     <sys:String x:Key="LblLeftEarbud">Tai nghe Trái (L)</sys:String>
