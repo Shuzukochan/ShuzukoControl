@@ -71,6 +71,56 @@
                 </StackPanel>
             </Border>
 
+            <!-- Smart Audio Source Switcher (Windows + Discord) -->
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource SecAudioSwitch}" FontSize="15" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}"/>
+                    <TextBlock Text="{DynamicResource DescAudioSwitch}" FontSize="11.5"
+                               Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,3,0,12"/>
+
+                    <!-- Instant 1-Click Mode Switch -->
+                    <UniformGrid Columns="2" Margin="0,0,0,14">
+                        <Button x:Name="BtnAudioDesktop" Content="{DynamicResource BtnModeSpeakers}"
+                                Style="{StaticResource GhostButtonStyle}" Margin="0,0,8,0" Padding="14,10"
+                                Click="SwitchToDesktop_Click"/>
+                        <Button x:Name="BtnAudioHeadset" Content="{DynamicResource BtnModeHeadset}"
+                                Style="{StaticResource GhostButtonStyle}" Margin="4,0,0,0" Padding="14,10"
+                                Click="SwitchToHeadset_Click"/>
+                    </UniformGrid>
+
+                    <!-- Automatic Rules -->
+                    <CheckBox x:Name="AutoDockSwitchCheck" Content="{DynamicResource ChkAutoDockSwitch}"
+                              Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,10"
+                              Checked="AudioRouting_Changed" Unchecked="AudioRouting_Changed"/>
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,14">
+                        <CheckBox x:Name="AutoGameSwitchCheck" Content="{DynamicResource ChkAutoGameSwitch}"
+                                  Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="0,0,10,0"
+                                  Checked="AudioRouting_Changed" Unchecked="AudioRouting_Changed"/>
+                        <TextBox x:Name="GameProcessBox" Width="150" Text="cs2" Padding="8,4" FontSize="12"
+                                 LostFocus="GameProcessBox_LostFocus"/>
+                    </StackPanel>
+
+                    <!-- Desktop Speakers & External Mic Pickers -->
+                    <UniformGrid Columns="2" Margin="0,0,0,10">
+                        <StackPanel Margin="0,0,10,0">
+                            <TextBlock Text="{DynamicResource LblDesktopSpeaker}" FontSize="11.5"
+                                       Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,5"/>
+                            <ComboBox x:Name="DesktopSpeakerCombo" SelectionChanged="DesktopDevice_Changed"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource LblDesktopMic}" FontSize="11.5"
+                                       Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,5"/>
+                            <ComboBox x:Name="DesktopMicCombo" SelectionChanged="DesktopDevice_Changed"/>
+                        </StackPanel>
+                    </UniformGrid>
+
+                    <TextBlock Text="{DynamicResource TipDiscordDefault}" FontSize="11"
+                               Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+
             <!-- Hardware 10-Band Equalizer -->
             <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16">
                 <StackPanel>

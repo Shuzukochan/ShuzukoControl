@@ -30,8 +30,9 @@
   - Đẩy hình ảnh / GIF nền độ phân giải gốc **640×640** mượt mà không nhấp nháy qua WinUSB bulk.
   - **17+ giao diện mẫu** (bao gồm 5 phong cách **★ NZXT Pure** tối giản) kết hợp tùy chọn tự do **14 thông số sống** cho Ô 1 & Ô 2.
   - **Kéo-thả di chuyển & cuộn chuột phóng to/thu nhỏ** ảnh nền trực tiếp ngay trên khung xem trước hình tròn.
-- **🎧 Điều khiển Tai nghe Razer Hammerhead V3 X HyperSpeed (Không cần Razer Synapse)**:
-  - Hiển thị `% pin` riêng **Tai Trái (L) & Tai Phải (R)**, đồng bộ cảnh báo hết pin.
+- **🎧 Điều khiển Tai nghe Razer Hammerhead V3 X HyperSpeed & Chuyển nguồn âm thanh tự động**:
+  - Hiển thị `% pin` riêng **Tai Trái (L) & Tai Phải (R)** + nhận diện chính xác trạng thái **Đang đeo** hay **⚡ Đang sạc trong dock**.
+  - **Tự động chuyển âm thanh Windows & Discord** (cắm dock 24/7): lấy tai nghe ra khỏi dock → tự chuyển Loa + Mic sang Razer Hammerhead; cất lại vào dock → tự trả về Loa ngoài + Mic rời (kèm tùy chọn tự chuyển khi mở game như `cs2` và nút chuyển nhanh 1 chạm).
   - Chuyển nhanh EQ phần cứng (**Game / Music / Movie / Custom**) và chỉnh trực tiếp **10 cần Equalizer** lưu thẳng vào chip tai nghe.
   - Bật/tắt **Không làm phiền (DND)**, **Cảm ứng chạm (Touch Gestures)** và hẹn giờ **Tự động tắt tiết kiệm pin** (`5–60 phút`).
 - **🔋 Pin Chuột, Bàn phím & Tai nghe không dây + Nhắc sạc thông minh**:

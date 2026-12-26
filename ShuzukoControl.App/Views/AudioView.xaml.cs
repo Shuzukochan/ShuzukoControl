@@ -18,6 +18,7 @@ public partial class AudioView : System.Windows.Controls.UserControl
     private static readonly WpfBrush BrushOk = new SolidColorBrush(WpfColor.FromRgb(16, 185, 129));
     private static readonly WpfBrush BrushWarn = new SolidColorBrush(WpfColor.FromRgb(245, 158, 11));
     private static readonly WpfBrush BrushCritical = new SolidColorBrush(WpfColor.FromRgb(239, 68, 68));
+    private static readonly WpfBrush BrushCharging = new SolidColorBrush(WpfColor.FromRgb(56, 189, 248));
     private static readonly WpfBrush BrushOffline = new SolidColorBrush(WpfColor.FromRgb(148, 163, 184));
 
     public AudioView()
@@ -92,6 +93,7 @@ public partial class AudioView : System.Windows.Controls.UserControl
         RefreshAudioBtn.IsEnabled = false;
         try
         {
+            LoadAudioRoutingUi();
             var st = await Task.Run(() => App.Engine.RazerHeadset.ReadFullState());
             ApplyStateToUi(st);
         }
@@ -101,16 +103,135 @@ public partial class AudioView : System.Windows.Controls.UserControl
         }
     }
 
+    private void LoadAudioRoutingUi()
+    {
+        _suppress = true;
+        try
+        {
+            var cfg = App.Engine.Settings.AudioRouting;
+            App.Engine.AudioSwitcher.EnsureDefaultSelections(cfg);
+
+            var playbacks = App.Engine.AudioSwitcher.GetPlaybackDevices();
+            var captures = App.Engine.AudioSwitcher.GetCaptureDevices();
+
+            DesktopSpeakerCombo.ItemsSource = playbacks;
+            DesktopSpeakerCombo.SelectedItem = playbacks.FirstOrDefault(d => d.Id == cfg.DesktopPlaybackId)
+                                            ?? playbacks.FirstOrDefault();
+
+            DesktopMicCombo.ItemsSource = captures;
+            DesktopMicCombo.SelectedItem = captures.FirstOrDefault(d => d.Id == cfg.DesktopCaptureId)
+                                        ?? captures.FirstOrDefault();
+
+            AutoDockSwitchCheck.IsChecked = cfg.AutoSwitchOnRazerDock;
+            AutoGameSwitchCheck.IsChecked = cfg.AutoSwitchOnGame;
+            GameProcessBox.Text = cfg.GameProcessNames;
+
+            UpdateAudioModeButtons();
+        }
+        finally
+        {
+            _suppress = false;
+        }
+    }
+
+    public void UpdateLiveAudioStatus(bool usingHeadset, bool isDocked)
+    {
+        var accent = (Style)FindResource("AccentButtonStyle");
+        var ghost = (Style)FindResource("GhostButtonStyle");
+        BtnAudioHeadset.Style = usingHeadset ? accent : ghost;
+        BtnAudioDesktop.Style = !usingHeadset ? accent : ghost;
+
+        if (App.Engine.RazerHeadset.IsConnected)
+        {
+            bool vi = App.Engine.Settings.Language == AppLanguage.Vietnamese;
+            var st = App.Engine.RazerHeadset.LatestState;
+            string sn = string.IsNullOrWhiteSpace(st.SerialNumber) ? "" : $" • SN: {st.SerialNumber}";
+            if (isDocked)
+            {
+                ConnectionStatusText.Text = vi ? $"⚡ Đang sạc trong dock{sn}" : $"⚡ Charging in Dock{sn}";
+                ConnectionStatusText.Foreground = BrushCharging;
+            }
+            else
+            {
+                ConnectionStatusText.Text = vi ? $"● Đang đeo (2.4GHz){sn}" : $"● Active (2.4GHz){sn}";
+                ConnectionStatusText.Foreground = BrushOk;
+            }
+        }
+    }
+
+    private void UpdateAudioModeButtons()
+    {
+        bool usingHeadset = App.Engine.AudioSwitcher.IsCurrentlyUsingHeadset(App.Engine.Settings.AudioRouting);
+        var accent = (Style)FindResource("AccentButtonStyle");
+        var ghost = (Style)FindResource("GhostButtonStyle");
+        BtnAudioHeadset.Style = usingHeadset ? accent : ghost;
+        BtnAudioDesktop.Style = !usingHeadset ? accent : ghost;
+    }
+
+    private void SwitchToDesktop_Click(object sender, RoutedEventArgs e)
+    {
+        bool vi = App.Engine.Settings.Language == AppLanguage.Vietnamese;
+        bool ok = App.Engine.SwitchAudioToDesktop();
+        UpdateAudioModeButtons();
+        AudioActionStatusText.Text = ok
+            ? (vi ? "✓ Đã chuyển sang Loa ngoài + Mic rời" : "✓ Switched to Desktop Speakers + External Mic")
+            : (vi ? "Không chuyển được thiết bị âm thanh." : "Could not switch audio device.");
+    }
+
+    private void SwitchToHeadset_Click(object sender, RoutedEventArgs e)
+    {
+        bool vi = App.Engine.Settings.Language == AppLanguage.Vietnamese;
+        bool ok = App.Engine.SwitchAudioToHeadset();
+        UpdateAudioModeButtons();
+        AudioActionStatusText.Text = ok
+            ? (vi ? "✓ Đã chuyển sang Tai nghe + Mic Razer Hammerhead" : "✓ Switched to Razer Hammerhead Headset + Mic")
+            : (vi ? "Không tìm thấy tai nghe Razer trong Windows Audio." : "Razer headset audio endpoint not found.");
+    }
+
+    private void AudioRouting_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_suppress) return;
+        var cfg = App.Engine.Settings.AudioRouting;
+        cfg.AutoSwitchOnRazerDock = AutoDockSwitchCheck.IsChecked == true;
+        cfg.AutoSwitchOnGame = AutoGameSwitchCheck.IsChecked == true;
+        cfg.GameProcessNames = GameProcessBox.Text.Trim();
+        App.Engine.SaveSettings();
+    }
+
+    private void GameProcessBox_LostFocus(object sender, RoutedEventArgs e)
+    {
+        if (_suppress) return;
+        App.Engine.Settings.AudioRouting.GameProcessNames = GameProcessBox.Text.Trim();
+        App.Engine.SaveSettings();
+    }
+
+    private void DesktopDevice_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (_suppress) return;
+        var cfg = App.Engine.Settings.AudioRouting;
+        if (DesktopSpeakerCombo.SelectedItem is AudioEndpointInfo spk)
+            cfg.DesktopPlaybackId = spk.Id;
+        if (DesktopMicCombo.SelectedItem is AudioEndpointInfo mic)
+            cfg.DesktopCaptureId = mic.Id;
+        App.Engine.SaveSettings();
+    }
+
     private void ApplyStateToUi(RazerHeadsetState st)
     {
         _suppress = true;
         try
         {
             bool vi = App.Engine.Settings.Language == AppLanguage.Vietnamese;
-            if (st.IsConnected)
+            if (st.IsDocked)
             {
                 string sn = string.IsNullOrWhiteSpace(st.SerialNumber) ? "" : $" • SN: {st.SerialNumber}";
-                ConnectionStatusText.Text = vi ? $"● Đã kết nối{sn}" : $"● Connected{sn}";
+                ConnectionStatusText.Text = vi ? $"⚡ Đang sạc trong dock{sn}" : $"⚡ Charging in Dock{sn}";
+                ConnectionStatusText.Foreground = BrushCharging;
+            }
+            else if (st.IsConnected)
+            {
+                string sn = string.IsNullOrWhiteSpace(st.SerialNumber) ? "" : $" • SN: {st.SerialNumber}";
+                ConnectionStatusText.Text = vi ? $"● Đang đeo (2.4GHz){sn}" : $"● Active (2.4GHz){sn}";
                 ConnectionStatusText.Foreground = BrushOk;
             }
             else

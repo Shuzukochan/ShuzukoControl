@@ -81,6 +81,10 @@ public partial class DashboardView : System.Windows.Controls.UserControl
 
         UpdatePeripheralsCards(t.Peripherals, vi);
 
+        QuickAudioSwitchBtn.Content = t.UsingHeadsetAudio
+            ? (vi ? "🎧 Đang dùng: Tai nghe Razer" : "🎧 Active: Razer Headset")
+            : (vi ? "🔊 Đang dùng: Loa ngoài" : "🔊 Active: Speakers");
+
         // Filter out unplugged 0-RPM motherboard headers so Dashboard only shows real active fans & GPU
         FansItemsControl.ItemsSource = t.Fans
             .Where(f => !f.Id.StartsWith("mb_fan_") || f.Rpm > 0)
@@ -109,9 +113,11 @@ public partial class DashboardView : System.Windows.Controls.UserControl
             string detailSuffix = !string.IsNullOrWhiteSpace(p.DetailText)
                 ? $" • {p.DetailText}"
                 : (p.VoltageMv > 0 ? $" • {p.VoltageMv / 1000.0:0.00}V" : "");
-            string stateTag = p.IsFull
-                ? (vi ? "Pin đầy" : "Fully Charged")
-                : (p.IsCharging ? (vi ? "⚡ Đang sạc" : "⚡ Charging") : "");
+            string stateTag = p.ConnectionMode == "Docked / Charging"
+                ? ""
+                : (p.IsFull
+                    ? (vi ? "Pin đầy" : "Fully Charged")
+                    : (p.IsCharging ? (vi ? "⚡ Đang sạc" : "⚡ Charging") : ""));
 
             string subtitle = string.IsNullOrEmpty(stateTag)
                 ? $"{modeText}{detailSuffix}"
@@ -153,7 +159,8 @@ public partial class DashboardView : System.Windows.Controls.UserControl
             "2.4GHz Lightspeed" => vi ? "Không dây Lightspeed 2.4GHz" : "Lightspeed 2.4GHz Wireless",
             "2.4GHz Wireless" => vi ? "Không dây 2.4GHz Dongle" : "2.4GHz Wireless Dongle",
             "2.4GHz HyperSpeed" => vi ? "2.4GHz HyperSpeed" : "2.4GHz HyperSpeed",
-            "2.4GHz (In Case / Sleep)" => vi ? "Đang trong hộp sạc / Ngủ" : "In Case / Sleeping",
+            "Docked / Charging" => vi ? "⚡ Đang sạc trong dock" : "⚡ Charging in Dock",
+            "2.4GHz (In Case / Sleep)" => vi ? "Đang trong hộp sạc" : "In Charging Case",
             "2.4GHz (Sleep)" => vi ? "Đang ngủ (lưu mức pin gần nhất)" : "Sleeping (last known level)",
             "2.4GHz (Wake key to read)" => vi ? "Bấm 1 phím bất kỳ để đọc pin" : "Press any key to wake & read",
             "Offline" => vi ? "Chưa kết nối" : "Offline",
@@ -172,6 +179,12 @@ public partial class DashboardView : System.Windows.Controls.UserControl
         {
             RefreshBatteryBtn.IsEnabled = true;
         }
+    }
+
+    private void QuickAudioSwitch_Click(object sender, RoutedEventArgs e)
+    {
+        App.Engine.ToggleAudioOutput();
+        UpdateTelemetry(App.Engine.LatestTelemetry);
     }
 
     private void SetBadge(TextBlock tb, bool ok, string okText, string failText)

@@ -101,7 +101,7 @@ public sealed class RazerHeadsetController
             var dev = FindDevice();
             if (dev == null)
             {
-                _lastState = new RazerHeadsetState { IsConnected = false };
+                _lastState = new RazerHeadsetState { IsConnected = false, IsEarbudsActive = false };
                 return _lastState;
             }
 
@@ -109,28 +109,76 @@ public sealed class RazerHeadsetController
             {
                 using (stream)
                 {
-                    Transact(stream, 0x00, 0x00, 0x87); // wake/connect
+                    var (okConn, conn) = Transact(stream, 0x00, 0x00, 0x87);
+                    var (okMask, mask) = Transact(stream, 0x01, 0x18, 0x9A, 0x01);
+                    bool active = IsActiveFromRegisters(okConn, conn, okMask, mask);
+
+                    _lastState.IsConnected = true;
+                    _lastState.IsEarbudsActive = active;
+
                     var (okBat, bat) = Transact(stream, 0x00, 0x07, 0x80);
                     if (okBat && bat.Length >= 2)
                     {
                         int left = Math.Clamp((int)bat[0], 0, 100);
                         int right = Math.Clamp((int)bat[1], 0, 100);
-                        // Ignore 0/0 when dongle is plugged in but both earbuds are inside closed case
                         if (left > 0 || right > 0)
                         {
-                            _lastState.IsConnected = true;
                             _lastState.LeftBatteryPercent = left;
                             _lastState.RightBatteryPercent = right;
-                            return _lastState;
                         }
                     }
+                    return _lastState;
                 }
             }
 
-            // Dongle present but earbuds asleep/in case: keep last known % if any
             _lastState.IsConnected = true;
             return _lastState;
         }
+    }
+
+    /// <summary>
+    /// Ultra-fast dock/undock check (~90 ms) verified live on Razer Hammerhead V3 X (1532:0A64):
+    ///   - Wearing (Out of Dock): 00:87 = [01 05 00 00 01 05 00 00], 18:9A = [01 03 00]
+    ///   - Docked / Closed Lid:   00:87 = [00 00 00 00 00 00 00 00], 18:9A = [01 00 00]
+    /// </summary>
+    public (bool donglePresent, bool earbudsActive) CheckEarbudsActiveFast()
+    {
+        lock (_lock)
+        {
+            var dev = FindDevice();
+            if (dev == null)
+            {
+                _lastState.IsConnected = false;
+                _lastState.IsEarbudsActive = false;
+                return (false, false);
+            }
+
+            if (dev.TryOpen(out var stream))
+            {
+                using (stream)
+                {
+                    var (okConn, conn) = Transact(stream, 0x00, 0x00, 0x87);
+                    var (okMask, mask) = Transact(stream, 0x01, 0x18, 0x9A, 0x01);
+                    if (okConn || okMask)
+                    {
+                        bool active = IsActiveFromRegisters(okConn, conn, okMask, mask);
+                        _lastState.IsConnected = true;
+                        _lastState.IsEarbudsActive = active;
+                        return (true, active);
+                    }
+                }
+            }
+            return (_lastState.IsConnected, _lastState.IsEarbudsActive);
+        }
+    }
+
+    private static bool IsActiveFromRegisters(bool okConn, byte[] conn, bool okMask, byte[] mask)
+    {
+        if (okMask && mask.Length >= 2)
+            return mask[1] != 0; // Bit 0 = Left, Bit 1 = Right (0x03 = both out, 0x00 = both docked)
+        if (okConn && conn.Length >= 5)
+            return conn[0] != 0 || conn[4] != 0;
+        return false;
     }
 
     public RazerHeadsetState ReadFullState()
@@ -162,7 +210,9 @@ public sealed class RazerHeadsetController
             {
                 using (stream)
                 {
-                    Transact(stream, 0x00, 0x00, 0x87); // wake
+                    var (okConn, conn) = Transact(stream, 0x00, 0x00, 0x87); // wake
+                    var (okMask, mask) = Transact(stream, 0x01, 0x18, 0x9A, 0x01);
+                    st.IsEarbudsActive = IsActiveFromRegisters(okConn, conn, okMask, mask);
 
                     var (okSer, ser) = Transact(stream, 0x16, 0x00, 0x82);
                     if (okSer && ser.Length > 0)

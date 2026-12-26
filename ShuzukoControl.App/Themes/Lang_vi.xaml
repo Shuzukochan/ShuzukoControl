@@ -112,6 +112,15 @@
     <sys:String x:Key="SecEarbudBat">Pin từng bên tai nghe</sys:String>
     <sys:String x:Key="LblLeftEarbud">Tai nghe Trái (L)</sys:String>
     <sys:String x:Key="LblRightEarbud">Tai nghe Phải (R)</sys:String>
+    <sys:String x:Key="SecAudioSwitch">Chuyển nguồn âm thanh tự động (Windows &amp; Discord)</sys:String>
+    <sys:String x:Key="DescAudioSwitch">Cắm dock Razer 24/7 vào PC — tự động chuyển Loa/Mic khi bạn lấy tai nghe ra đeo hoặc cất lại vào dock sạc.</sys:String>
+    <sys:String x:Key="BtnModeSpeakers">🔊 Loa ngoài + Mic rời</sys:String>
+    <sys:String x:Key="BtnModeHeadset">🎧 Tai nghe + Mic Razer</sys:String>
+    <sys:String x:Key="ChkAutoDockSwitch">Tự động chuyển khi đeo / cất tai nghe Razer vào dock</sys:String>
+    <sys:String x:Key="ChkAutoGameSwitch">Tự chuyển sang Tai nghe Razer khi mở game:</sys:String>
+    <sys:String x:Key="LblDesktopSpeaker">Loa ngoài (chế độ thường)</sys:String>
+    <sys:String x:Key="LblDesktopMic">Micro rời (chế độ thường)</sys:String>
+    <sys:String x:Key="TipDiscordDefault">Mẹo: Đặt Input &amp; Output trong Discord là "Default" để Discord tự chuyển đồng bộ cùng Windows.</sys:String>
     <sys:String x:Key="SecHeadsetEq">Bộ chỉnh âm 10 dải tần (Hardware EQ)</sys:String>
     <sys:String x:Key="EqDesc">Chọn nhanh chế độ âm thanh hoặc kéo 10 thanh EQ và bấm Lưu để nạp thẳng vào chip tai nghe</sys:String>
     <sys:String x:Key="EqGame">Chơi Game</sys:String>

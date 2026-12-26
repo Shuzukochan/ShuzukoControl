@@ -48,4 +48,6 @@ public sealed class HardwareTelemetry
 
     public List<FanChannelTelemetry> Fans { get; set; } = new();
     public List<PeripheralBatteryInfo> Peripherals { get; set; } = new();
+    public bool UsingHeadsetAudio { get; set; }
+    public bool RazerEarbudsDocked { get; set; }
 }

@@ -54,6 +54,7 @@ public sealed class PeripheralBatteryService
             ? $"L {st.LeftBatteryPercent}% • R {st.RightBatteryPercent}%"
             : string.Empty;
 
+        bool docked = st.IsDocked;
         return new PeripheralBatteryInfo
         {
             Id = "razer_hammerhead_v3x",
@@ -61,12 +62,12 @@ public sealed class PeripheralBatteryService
             DeviceKind = "Headset",
             IsConnected = st.IsConnected,
             BatteryPercent = minBat,
-            IsCharging = false,
-            IsFull = minBat >= 100,
+            IsCharging = docked,
+            IsFull = !docked && minBat >= 100,
             DetailText = detail,
-            ConnectionMode = st.IsConnected
-                ? (minBat >= 0 ? "2.4GHz HyperSpeed" : "2.4GHz (In Case / Sleep)")
-                : "Offline",
+            ConnectionMode = !st.IsConnected
+                ? "Offline"
+                : (docked ? "Docked / Charging" : "2.4GHz HyperSpeed"),
             LastUpdated = minBat >= 0 ? DateTime.Now : DateTime.MinValue
         };
     }

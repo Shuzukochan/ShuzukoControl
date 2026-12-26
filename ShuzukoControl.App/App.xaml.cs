@@ -115,6 +115,9 @@ public partial class App : System.Windows.Application
         menu.Items.Add("Preset: Performance", null, (_, _) => Engine.ApplyPreset("Performance"));
         menu.Items.Add("Preset: Stealth (LED Off)", null, (_, _) => Engine.ApplyPreset("Stealth"));
         menu.Items.Add(new Forms.ToolStripSeparator());
+        menu.Items.Add("Audio: Speakers + External Mic", null, (_, _) => Engine.SwitchAudioToDesktop());
+        menu.Items.Add("Audio: Razer Hammerhead", null, (_, _) => Engine.SwitchAudioToHeadset());
+        menu.Items.Add(new Forms.ToolStripSeparator());
         menu.Items.Add("Exit Shuzuko Control", null, (_, _) => ExitCompletely());
 
         _trayIcon.ContextMenuStrip = menu;

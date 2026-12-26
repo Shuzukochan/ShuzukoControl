@@ -3,6 +3,10 @@ namespace ShuzukoControl.Core.Models;
 public sealed class RazerHeadsetState
 {
     public bool IsConnected { get; set; }
+    /// <summary>True when at least one earbud is out of the charging dock and active on 2.4GHz.</summary>
+    public bool IsEarbudsActive { get; set; }
+    /// <summary>True when USB dongle/dock is plugged in and both earbuds are tucked inside the dock charging.</summary>
+    public bool IsDocked => IsConnected && !IsEarbudsActive;
     public string Name { get; set; } = "Razer Hammerhead V3 X HyperSpeed";
     public string SerialNumber { get; set; } = string.Empty;
     public int LeftBatteryPercent { get; set; } = -1;

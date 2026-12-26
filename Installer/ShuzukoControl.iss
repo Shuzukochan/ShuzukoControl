@@ -2,7 +2,7 @@
 ; Self-contained Windows x64 installer with bundled PawnIO driver & Colorful GPU LED libraries.
 
 #define MyAppName "Shuzuko Control"
-#define MyAppVersion "1.1.2"
+#define MyAppVersion "1.2.0"
 #define MyAppPublisher "Shuzuko"
 #define MyAppExeName "ShuzukoControl.exe"
 

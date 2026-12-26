@@ -112,6 +112,15 @@
     <sys:String x:Key="SecEarbudBat">Left &amp; Right Earbud Battery</sys:String>
     <sys:String x:Key="LblLeftEarbud">Left Earbud (L)</sys:String>
     <sys:String x:Key="LblRightEarbud">Right Earbud (R)</sys:String>
+    <sys:String x:Key="SecAudioSwitch">Smart Audio Source Switcher (Windows &amp; Discord)</sys:String>
+    <sys:String x:Key="DescAudioSwitch">Keep the Razer dock plugged in 24/7 — automatically switches playback &amp; mic when you take earbuds out or put them back in the dock.</sys:String>
+    <sys:String x:Key="BtnModeSpeakers">🔊 Speakers + External Mic</sys:String>
+    <sys:String x:Key="BtnModeHeadset">🎧 Razer Headset + Mic</sys:String>
+    <sys:String x:Key="ChkAutoDockSwitch">Auto-switch when Razer earbuds leave / enter the dock</sys:String>
+    <sys:String x:Key="ChkAutoGameSwitch">Auto-switch to Razer Headset when game launches:</sys:String>
+    <sys:String x:Key="LblDesktopSpeaker">Desktop Speakers (Normal Mode)</sys:String>
+    <sys:String x:Key="LblDesktopMic">External Microphone (Normal Mode)</sys:String>
+    <sys:String x:Key="TipDiscordDefault">Tip: Set Input &amp; Output to "Default" in Discord so voice follows Windows automatically.</sys:String>
     <sys:String x:Key="SecHeadsetEq">Hardware 10-Band Equalizer</sys:String>
     <sys:String x:Key="EqDesc">Pick a built-in hardware preset or customize all 10 frequency bands directly on the earbuds</sys:String>
     <sys:String x:Key="EqGame">Game</sys:String>

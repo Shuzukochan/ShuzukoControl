@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Text.Json;
 using ShuzukoControl.Core.Models;
 using SkiaSharp;
@@ -20,6 +21,7 @@ public sealed class ShuzukoEngine : IDisposable
     public MsiMysticLightController MsiMystic { get; } = new();
     public ColorfulGpuController ColorfulGpu { get; } = new();
     public RazerHeadsetController RazerHeadset { get; } = new();
+    public WindowsAudioSwitcher AudioSwitcher { get; } = new();
     public PeripheralBatteryService Peripherals { get; }
 
     public AppSettings Settings { get; private set; } = new();
@@ -31,6 +33,9 @@ public sealed class ShuzukoEngine : IDisposable
 
     private List<PeripheralBatteryInfo> _cachedPeripherals = new();
     private DateTime _lastPeripheralPoll = DateTime.MinValue;
+    private DateTime _lastDockCheck = DateTime.MinValue;
+    private bool? _lastEarbudsActive;
+    private bool? _lastGameRunning;
     private readonly Dictionary<string, (DateTime LastNotified, bool SentCritical)> _batteryAlertHistory = new();
 
     private CancellationTokenSource? _cts;
@@ -263,8 +268,90 @@ public sealed class ShuzukoEngine : IDisposable
         }
     }
 
+    public bool SwitchAudioToHeadset()
+    {
+        bool ok = AudioSwitcher.SwitchToHeadset(Settings.AudioRouting);
+        LatestTelemetry.UsingHeadsetAudio = AudioSwitcher.IsCurrentlyUsingHeadset(Settings.AudioRouting);
+        return ok;
+    }
+
+    public bool SwitchAudioToDesktop()
+    {
+        bool ok = AudioSwitcher.SwitchToDesktop(Settings.AudioRouting);
+        LatestTelemetry.UsingHeadsetAudio = AudioSwitcher.IsCurrentlyUsingHeadset(Settings.AudioRouting);
+        return ok;
+    }
+
+    public bool ToggleAudioOutput()
+    {
+        return AudioSwitcher.IsCurrentlyUsingHeadset(Settings.AudioRouting)
+            ? SwitchAudioToDesktop()
+            : SwitchAudioToHeadset();
+    }
+
+    private void EvaluateSmartAudioSwitch()
+    {
+        if ((DateTime.Now - _lastDockCheck).TotalSeconds < 2)
+            return;
+        _lastDockCheck = DateTime.Now;
+
+        var cfg = Settings.AudioRouting;
+
+        // 1) Auto-switch on Razer Hammerhead dock / undock (24/7 plugged dock workflow!)
+        if (cfg.AutoSwitchOnRazerDock)
+        {
+            var (donglePresent, active) = RazerHeadset.CheckEarbudsActiveFast();
+            if (donglePresent)
+            {
+                if (_lastEarbudsActive == null)
+                {
+                    // On app startup, align Windows audio cleanly with actual earbud dock state
+                    _lastEarbudsActive = active;
+                    if (active) AudioSwitcher.SwitchToHeadset(cfg);
+                    else AudioSwitcher.SwitchToDesktop(cfg);
+                }
+                else if (active != _lastEarbudsActive.Value)
+                {
+                    _lastEarbudsActive = active;
+                    if (active)
+                        AudioSwitcher.SwitchToHeadset(cfg);
+                    else
+                        AudioSwitcher.SwitchToDesktop(cfg);
+
+                    // Trigger immediate peripheral card refresh so Docked/Active badge updates right away
+                    _lastPeripheralPoll = DateTime.MinValue;
+                }
+            }
+        }
+
+        // 2) Optional: auto-switch when target game (e.g., cs2) starts or exits
+        if (cfg.AutoSwitchOnGame && !string.IsNullOrWhiteSpace(cfg.GameProcessNames))
+        {
+            var names = cfg.GameProcessNames
+                .Split(new[] { ',', ';', ' ' }, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+            bool running = false;
+            foreach (var n in names)
+            {
+                string procName = n.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) ? n[..^4] : n;
+                if (Process.GetProcessesByName(procName).Length > 0)
+                {
+                    running = true;
+                    break;
+                }
+            }
+
+            if (_lastGameRunning != null && running != _lastGameRunning.Value)
+            {
+                if (running) AudioSwitcher.SwitchToHeadset(cfg);
+                else AudioSwitcher.SwitchToDesktop(cfg);
+            }
+            _lastGameRunning = running;
+        }
+    }
+
     public HardwareTelemetry CollectTelemetryOnce()
     {
+        EvaluateSmartAudioSwitch();
         PollPeripheralsIfDue();
 
         var t = new HardwareTelemetry
@@ -275,7 +362,9 @@ public sealed class ShuzukoEngine : IDisposable
             NzxtRgbConnected = NzxtRgb.IsConnected,
             MsiMysticConnected = MsiMystic.IsConnected,
             ColorfulRgbConnected = ColorfulGpu.IsConnected,
-            Peripherals = _cachedPeripherals.ToList()
+            Peripherals = _cachedPeripherals.ToList(),
+            UsingHeadsetAudio = AudioSwitcher.IsCurrentlyUsingHeadset(Settings.AudioRouting),
+            RazerEarbudsDocked = RazerHeadset.LatestState.IsDocked
         };
 
         Monitor.PopulateTelemetry(t);

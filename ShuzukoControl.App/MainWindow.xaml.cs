@@ -62,6 +62,7 @@ public partial class MainWindow : Window
             ((App)System.Windows.Application.Current).UpdateTrayTooltip(t);
 
             _dashboardView.UpdateTelemetry(t);
+            _audioView.UpdateLiveAudioStatus(t.UsingHeadsetAudio, t.RazerEarbudsDocked);
             if (App.Engine.Settings.FanChannels.Count != _lastFanChannelCount)
             {
                 _lastFanChannelCount = App.Engine.Settings.FanChannels.Count;

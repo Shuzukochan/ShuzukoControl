@@ -84,6 +84,7 @@ public sealed class AppSettings
     public bool AutoApplyOnStartup { get; set; } = true;
     public bool EnableBatteryAlerts { get; set; } = true;
     public int LowBatteryThreshold { get; set; } = 20; // Notify when <= 20% and not charging
+    public AudioRoutingConfig AudioRouting { get; set; } = new();
     public RgbProfileConfig Rgb { get; set; } = new();
     public KrakenLcdConfig KrakenLcd { get; set; } = new();
     public List<FanChannelConfig> FanChannels { get; set; } = new();

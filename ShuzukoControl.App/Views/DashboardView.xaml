@@ -92,15 +92,24 @@
                 </StackPanel>
             </Border>
 
-            <!-- Wireless Peripherals Battery (Logitech G Pro + Xinmeng M75 Pro) -->
+            <!-- Wireless Peripherals Battery (Logitech G Pro + Xinmeng M75 Pro + Razer Hammerhead) -->
             <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16">
                 <StackPanel>
                     <Grid Margin="0,0,0,12">
-                        <TextBlock Text="{DynamicResource SecPeripherals}" FontSize="15" FontWeight="SemiBold"
-                                   Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
-                        <Button x:Name="RefreshBatteryBtn" Content="{DynamicResource BtnRefreshBattery}"
-                                Style="{StaticResource GhostButtonStyle}" HorizontalAlignment="Right"
-                                Padding="12,5" FontSize="11" Click="RefreshBattery_Click"/>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{DynamicResource SecPeripherals}" FontSize="15" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button x:Name="QuickAudioSwitchBtn" Content="🔊 Loa ngoài"
+                                    Style="{StaticResource GhostButtonStyle}" Margin="0,0,8,0"
+                                    Padding="12,5" FontSize="11" Click="QuickAudioSwitch_Click"/>
+                            <Button x:Name="RefreshBatteryBtn" Content="{DynamicResource BtnRefreshBattery}"
+                                    Style="{StaticResource GhostButtonStyle}"
+                                    Padding="12,5" FontSize="11" Click="RefreshBattery_Click"/>
+                        </StackPanel>
                     </Grid>
                     <ItemsControl x:Name="PeripheralsItemsControl">
                         <ItemsControl.ItemsPanel>
