@@ -1,0 +1,218 @@
+<UserControl x:Class="ShuzukoControl.App.Views.CoolingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:ShuzukoControl.App.Controls">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="{DynamicResource CoolTitle}" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                <TextBlock Text="{DynamicResource CoolSub}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,3,0,0"/>
+            </StackPanel>
+            <Button Content="{DynamicResource BtnSaveConfig}" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Right" VerticalAlignment="Center"
+                    Click="SaveProfiles_Click"/>
+        </Grid>
+
+        <!-- 1-Click Whole-PC Cooling Presets -->
+        <UniformGrid Grid.Row="1" Columns="4" Margin="0,0,0,14">
+            <Border Style="{StaticResource CardStyle}" Padding="14,12" Margin="0,0,10,0" Cursor="Hand" MouseLeftButtonUp="WholeSilent_Click">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource PresetSilentTitle}" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                    <TextBlock Text="{DynamicResource PresetSilentDesc}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardStyle}" Padding="14,12" Margin="0,0,10,0" Cursor="Hand" MouseLeftButtonUp="WholeBalanced_Click">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource PresetBalancedTitle}" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}"/>
+                    <TextBlock Text="{DynamicResource PresetBalancedDesc}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardStyle}" Padding="14,12" Margin="0,0,10,0" Cursor="Hand" MouseLeftButtonUp="WholeGaming_Click">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource PresetGamingTitle}" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource AccentTertiaryBrush}"/>
+                    <TextBlock Text="{DynamicResource PresetGamingDesc}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardStyle}" Padding="14,12" Cursor="Hand" MouseLeftButtonUp="WholeAuto_Click">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource PresetAutoTitle}" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                    <TextBlock Text="{DynamicResource PresetAutoDesc}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <!-- Main Split: Left Live Fan List | Right Simple Control Panel -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="310"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left: Live Fan Channels with RPM & Duty -->
+            <Border Grid.Column="0" Style="{StaticResource CardStyle}" Margin="0,0,14,0" Padding="12">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="{DynamicResource SecFanList}" FontSize="13" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}" Margin="4,0,0,8"/>
+
+                    <ListBox x:Name="ChannelListBox" Grid.Row="1" Background="Transparent" BorderThickness="0"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             SelectionChanged="ChannelListBox_SelectionChanged">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                <Setter Property="Padding" Value="0"/>
+                                <Setter Property="Margin" Value="0,3"/>
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ListBoxItem">
+                                            <Border x:Name="Card" CornerRadius="10" Padding="11,9"
+                                                    Background="{DynamicResource BgCardAltBrush}"
+                                                    BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" Cursor="Hand">
+                                                <ContentPresenter/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="Card" Property="Background" Value="{DynamicResource BgHoverBrush}"/>
+                                                </Trigger>
+                                                <Trigger Property="IsSelected" Value="True">
+                                                    <Setter TargetName="Card" Property="BorderBrush" Value="{DynamicResource AccentPrimaryBrush}"/>
+                                                    <Setter TargetName="Card" Property="BorderThickness" Value="2"/>
+                                                    <Setter TargetName="Card" Property="Background" Value="{DynamicResource BgHoverBrush}"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="{Binding FriendlyName}" FontWeight="SemiBold" FontSize="13"
+                                                   Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="{Binding ModeLabel}" FontSize="11"
+                                                   Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding RpmText}" FontWeight="Bold" FontSize="13"
+                                                   Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Right"/>
+                                        <TextBlock Text="{Binding DutyText}" FontSize="11"
+                                                   Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Right"/>
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <CheckBox x:Name="ShowEmptyHeadersCheck" Grid.Row="2" Content="{DynamicResource ChkShowEmpty}"
+                              FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="4,8,0,0"
+                              Checked="FilterHeaders_Changed" Unchecked="FilterHeaders_Changed"/>
+                </Grid>
+            </Border>
+
+            <!-- Right: Clean Guided Control Panel -->
+            <Border Grid.Column="1" Style="{StaticResource CardStyle}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <!-- Live Status Banner -->
+                        <Border Style="{StaticResource InnerCardStyle}" Margin="0,0,0,14">
+                            <Grid>
+                                <StackPanel>
+                                    <TextBlock x:Name="SelectedChannelTitle" Text="Chọn một quạt bên trái" FontSize="17" FontWeight="Bold"
+                                               Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                    <TextBlock x:Name="SelectedChannelSummary" Text="Chọn chế độ điều khiển bên dưới" FontSize="12"
+                                               Foreground="{DynamicResource AccentSecondaryBrush}" Margin="0,3,0,0"/>
+                                </StackPanel>
+                                <Button x:Name="SyncGroupBtn" Content="Áp dụng cho cả nhóm" Style="{StaticResource GhostButtonStyle}"
+                                        HorizontalAlignment="Right" VerticalAlignment="Center" Padding="12,6" FontSize="12"
+                                        Visibility="Collapsed" Click="SyncGroup_Click"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Step 1: Big Visual Mode Toggle Buttons -->
+                        <TextBlock Text="{DynamicResource StepMode}" FontSize="12" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8"/>
+                        <UniformGrid Columns="3" Margin="0,0,0,16">
+                            <RadioButton x:Name="ModeAutoBtn" Content="{DynamicResource ModeAuto}" GroupName="FanModeGrp"
+                                         Style="{StaticResource NavButtonStyle}" Margin="0,0,8,0" Checked="ModeRadio_Checked"/>
+                            <RadioButton x:Name="ModeFixedBtn" Content="{DynamicResource ModeFixed}" GroupName="FanModeGrp"
+                                         Style="{StaticResource NavButtonStyle}" Margin="0,0,8,0" Checked="ModeRadio_Checked"/>
+                            <RadioButton x:Name="ModeCurveBtn" Content="{DynamicResource ModeCurve}" GroupName="FanModeGrp"
+                                         Style="{StaticResource NavButtonStyle}" Checked="ModeRadio_Checked"/>
+                        </UniformGrid>
+
+                        <!-- Mode A: Auto Info -->
+                        <Border x:Name="AutoInfoPanel" Style="{StaticResource InnerCardStyle}" Visibility="Collapsed">
+                            <TextBlock Text="{DynamicResource AutoInfoText}"
+                                       FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+                        </Border>
+
+                        <!-- Mode B: Big Easy Fixed Speed Slider -->
+                        <Border x:Name="FixedPanel" Style="{StaticResource InnerCardStyle}" Visibility="Collapsed">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,10">
+                                    <TextBlock Text="{DynamicResource FixedHeading}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                    <TextBlock x:Name="FixedDutyText" Text="50%" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" HorizontalAlignment="Right"/>
+                                </Grid>
+                                <Slider x:Name="FixedDutySlider" Minimum="0" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True"
+                                        ValueChanged="FixedDutySlider_ValueChanged" PreviewMouseLeftButtonUp="FixedSlider_MouseUp"/>
+                                <WrapPanel Margin="0,12,0,0">
+                                    <Button Content="30%" Tag="30" Style="{StaticResource GhostButtonStyle}" Margin="0,0,8,0" Click="QuickFixed_Click"/>
+                                    <Button Content="50%" Tag="50" Style="{StaticResource GhostButtonStyle}" Margin="0,0,8,0" Click="QuickFixed_Click"/>
+                                    <Button Content="75%" Tag="75" Style="{StaticResource GhostButtonStyle}" Margin="0,0,8,0" Click="QuickFixed_Click"/>
+                                    <Button Content="100%" Tag="100" Style="{StaticResource GhostButtonStyle}" Click="QuickFixed_Click"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Mode C: Temperature Curve -->
+                        <StackPanel x:Name="CurvePanel" Visibility="Collapsed">
+                            <Grid Margin="0,0,0,10">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource StepSource}" FontSize="12" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                                    <ComboBox x:Name="SourceCombo" Width="240" HorizontalAlignment="Left" SelectionChanged="SourceCombo_Changed">
+                                        <ComboBoxItem Content="CPU (i5-14400F)" Tag="Cpu"/>
+                                        <ComboBoxItem Content="GPU (RTX 5060 Ti)" Tag="Gpu"/>
+                                        <ComboBoxItem Content="Kraken Liquid (H2O)" Tag="Liquid"/>
+                                        <ComboBoxItem Content="Max(CPU, GPU)" Tag="MaxCpuGpu"/>
+                                    </ComboBox>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+                                    <Button Content="{DynamicResource BtnCurveQuiet}" Style="{StaticResource GhostButtonStyle}" Padding="10,6" FontSize="12" Margin="0,0,6,0" Click="QuietCurve_Click"/>
+                                    <Button Content="{DynamicResource BtnCurveBal}" Style="{StaticResource GhostButtonStyle}" Padding="10,6" FontSize="12" Margin="0,0,6,0" Click="BalancedCurve_Click"/>
+                                    <Button Content="{DynamicResource BtnCurveMax}" Style="{StaticResource GhostButtonStyle}" Padding="10,6" FontSize="12" Click="AggressiveCurve_Click"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <controls:FanCurveEditor x:Name="CurveEditor" Height="235"/>
+                            <TextBlock Text="{DynamicResource CurveTip}"
+                                       FontSize="11" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" Margin="2,8,0,0"/>
+                        </StackPanel>
+
+                        <TextBlock x:Name="ActionFeedbackText" FontSize="12" Foreground="{DynamicResource StatusOkBrush}" Margin="0,12,0,0"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

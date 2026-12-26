@@ -1,0 +1,18 @@
+<UserControl x:Class="ShuzukoControl.App.Controls.CircularGauge"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Width="148" Height="148">
+    <Grid>
+        <Ellipse Stroke="{DynamicResource BorderSubtleBrush}" StrokeThickness="10" Margin="8"/>
+        <Path x:Name="ArcPath" Stroke="{Binding AccentBrush, RelativeSource={RelativeSource AncestorType=UserControl}}"
+              StrokeThickness="10" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+            <TextBlock x:Name="LabelText" Text="CPU" FontSize="11" FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center"/>
+            <TextBlock x:Name="ValueText" Text="42°C" FontSize="26" FontWeight="Bold"
+                       Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center" Margin="0,2"/>
+            <TextBlock x:Name="SubText" Text="24% • 38W" FontSize="11"
+                       Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Center"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

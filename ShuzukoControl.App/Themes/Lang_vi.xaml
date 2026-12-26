@@ -1,0 +1,106 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <!-- Sidebar -->
+    <sys:String x:Key="BrandSub">Trung tâm điều khiển • NZXT • MSI • GPU</sys:String>
+    <sys:String x:Key="NavDashboard">Tổng quan</sys:String>
+    <sys:String x:Key="NavCooling">Quạt &amp; Tản nhiệt</sys:String>
+    <sys:String x:Key="NavLighting">Đèn LED RGB</sys:String>
+    <sys:String x:Key="NavKrakenLcd">Màn hình Kraken</sys:String>
+    <sys:String x:Key="NavSettings">Cài đặt</sys:String>
+
+    <!-- Dashboard -->
+    <sys:String x:Key="DashTitle">Bảng điều khiển Shuzuko</sys:String>
+    <sys:String x:Key="DashSub">Intel Core i5-14400F • MSI B760M • RTX 5060 Ti Ultra W • Kraken Elite 360</sys:String>
+    <sys:String x:Key="BtnSilent">Yên tĩnh</sys:String>
+    <sys:String x:Key="BtnBalanced">Cân bằng</sys:String>
+    <sys:String x:Key="BtnPerf">Hiệu năng</sys:String>
+    <sys:String x:Key="BtnLightsOff">Tắt đèn</sys:String>
+    <sys:String x:Key="CardLiquid">Nước tản nhiệt Kraken</sys:String>
+    <sys:String x:Key="CardRam">Bộ nhớ RAM</sys:String>
+    <sys:String x:Key="SecControllers">Bộ điều khiển phần cứng</sys:String>
+    <sys:String x:Key="CtrlKraken">NZXT Kraken Elite</sys:String>
+    <sys:String x:Key="CtrlNzxtRgb">NZXT RGB (3 quạt)</sys:String>
+    <sys:String x:Key="CtrlMsi">MSI Mystic Light (6 quạt)</sys:String>
+    <sys:String x:Key="CtrlGpu">Colorful RTX 5060 Ti</sys:String>
+    <sys:String x:Key="SecPeripherals">Pin thiết bị không dây (Chuột &amp; Bàn phím)</sys:String>
+    <sys:String x:Key="BtnRefreshBattery">Cập nhật pin</sys:String>
+    <sys:String x:Key="SecCoolingMatrix">Tốc độ quạt &amp; bơm đang hoạt động</sys:String>
+
+    <!-- Cooling -->
+    <sys:String x:Key="CoolTitle">Quạt &amp; Tản nhiệt</sys:String>
+    <sys:String x:Key="CoolSub">Chọn nhanh chế độ cho cả dàn máy hoặc bấm từng cụm quạt bên dưới để chỉnh riêng</sys:String>
+    <sys:String x:Key="BtnSaveConfig">Lưu cấu hình</sys:String>
+    <sys:String x:Key="PresetSilentTitle">Yên tĩnh</sys:String>
+    <sys:String x:Key="PresetSilentDesc">Êm ái làm việc, xem phim (quạt 25–45%)</sys:String>
+    <sys:String x:Key="PresetBalancedTitle">Cân bằng</sys:String>
+    <sys:String x:Key="PresetBalancedDesc">Khuyên dùng hàng ngày — mát &amp; êm</sys:String>
+    <sys:String x:Key="PresetGamingTitle">Chơi Game</sys:String>
+    <sys:String x:Key="PresetGamingDesc">Tăng tốc quạt sớm, giữ CPU/GPU siêu mát</sys:String>
+    <sys:String x:Key="PresetAutoTitle">Mặc định BIOS</sys:String>
+    <sys:String x:Key="PresetAutoDesc">Trả quạt main MSI &amp; GPU về tự động</sys:String>
+    <sys:String x:Key="SecFanList">Danh sách quạt &amp; bơm (RPM thực)</sys:String>
+    <sys:String x:Key="ChkShowEmpty">Hiện cả cổng main bỏ trống (0 RPM)</sys:String>
+    <sys:String x:Key="StepMode">1. Chọn cách điều khiển</sys:String>
+    <sys:String x:Key="ModeAuto">Tự động (BIOS)</sys:String>
+    <sys:String x:Key="ModeFixed">Tốc độ cố định (%)</sys:String>
+    <sys:String x:Key="ModeCurve">Tăng theo nhiệt độ</sys:String>
+    <sys:String x:Key="AutoInfoText">Quạt này đang chạy tự động hoàn toàn theo BIOS / Firmware gốc (ví dụ GPU tự dừng quạt khi dưới 50°C). Chọn 1 trong 2 chế độ bên trên nếu muốn tự kiểm soát.</sys:String>
+    <sys:String x:Key="FixedHeading">Kéo tốc độ mong muốn</sys:String>
+    <sys:String x:Key="StepSource">2. Quạt chạy theo cảm biến nhiệt nào?</sys:String>
+    <sys:String x:Key="BtnCurveQuiet">Đồ thị Êm</sys:String>
+    <sys:String x:Key="BtnCurveBal">Cân bằng</sys:String>
+    <sys:String x:Key="BtnCurveMax">Mát mạnh</sys:String>
+    <sys:String x:Key="CurveTip">Mẹo: Kéo các chấm tròn trên đồ thị — trục ngang là nhiệt độ (°C), trục dọc là tốc độ quạt (%). Vạch dọc màu xanh là nhiệt độ hiện tại.</sys:String>
+
+    <!-- Lighting -->
+    <sys:String x:Key="RgbTitle">Điều khiển đèn LED RGB</sys:String>
+    <sys:String x:Key="RgbSub">Chọn màu trực tiếp cho 3 quạt NZXT + 6 quạt vỏ case MSI + Card Colorful RTX 5060 Ti</sys:String>
+    <sys:String x:Key="ChkSyncAll">Đồng bộ tất cả thiết bị</sys:String>
+    <sys:String x:Key="BtnApplyColor">Áp dụng màu</sys:String>
+    <sys:String x:Key="ZoneNzxt">3 quạt NZXT</sys:String>
+    <sys:String x:Key="ZoneMsi">6 quạt Case MSI</sys:String>
+    <sys:String x:Key="ZoneGpu">Card RTX 5060 Ti</sys:String>
+    <sys:String x:Key="SecQuickColors">Màu chọn nhanh</sys:String>
+    <sys:String x:Key="LblBrightness">Độ sáng</sys:String>
+    <sys:String x:Key="LblMode">Chế độ đèn</sys:String>
+    <sys:String x:Key="BtnTurnOffLed">Tắt toàn bộ đèn</sys:String>
+
+    <!-- Kraken LCD -->
+    <sys:String x:Key="LcdTitle">Màn hình Kraken Elite 360</sys:String>
+    <sys:String x:Key="LcdSub">Tải ảnh / GIF nền, kéo &amp; lăn chuột trong vòng tròn để căn góc, ghép thông số tùy chọn</sys:String>
+    <sys:String x:Key="BtnPushLcd">Cập nhật lên màn hình</sys:String>
+    <sys:String x:Key="LcdPreviewHint">Xem trước 2.36" (Kéo = Di chuyển, Lăn chuột = Phóng to/nhỏ)</sys:String>
+    <sys:String x:Key="LblZoom">Thu phóng ảnh nền</sys:String>
+    <sys:String x:Key="BtnResetFit">Đưa ảnh về mặc định</sys:String>
+    <sys:String x:Key="SecBgMedia">1. Ảnh nền hoặc ảnh động GIF</sys:String>
+    <sys:String x:Key="BtnUploadMedia">Chọn ảnh / GIF...</sys:String>
+    <sys:String x:Key="BtnClearMedia">Xóa ảnh</sys:String>
+    <sys:String x:Key="LblDim">Làm tối ảnh nền (giúp chữ nổi rõ hơn)</sys:String>
+    <sys:String x:Key="SecLcdStyle">2. Kiểu hiển thị màn hình</sys:String>
+    <sys:String x:Key="LblSlot1">Thông số Ô 1 (Trái / Chính)</sys:String>
+    <sys:String x:Key="LblSlot2">Thông số Ô 2 (Phải / Phụ)</sys:String>
+    <sys:String x:Key="LblLcdBri">Độ sáng màn hình</sys:String>
+    <sys:String x:Key="LblRotation">Xoay góc màn hình</sys:String>
+    <sys:String x:Key="LblAccentColors">Tông màu chữ &amp; điểm nhấn</sys:String>
+
+    <!-- Settings -->
+    <sys:String x:Key="SetTitle">Cài đặt</sys:String>
+    <sys:String x:Key="SetSub">Tùy chỉnh giao diện, ngôn ngữ, nhắc sạc pin và khởi động cùng Windows</sys:String>
+    <sys:String x:Key="SecTheme">Giao diện ứng dụng</sys:String>
+    <sys:String x:Key="ThemeDarkDesc">Tối giản màu đen sang trọng theo phong cách NZXT CAM với điểm nhấn tím &amp; xanh cyan.</sys:String>
+    <sys:String x:Key="ThemeWhiteDesc">Trắng ngọc trai phối Hồng / Tím / Xanh băng khớp tông case trắng &amp; card RTX 5060 Ti Ultra W.</sys:String>
+    <sys:String x:Key="SecLanguage">Ngôn ngữ hiển thị</sys:String>
+    <sys:String x:Key="LangViDesc">Toàn bộ giao diện bằng Tiếng Việt đồng nhất, không đan xen.</sys:String>
+    <sys:String x:Key="LangEnDesc">Clean 100% English interface across all tabs and controls.</sys:String>
+    <sys:String x:Key="BtnReconnect">Kết nối lại phần cứng</sys:String>
+    <sys:String x:Key="SecStartup">Khởi động &amp; Hệ thống</sys:String>
+    <sys:String x:Key="ChkTray">Thu gọn xuống khay hệ thống khi bấm dấu X</sys:String>
+    <sys:String x:Key="ChkAutoApply">Tự động áp dụng màu LED &amp; màn hình Kraken khi mở app</sys:String>
+    <sys:String x:Key="BtnEnableAuto">Bật tự khởi động cùng Windows</sys:String>
+    <sys:String x:Key="BtnDisableAuto">Tắt tự khởi động</sys:String>
+    <sys:String x:Key="SecBatteryAlert">Thông báo nhắc sạc pin (Chuột &amp; Bàn phím)</sys:String>
+    <sys:String x:Key="ChkBatteryAlert">Bật thông báo Windows khi Logitech G Pro hoặc Xinmeng M75 Pro sắp hết pin</sys:String>
+    <sys:String x:Key="LblBatteryThreshold">Nhắc sạc khi pin xuống dưới:</sys:String>
+    <sys:String x:Key="BtnTestAlert">Thử thông báo</sys:String>
+</ResourceDictionary>

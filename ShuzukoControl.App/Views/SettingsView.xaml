@@ -1,0 +1,130 @@
+<UserControl x:Class="ShuzukoControl.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
+        <StackPanel>
+            <TextBlock Text="{DynamicResource SetTitle}" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+            <TextBlock Text="{DynamicResource SetSub}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,3,0,18"/>
+
+            <!-- Theme & Language Side-by-Side -->
+            <UniformGrid Columns="2" Margin="0,0,0,16">
+                <!-- Dual Theme Switcher -->
+                <Border Style="{StaticResource CardStyle}" Margin="0,0,10,0">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource SecTheme}" FontSize="15" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"/>
+                        <Border x:Name="DarkThemeCard" Style="{StaticResource InnerCardStyle}" Margin="0,0,0,10" Cursor="Hand"
+                                MouseLeftButtonUp="SelectCamDark_Click">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,6">
+                                    <TextBlock Text="CAM Dark" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                    <Border Width="42" Height="14" CornerRadius="7" HorizontalAlignment="Right">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                <GradientStop Color="#0C0E15" Offset="0"/>
+                                                <GradientStop Color="#8B5CF6" Offset="0.6"/>
+                                                <GradientStop Color="#06B6D4" Offset="1"/>
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                    </Border>
+                                </Grid>
+                                <TextBlock Text="{DynamicResource ThemeDarkDesc}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border x:Name="WhiteThemeCard" Style="{StaticResource InnerCardStyle}" Cursor="Hand"
+                                MouseLeftButtonUp="SelectUltraWhite_Click">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,6">
+                                    <TextBlock Text="Ultra White" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                    <Border Width="42" Height="14" CornerRadius="7" HorizontalAlignment="Right">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                <GradientStop Color="#FFFFFF" Offset="0"/>
+                                                <GradientStop Color="#EC4899" Offset="0.55"/>
+                                                <GradientStop Color="#8B5CF6" Offset="1"/>
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                    </Border>
+                                </Grid>
+                                <TextBlock Text="{DynamicResource ThemeWhiteDesc}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <!-- Bilingual Language Switcher (Tiếng Việt / English) -->
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource SecLanguage}" FontSize="15" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"/>
+                        <Border x:Name="LangViCard" Style="{StaticResource InnerCardStyle}" Margin="0,0,0,10" Cursor="Hand"
+                                MouseLeftButtonUp="SelectLangVi_Click">
+                            <StackPanel>
+                                <TextBlock Text="Tiếng Việt (VN)" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6"/>
+                                <TextBlock Text="{DynamicResource LangViDesc}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border x:Name="LangEnCard" Style="{StaticResource InnerCardStyle}" Cursor="Hand"
+                                MouseLeftButtonUp="SelectLangEn_Click">
+                            <StackPanel>
+                                <TextBlock Text="English (US)" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6"/>
+                                <TextBlock Text="{DynamicResource LangEnDesc}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- Low Battery Charge Reminders -->
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource SecBatteryAlert}" FontSize="15" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"/>
+                    <CheckBox x:Name="BatteryAlertCheck" Content="{DynamicResource ChkBatteryAlert}"
+                              Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"
+                              Checked="BatteryAlert_Changed" Unchecked="BatteryAlert_Changed"/>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="{DynamicResource LblBatteryThreshold}" FontSize="12.5"
+                                   Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <ComboBox x:Name="BatteryThresholdCombo" Width="110" Margin="0,0,12,0"
+                                  SelectionChanged="BatteryThreshold_Changed">
+                            <ComboBoxItem Content="10%" Tag="10"/>
+                            <ComboBoxItem Content="15%" Tag="15"/>
+                            <ComboBoxItem Content="20%" Tag="20"/>
+                            <ComboBoxItem Content="25%" Tag="25"/>
+                            <ComboBoxItem Content="30%" Tag="30"/>
+                        </ComboBox>
+                        <Button Content="{DynamicResource BtnTestAlert}" Style="{StaticResource GhostButtonStyle}"
+                                Click="TestBatteryAlert_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Startup, System Tray & Hardware Reconnect -->
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource SecStartup}" FontSize="15" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"/>
+                    <CheckBox x:Name="MinimizeTrayCheck" Content="{DynamicResource ChkTray}"
+                              Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,10"
+                              Checked="Pref_Changed" Unchecked="Pref_Changed"/>
+                    <CheckBox x:Name="AutoApplyCheck" Content="{DynamicResource ChkAutoApply}"
+                              Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,14"
+                              Checked="Pref_Changed" Unchecked="Pref_Changed"/>
+                    <WrapPanel>
+                        <Button Content="{DynamicResource BtnEnableAuto}" Style="{StaticResource AccentButtonStyle}"
+                                Margin="0,0,10,8" Click="EnableAutostart_Click"/>
+                        <Button Content="{DynamicResource BtnDisableAuto}" Style="{StaticResource GhostButtonStyle}"
+                                Margin="0,0,10,8" Click="DisableAutostart_Click"/>
+                        <Button Content="{DynamicResource BtnReconnect}" Style="{StaticResource GhostButtonStyle}"
+                                Margin="0,0,0,8" Click="Reconnect_Click"/>
+                    </WrapPanel>
+                    <TextBlock x:Name="SystemStatusText" FontSize="11.5" Foreground="{DynamicResource StatusOkBrush}"
+                               TextWrapping="Wrap" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,98 @@
+# Shuzuko Control
+
+<p align="center">
+  <img src="ShuzukoControl.App/Assets/logo.png" alt="Shuzuko Control Logo" width="128" />
+</p>
+
+<p align="center">
+  <strong>All-in-One Windows PC Hardware Control Hub — Replace NZXT CAM, MSI Center / Mystic Light &amp; Colorful iGameCenter in a single lightweight native app.</strong>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/.NET-8.0%20WPF-512BD4?style=flat-square&logo=dotnet" alt=".NET 8 WPF" />
+  <img src="https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-0078D6?style=flat-square&logo=windows" alt="Windows x64" />
+  <img src="https://img.shields.io/badge/Driver-Microsoft--Signed%20PawnIO-10B981?style=flat-square" alt="Signed PawnIO" />
+  <img src="https://img.shields.io/badge/License-MIT-8B5CF6?style=flat-square" alt="MIT License" />
+</p>
+
+---
+
+## ✨ Tính năng nổi bật / Key Features
+
+- **🖥️ Dashboard Tổng quan thời gian thực**: Theo dõi nhiệt độ & công suất **CPU**, **GPU**, **Nước tản nhiệt Kraken Elite**, **RAM**, tốc độ thực (**RPM**) của bơm & toàn bộ quạt đang kết nối (tự động ẩn các cổng main trống 0 RPM).
+- **🌀 Điều khiển Quạt & Tản nhiệt hợp nhất**:
+  - Chọn nhanh 1 chạm cho cả dàn máy: **Yên tĩnh (Silent)**, **Cân bằng (Balanced)**, **Chơi Game (Gaming)**, **Mặc định BIOS (Auto)**.
+  - Tùy chỉnh riêng từng cụm quạt (bơm Kraken, 3 quạt Rad NZXT, 6 quạt case MSI, 3 quạt GPU) bằng **tốc độ cố định** hoặc **đồ thị Fan Curve theo nhiệt độ** kéo-thả trực tiếp.
+- **🌈 RGB Studio (Đồng bộ 9 quạt + Card đồ họa)**:
+  - Bộ chọn màu trực quan **2D HSV kéo-thả** (kèm bảng màu nhanh & mã Hex).
+  - Đồng bộ tức thì **3 quạt NZXT F120 RGB Core** (`0x2A 0x04`), **6 quạt case trên MSI Mystic Light** (`Protocol185`), và **Colorful RTX 5060 Ti Ultra W** (nhúng sẵn thư viện `Bundled iGameAPI`, hoạt động **100% độc lập** sau khi gỡ iGameCenter).
+- **🖼️ Kraken Elite 360 LCD Studio (640×640 WinUSB)**:
+  - Đẩy hình ảnh / GIF nền độ phân giải gốc **640×640** mượt mà không nhấp nháy qua WinUSB bulk.
+  - **17+ giao diện mẫu** (bao gồm 5 phong cách **★ NZXT Pure** tối giản) kết hợp tùy chọn tự do **14 thông số sống** cho Ô 1 & Ô 2.
+  - **Kéo-thả di chuyển & cuộn chuột phóng to/thu nhỏ** ảnh nền trực tiếp ngay trên khung xem trước hình tròn.
+- **🔋 Pin Chuột & Bàn phím không dây + Nhắc sạc thông minh**:
+  - Đọc trực tiếp `% pin` thực tế của **Logitech G Pro Wireless** (cả USB có dây lẫn Lightspeed 2.4GHz qua HID++ 2.0) và **Xinmeng M75 Pro** (2.4GHz Dongle).
+  - Hiển thị trên Dashboard, thanh tiêu đề, System Tray và đẩy **thông báo Windows nhắc cắm sạc** khi pin xuống dưới ngưỡng tùy chỉnh (`10%–30%`).
+- **🎨 Song giao diện & Song ngữ 100%**:
+  - **CAM Dark** & **Ultra White** (tông trắng-hồng-tím khớp case trắng).
+  - Chuyển đổi sạch sẽ **Tiếng Việt / English**, không đan xen.
+- **🛡️ Sạch tuyệt đối với Windows Defender & Anti-Cheat**:
+  - Sử dụng `LibreHardwareMonitorLib 0.9.6` + driver **PawnIO được Microsoft ký số chính thức** (không dùng WinRing0).
+
+---
+
+## 🛠️ Cấu hình phần cứng được hỗ trợ gốc / Verified Hardware
+
+| Thành phần | Model thực tế | Giao thức điều khiển trong Shuzuko Control |
+|---|---|---|
+| **CPU** | Intel Core i5-14400F | LibreHardwareMonitor + Signed PawnIO |
+| **Mainboard** | MSI B760M GAMING PLUS WIFI DDR4 | USB HID `1462:7D99` (Mystic Light Protocol185) + Super I/O PWM |
+| **GPU** | Colorful iGame GeForce RTX 5060 Ti Ultra W OC 8GB-V | Bundled `iGameAPI` (EasyCalc / GCard — không cần cài iGameCenter) |
+| **AIO Cooler** | NZXT Kraken Elite 360 RGB White | USB `1E71:300C` (WinUSB Bulk 640×640 LCD + HID Pump/Fan/Liquid) |
+| **NZXT RGB Hub** | 3× NZXT F120 RGB Core | USB HID `1E71:2012` (3-channel 64-byte `0x2A 0x04`) |
+| **Case Fans** | 6× Jungle Leopard Interstellar V2 | MSI `SYS_FAN2` PWM + MSI Mystic Light ARGB |
+| **Mouse** | Logitech G Pro Wireless | USB HID++ 2.0 (`046D:C088` Wired / `046D:C539` Lightspeed) |
+| **Keyboard** | Xinmeng M75 Pro | USB 2.4GHz Dongle (`05AC:024F` 33-byte SONiX HID) |
+
+---
+
+## 📦 Tải về & Cài đặt / Download & Install
+
+1. Vào mục **[Releases](https://github.com/Shuzukochan/ShuzukoControl/releases/latest)** và tải file **`ShuzukoControl-Setup.exe`**.
+2. Chạy **`ShuzukoControl-Setup.exe`** → chọn **Next → Install**.
+   - Bộ cài đã đóng gói sẵn **.NET 8 Desktop Runtime**, driver **PawnIO** và thư viện **Colorful GPU LED** — chỉ cần chạy 1 file duy nhất!
+   - Có tùy chọn tạo Shortcut Desktop và **Tự khởi động cùng Windows**.
+3. Sau khi cài đặt xong, bạn có thể gỡ hoàn toàn **NZXT CAM**, **MSI Center** và **Colorful iGameCenter**.
+
+---
+
+## 🏗️ Tự build từ mã nguồn / Build from Source
+
+Yêu cầu: **.NET 8 SDK (Windows x64)** và **Inno Setup 6** (nếu muốn đóng gói file Setup).
+
+```powershell
+# 1. Build Release
+dotnet build ShuzukoControl.sln -c Release
+
+# 2. Publish bản độc lập win-x64
+dotnet publish ShuzukoControl.App\ShuzukoControl.App.csproj -c Release -r win-x64 --self-contained true -p:DebugType=None -p:DebugSymbols=false -o ShuzukoControl.App\bin\Publish\win-x64
+
+# 3. Đóng gói file cài đặt dist\ShuzukoControl-Setup.exe
+ISCC.exe Installer\ShuzukoControl.iss
+```
+
+---
+
+## 📁 Cấu trúc dự án / Project Structure
+
+```text
+ShuzukoControl/
+├── ShuzukoControl.Core/      # Drivers trực tiếp (Kraken WinUSB/HID, NZXT RGB, MSI HID, Colorful GPU, Pin chuột/phím)
+├── ShuzukoControl.App/       # Ứng dụng WPF (.NET 8), Themes (CAM Dark / Ultra White), Song ngữ VI/EN
+├── ShuzukoControl.Probe/     # Công cụ CLI chẩn đoán nhanh toàn bộ phần cứng
+└── Installer/                # Script Inno Setup đóng gói ShuzukoControl-Setup.exe
+```
+
+---
+
+<p align="center">Made with ❤️ for <strong>Shuzuko</strong>'s personal PC build.</p>

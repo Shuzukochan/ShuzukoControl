@@ -1,0 +1,20 @@
+# Build & publish outputs
+bin/
+obj/
+dist/
+*.user
+*.suo
+*.cache
+*.log
+
+# IDE & OS
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+*.lnk
+
+# Local test artifacts
+scratch/
+*.tmp

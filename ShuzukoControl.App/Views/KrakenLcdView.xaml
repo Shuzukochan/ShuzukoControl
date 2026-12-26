@@ -1,0 +1,203 @@
+<UserControl x:Class="ShuzukoControl.App.Views.KrakenLcdView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,14">
+            <StackPanel>
+                <TextBlock Text="{DynamicResource LcdTitle}" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                <TextBlock Text="{DynamicResource LcdSub}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,3,0,0"/>
+            </StackPanel>
+            <Button Content="{DynamicResource BtnPushLcd}" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Right" VerticalAlignment="Center"
+                    Click="PushToLcd_Click"/>
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="340"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Interactive Zoom & Drag-Pan Circular LCD Preview -->
+            <Border Grid.Column="0" Style="{StaticResource CardStyle}" Margin="0,0,16,0">
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock Text="{DynamicResource LcdPreviewHint}" FontSize="11" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" Margin="0,0,0,14"/>
+
+                    <Border Width="274" Height="274" CornerRadius="137" Background="#E8EBF3" Padding="14"
+                            BorderBrush="{DynamicResource AccentPrimaryBrush}" BorderThickness="2">
+                        <Border x:Name="PreviewSurface" Width="242" Height="242" CornerRadius="121" Background="#0B0D14"
+                                ClipToBounds="True" Cursor="SizeAll"
+                                MouseLeftButtonDown="Preview_MouseDown"
+                                MouseMove="Preview_MouseMove"
+                                MouseLeftButtonUp="Preview_MouseUp"
+                                MouseWheel="Preview_MouseWheel">
+                            <Image x:Name="LcdPreviewImage" Width="242" Height="242" Stretch="UniformToFill" IsHitTestVisible="False">
+                                <Image.Clip>
+                                    <EllipseGeometry Center="121,121" RadiusX="121" RadiusY="121"/>
+                                </Image.Clip>
+                            </Image>
+                        </Border>
+                    </Border>
+
+                    <!-- Zoom Slider + Reset Fit -->
+                    <Border Style="{StaticResource InnerCardStyle}" Width="284" Margin="0,14,0,0" Padding="10">
+                        <StackPanel>
+                            <Grid Margin="0,0,0,4">
+                                <TextBlock Text="{DynamicResource LblZoom}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                <TextBlock x:Name="ZoomValueText" Text="100%" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" HorizontalAlignment="Right"/>
+                            </Grid>
+                            <Slider x:Name="ZoomSlider" Minimum="0.5" Maximum="3.5" Value="1.0" SmallChange="0.05" LargeChange="0.2"
+                                    ValueChanged="ZoomSlider_Changed" PreviewMouseLeftButtonUp="ZoomSlider_MouseUp"/>
+                            <Button Content="{DynamicResource BtnResetFit}" Style="{StaticResource GhostButtonStyle}"
+                                    Padding="8,5" FontSize="11" Margin="0,6,0,0" Click="ResetTransform_Click"/>
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock x:Name="LcdConnectionStatus" Text="Kraken LCD: Checking..." FontSize="11"
+                               Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" Margin="0,12,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- LCD Studio Controls -->
+            <Border Grid.Column="1" Style="{StaticResource CardStyle}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <!-- 1. Background Image / GIF -->
+                        <Border Style="{StaticResource InnerCardStyle}" Margin="0,0,0,14">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource SecBgMedia}" FontSize="13" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="MediaPathBox" Grid.Column="0" IsReadOnly="True" Margin="0,0,8,0"/>
+                                    <Button Grid.Column="1" Content="{DynamicResource BtnUploadMedia}" Style="{StaticResource AccentButtonStyle}"
+                                            Padding="12,7" Margin="0,0,6,0" Click="BrowseMedia_Click"/>
+                                    <Button Grid.Column="2" Content="{DynamicResource BtnClearMedia}" Style="{StaticResource GhostButtonStyle}"
+                                            Padding="10,7" Click="ClearMedia_Click"/>
+                                </Grid>
+                                <Grid Margin="0,0,0,4">
+                                    <TextBlock Text="{DynamicResource LblDim}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                    <TextBlock x:Name="DimValueText" Text="30%" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" HorizontalAlignment="Right"/>
+                                </Grid>
+                                <Slider x:Name="DimSlider" Minimum="0" Maximum="80" Value="30" TickFrequency="5" IsSnapToTickEnabled="True"
+                                        ValueChanged="DimSlider_Changed" PreviewMouseLeftButtonUp="DimSlider_MouseUp"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- 2. 17 LCD Templates (5 Ultra-Clean Pure NZXT Styles + 12 Rich Templates) -->
+                        <TextBlock Text="{DynamicResource SecLcdStyle}" FontSize="12" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                        <ComboBox x:Name="LcdModeCombo" Margin="0,0,0,12" SelectionChanged="LcdMode_Changed">
+                            <ComboBoxItem Content="★ NZXT Pure Dual — 2 Big Numbers Side-by-Side (No Box)" Tag="PureDualHorizontal"/>
+                            <ComboBoxItem Content="★ NZXT Pure Single — 1 Giant Number (No Box)" Tag="PureSingleBig"/>
+                            <ComboBoxItem Content="★ NZXT Pure Stacked — 2 Numbers Top &amp; Bottom (No Box)" Tag="PureDualVertical"/>
+                            <ComboBoxItem Content="★ NZXT Pure Triple — 3 Clean Numbers (No Box)" Tag="PureTripleClean"/>
+                            <ComboBoxItem Content="★ NZXT Pure Bottom — Clean Text at Bottom (Open Portrait)" Tag="PureBottomClean"/>
+                            <ComboBoxItem Content="Dual Temps Classic — CPU + GPU + Arcs" Tag="DualInfographic"/>
+                            <ComboBoxItem Content="Split Dual Rings — Left CPU | Right GPU + Clock" Tag="SideBySideDual"/>
+                            <ComboBoxItem Content="Bottom Glass Pill — CPU • GPU • H2O" Tag="BottomPill"/>
+                            <ComboBoxItem Content="Top &amp; Bottom Pills — Open Center" Tag="TopBottomMinimal"/>
+                            <ComboBoxItem Content="Minimal Floating HUD — Thin Glow Rim + Temps" Tag="CornerHud"/>
+                            <ComboBoxItem Content="Cyberpunk Neon Ring — Segmented HUD + RPM" Tag="NeonCyberRing"/>
+                            <ComboBoxItem Content="Ultra White Pastel Card — White/Pink/Violet" Tag="UltraWhiteCard"/>
+                            <ComboBoxItem Content="Triple Telemetry — CPU + GPU + Liquid + Pump" Tag="TripleInfographic"/>
+                            <ComboBoxItem Content="Digital Clock + Thermals" Tag="ClockAndTemps"/>
+                            <ComboBoxItem Content="Analog Clock + CPU/GPU Badges" Tag="AnalogClockHud"/>
+                            <ComboBoxItem Content="Minimal Liquid Ring — Giant Liquid Temp" Tag="MinimalRing"/>
+                            <ComboBoxItem Content="Image / Animated GIF Only (No Text)" Tag="MediaOnly"/>
+                            <ComboBoxItem Content="Firmware Built-in Liquid Mode" Tag="LiquidNative"/>
+                        </ComboBox>
+
+                        <!-- Metric Slot 1 & Slot 2 Picker (for Pure Minimalist styles!) -->
+                        <UniformGrid Columns="2" Margin="0,0,0,14">
+                            <StackPanel Margin="0,0,10,0">
+                                <TextBlock Text="{DynamicResource LblSlot1}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,5"/>
+                                <ComboBox x:Name="Metric1Combo" SelectionChanged="Metric_Changed">
+                                    <ComboBoxItem Content="CPU Temp (°C)" Tag="CpuTemp"/>
+                                    <ComboBoxItem Content="GPU Temp (°C)" Tag="GpuTemp"/>
+                                    <ComboBoxItem Content="Liquid Temp (°C)" Tag="LiquidTemp"/>
+                                    <ComboBoxItem Content="CPU Load (%)" Tag="CpuLoad"/>
+                                    <ComboBoxItem Content="GPU Load (%)" Tag="GpuLoad"/>
+                                    <ComboBoxItem Content="CPU Power (W)" Tag="CpuPower"/>
+                                    <ComboBoxItem Content="GPU Power (W)" Tag="GpuPower"/>
+                                    <ComboBoxItem Content="CPU Clock (GHz)" Tag="CpuClock"/>
+                                    <ComboBoxItem Content="GPU Clock (MHz)" Tag="GpuClock"/>
+                                    <ComboBoxItem Content="GPU VRAM (GB)" Tag="GpuVram"/>
+                                    <ComboBoxItem Content="RAM Usage (%)" Tag="RamLoad"/>
+                                    <ComboBoxItem Content="Pump Speed (RPM)" Tag="PumpRpm"/>
+                                    <ComboBoxItem Content="Radiator Fan (RPM)" Tag="RadFanRpm"/>
+                                    <ComboBoxItem Content="Clock (HH:mm)" Tag="ClockTime"/>
+                                </ComboBox>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource LblSlot2}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,5"/>
+                                <ComboBox x:Name="Metric2Combo" SelectionChanged="Metric_Changed">
+                                    <ComboBoxItem Content="GPU Temp (°C)" Tag="GpuTemp"/>
+                                    <ComboBoxItem Content="CPU Temp (°C)" Tag="CpuTemp"/>
+                                    <ComboBoxItem Content="Liquid Temp (°C)" Tag="LiquidTemp"/>
+                                    <ComboBoxItem Content="GPU Load (%)" Tag="GpuLoad"/>
+                                    <ComboBoxItem Content="CPU Load (%)" Tag="CpuLoad"/>
+                                    <ComboBoxItem Content="GPU Power (W)" Tag="GpuPower"/>
+                                    <ComboBoxItem Content="CPU Power (W)" Tag="CpuPower"/>
+                                    <ComboBoxItem Content="GPU Clock (MHz)" Tag="GpuClock"/>
+                                    <ComboBoxItem Content="CPU Clock (GHz)" Tag="CpuClock"/>
+                                    <ComboBoxItem Content="GPU VRAM (GB)" Tag="GpuVram"/>
+                                    <ComboBoxItem Content="RAM Usage (%)" Tag="RamLoad"/>
+                                    <ComboBoxItem Content="Pump Speed (RPM)" Tag="PumpRpm"/>
+                                    <ComboBoxItem Content="Radiator Fan (RPM)" Tag="RadFanRpm"/>
+                                    <ComboBoxItem Content="Clock (HH:mm)" Tag="ClockTime"/>
+                                </ComboBox>
+                            </StackPanel>
+                        </UniformGrid>
+
+                        <!-- 3. Brightness & Rotation -->
+                        <UniformGrid Columns="2" Margin="0,0,0,14">
+                            <Border Style="{StaticResource InnerCardStyle}" Margin="0,0,10,0">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,6">
+                                        <TextBlock Text="{DynamicResource LblLcdBri}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                        <TextBlock x:Name="LcdBrightnessText" Text="75%" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" HorizontalAlignment="Right"/>
+                                    </Grid>
+                                    <Slider x:Name="LcdBrightnessSlider" Minimum="0" Maximum="100" Value="75" TickFrequency="5" IsSnapToTickEnabled="True"
+                                            ValueChanged="LcdBrightness_Changed" PreviewMouseLeftButtonUp="DimSlider_MouseUp"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource InnerCardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource LblRotation}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                                    <UniformGrid Columns="4">
+                                        <Button Content="0°" Tag="0" Style="{StaticResource GhostButtonStyle}" Padding="6,6" Margin="0,0,4,0" Click="Rotate_Click"/>
+                                        <Button Content="90°" Tag="90" Style="{StaticResource GhostButtonStyle}" Padding="6,6" Margin="0,0,4,0" Click="Rotate_Click"/>
+                                        <Button Content="180°" Tag="180" Style="{StaticResource GhostButtonStyle}" Padding="6,6" Margin="0,0,4,0" Click="Rotate_Click"/>
+                                        <Button Content="270°" Tag="270" Style="{StaticResource GhostButtonStyle}" Padding="6,6" Click="Rotate_Click"/>
+                                    </UniformGrid>
+                                </StackPanel>
+                            </Border>
+                        </UniformGrid>
+
+                        <!-- 4. Accent Color Presets -->
+                        <TextBlock Text="{DynamicResource LblAccentColors}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8"/>
+                        <WrapPanel>
+                            <Button Content="CAM Dark Violet" Tag="#0B0D14|#8B5CF6|#06B6D4|#F8FAFC" Style="{StaticResource GhostButtonStyle}" Margin="0,0,8,8" Click="LcdThemePreset_Click"/>
+                            <Button Content="Ultra White Pink" Tag="#FAF7FF|#EC4899|#7C3AED|#1E1B2E" Style="{StaticResource GhostButtonStyle}" Margin="0,0,8,8" Click="LcdThemePreset_Click"/>
+                            <Button Content="Midnight Pink" Tag="#0E0B16|#EC4899|#38BDF8|#FFFFFF" Style="{StaticResource GhostButtonStyle}" Margin="0,0,8,8" Click="LcdThemePreset_Click"/>
+                            <Button Content="Pure Ice" Tag="#07111A|#38BDF8|#A5F3FC|#F8FAFC" Style="{StaticResource GhostButtonStyle}" Margin="0,0,8,8" Click="LcdThemePreset_Click"/>
+                            <Button Content="Sakura Gold" Tag="#120B14|#F472B6|#FBBF24|#FFF7FB" Style="{StaticResource GhostButtonStyle}" Margin="0,0,8,8" Click="LcdThemePreset_Click"/>
+                            <Button Content="Emerald Matrix" Tag="#06120E|#10B981|#34D399|#ECFDF5" Style="{StaticResource GhostButtonStyle}" Margin="0,0,8,8" Click="LcdThemePreset_Click"/>
+                        </WrapPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

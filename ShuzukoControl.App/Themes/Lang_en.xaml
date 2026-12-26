@@ -1,0 +1,106 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <!-- Sidebar -->
+    <sys:String x:Key="BrandSub">Control Hub • NZXT • MSI • GPU</sys:String>
+    <sys:String x:Key="NavDashboard">Dashboard</sys:String>
+    <sys:String x:Key="NavCooling">Cooling &amp; Fans</sys:String>
+    <sys:String x:Key="NavLighting">RGB Studio</sys:String>
+    <sys:String x:Key="NavKrakenLcd">Kraken LCD</sys:String>
+    <sys:String x:Key="NavSettings">Settings</sys:String>
+
+    <!-- Dashboard -->
+    <sys:String x:Key="DashTitle">Shuzuko's Rig Dashboard</sys:String>
+    <sys:String x:Key="DashSub">Intel Core i5-14400F • MSI B760M • RTX 5060 Ti Ultra W • Kraken Elite 360</sys:String>
+    <sys:String x:Key="BtnSilent">Silent</sys:String>
+    <sys:String x:Key="BtnBalanced">Balanced</sys:String>
+    <sys:String x:Key="BtnPerf">Performance</sys:String>
+    <sys:String x:Key="BtnLightsOff">Lights Off</sys:String>
+    <sys:String x:Key="CardLiquid">Kraken Elite Liquid</sys:String>
+    <sys:String x:Key="CardRam">System Memory</sys:String>
+    <sys:String x:Key="SecControllers">Hardware Controllers</sys:String>
+    <sys:String x:Key="CtrlKraken">NZXT Kraken Elite</sys:String>
+    <sys:String x:Key="CtrlNzxtRgb">NZXT RGB (3 Fans)</sys:String>
+    <sys:String x:Key="CtrlMsi">MSI Mystic Light (6 Fans)</sys:String>
+    <sys:String x:Key="CtrlGpu">Colorful RTX 5060 Ti</sys:String>
+    <sys:String x:Key="SecPeripherals">Wireless Peripherals Battery (Mouse &amp; Keyboard)</sys:String>
+    <sys:String x:Key="BtnRefreshBattery">Refresh Battery</sys:String>
+    <sys:String x:Key="SecCoolingMatrix">Active Cooling Channels</sys:String>
+
+    <!-- Cooling -->
+    <sys:String x:Key="CoolTitle">Cooling &amp; Fan Control</sys:String>
+    <sys:String x:Key="CoolSub">Choose a whole-PC preset below or click any fan group to customize individually</sys:String>
+    <sys:String x:Key="BtnSaveConfig">Save Profiles</sys:String>
+    <sys:String x:Key="PresetSilentTitle">Silent</sys:String>
+    <sys:String x:Key="PresetSilentDesc">Whisper-quiet for work &amp; movies (25–45%)</sys:String>
+    <sys:String x:Key="PresetBalancedTitle">Balanced</sys:String>
+    <sys:String x:Key="PresetBalancedDesc">Recommended daily balance — cool &amp; quiet</sys:String>
+    <sys:String x:Key="PresetGamingTitle">Gaming (Max Cool)</sys:String>
+    <sys:String x:Key="PresetGamingDesc">Ramps fans earlier for peak gaming thermals</sys:String>
+    <sys:String x:Key="PresetAutoTitle">BIOS Default (Auto)</sys:String>
+    <sys:String x:Key="PresetAutoDesc">Return MSI &amp; GPU fans to native auto control</sys:String>
+    <sys:String x:Key="SecFanList">Fans &amp; Pump (Live RPM)</sys:String>
+    <sys:String x:Key="ChkShowEmpty">Show unplugged motherboard headers (0 RPM)</sys:String>
+    <sys:String x:Key="StepMode">1. Control Mode</sys:String>
+    <sys:String x:Key="ModeAuto">Auto (BIOS)</sys:String>
+    <sys:String x:Key="ModeFixed">Fixed Speed (%)</sys:String>
+    <sys:String x:Key="ModeCurve">Temperature Curve</sys:String>
+    <sys:String x:Key="AutoInfoText">This fan is running automatically under native BIOS / Firmware control (e.g., GPU Zero-RPM below 50°C). Pick Fixed Speed or Temperature Curve above to take manual control.</sys:String>
+    <sys:String x:Key="FixedHeading">Target Fan / Pump Speed</sys:String>
+    <sys:String x:Key="StepSource">2. Temperature Sensor Source</sys:String>
+    <sys:String x:Key="BtnCurveQuiet">Quiet Curve</sys:String>
+    <sys:String x:Key="BtnCurveBal">Balanced</sys:String>
+    <sys:String x:Key="BtnCurveMax">Aggressive</sys:String>
+    <sys:String x:Key="CurveTip">Tip: Drag the circular points on the chart — horizontal axis is Temperature (°C), vertical axis is Fan Speed (%). The cyan vertical line shows live temperature.</sys:String>
+
+    <!-- Lighting -->
+    <sys:String x:Key="RgbTitle">RGB Lighting Studio</sys:String>
+    <sys:String x:Key="RgbSub">Pick any color visually for 3x NZXT Fans + 6x MSI Case Fans + Colorful RTX 5060 Ti Ultra W</sys:String>
+    <sys:String x:Key="ChkSyncAll">Sync All Devices</sys:String>
+    <sys:String x:Key="BtnApplyColor">Apply Color</sys:String>
+    <sys:String x:Key="ZoneNzxt">3x NZXT Fans</sys:String>
+    <sys:String x:Key="ZoneMsi">6x MSI Case Fans</sys:String>
+    <sys:String x:Key="ZoneGpu">RTX 5060 Ti GPU</sys:String>
+    <sys:String x:Key="SecQuickColors">Quick Colors</sys:String>
+    <sys:String x:Key="LblBrightness">Brightness</sys:String>
+    <sys:String x:Key="LblMode">Lighting Mode</sys:String>
+    <sys:String x:Key="BtnTurnOffLed">Turn Off All LEDs</sys:String>
+
+    <!-- Kraken LCD -->
+    <sys:String x:Key="LcdTitle">Kraken Elite 360 LCD Studio</sys:String>
+    <sys:String x:Key="LcdSub">Upload any Image or GIF, drag &amp; scroll inside the circular preview, and pick live metrics</sys:String>
+    <sys:String x:Key="BtnPushLcd">Push to Kraken LCD</sys:String>
+    <sys:String x:Key="LcdPreviewHint">2.36" Preview (Drag = Pan, Scroll = Zoom)</sys:String>
+    <sys:String x:Key="LblZoom">Background Zoom</sys:String>
+    <sys:String x:Key="BtnResetFit">Reset Zoom &amp; Center</sys:String>
+    <sys:String x:Key="SecBgMedia">1. Background Image or Animated GIF</sys:String>
+    <sys:String x:Key="BtnUploadMedia">Upload Image / GIF...</sys:String>
+    <sys:String x:Key="BtnClearMedia">Clear</sys:String>
+    <sys:String x:Key="LblDim">Background Dim (improves text contrast)</sys:String>
+    <sys:String x:Key="SecLcdStyle">2. LCD Layout Style</sys:String>
+    <sys:String x:Key="LblSlot1">Slot 1 Metric (Left / Main)</sys:String>
+    <sys:String x:Key="LblSlot2">Slot 2 Metric (Right / Secondary)</sys:String>
+    <sys:String x:Key="LblLcdBri">LCD Brightness</sys:String>
+    <sys:String x:Key="LblRotation">Screen Rotation</sys:String>
+    <sys:String x:Key="LblAccentColors">Overlay Accent Colors</sys:String>
+
+    <!-- Settings -->
+    <sys:String x:Key="SetTitle">Settings</sys:String>
+    <sys:String x:Key="SetSub">Customize appearance, language, battery alerts, and Windows startup</sys:String>
+    <sys:String x:Key="SecTheme">Appearance Theme</sys:String>
+    <sys:String x:Key="ThemeDarkDesc">Minimalist dark obsidian inspired by NZXT CAM with electric violet &amp; cyan accents.</sys:String>
+    <sys:String x:Key="ThemeWhiteDesc">Crisp pearl white with Pink / Violet / Ice accents matching your White Case &amp; RTX 5060 Ti Ultra W.</sys:String>
+    <sys:String x:Key="SecLanguage">Display Language</sys:String>
+    <sys:String x:Key="LangViDesc">Full Vietnamese interface with zero mixed English labels.</sys:String>
+    <sys:String x:Key="LangEnDesc">Clean 100% English interface across all tabs and controls.</sys:String>
+    <sys:String x:Key="BtnReconnect">Reconnect Hardware</sys:String>
+    <sys:String x:Key="SecStartup">Startup &amp; System</sys:String>
+    <sys:String x:Key="ChkTray">Minimize to System Tray when closing window</sys:String>
+    <sys:String x:Key="ChkAutoApply">Auto-apply RGB &amp; Kraken LCD profile on launch</sys:String>
+    <sys:String x:Key="BtnEnableAuto">Enable Start with Windows</sys:String>
+    <sys:String x:Key="BtnDisableAuto">Remove Autostart</sys:String>
+    <sys:String x:Key="SecBatteryAlert">Low Battery Charge Reminders (Mouse &amp; Keyboard)</sys:String>
+    <sys:String x:Key="ChkBatteryAlert">Show Windows notification when Logitech G Pro or Xinmeng M75 Pro battery is low</sys:String>
+    <sys:String x:Key="LblBatteryThreshold">Notify when battery drops to:</sys:String>
+    <sys:String x:Key="BtnTestAlert">Test Notification</sys:String>
+</ResourceDictionary>

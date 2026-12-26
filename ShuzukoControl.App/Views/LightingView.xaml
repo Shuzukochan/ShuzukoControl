@@ -1,0 +1,112 @@
+<UserControl x:Class="ShuzukoControl.App.Views.LightingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:ShuzukoControl.App.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
+        <StackPanel>
+            <!-- Header -->
+            <Grid Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource RgbTitle}" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                    <TextBlock Text="{DynamicResource RgbSub}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,3,0,0"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <CheckBox x:Name="SyncAllCheckBox" Content="{DynamicResource ChkSyncAll}" FontWeight="SemiBold"
+                              Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="0,0,16,0"
+                              Checked="SyncAll_Changed" Unchecked="SyncAll_Changed"/>
+                    <Button Content="{DynamicResource BtnApplyColor}" Style="{StaticResource AccentButtonStyle}" Click="ApplyRgb_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Zone Selector Tabs (when SyncAll is OFF) -->
+            <Border x:Name="ZoneSelectorBar" Style="{StaticResource CardStyle}" Padding="10" Margin="0,0,0,16">
+                <UniformGrid Columns="3">
+                    <RadioButton x:Name="ZoneNzxtBtn" Content="{DynamicResource ZoneNzxt}" IsChecked="True" Style="{StaticResource NavButtonStyle}" Checked="ZoneTab_Changed"/>
+                    <RadioButton x:Name="ZoneMsiBtn" Content="{DynamicResource ZoneMsi}" Style="{StaticResource NavButtonStyle}" Checked="ZoneTab_Changed"/>
+                    <RadioButton x:Name="ZoneGpuBtn" Content="{DynamicResource ZoneGpu}" Style="{StaticResource NavButtonStyle}" Checked="ZoneTab_Changed"/>
+                </UniformGrid>
+            </Border>
+
+            <!-- Main Visual Color Picker + Controls -->
+            <Grid Margin="0,0,0,14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.25*"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Left: Interactive 2D Visual Color Picker -->
+                <Border Grid.Column="0" Style="{StaticResource CardStyle}" Margin="0,0,14,0">
+                    <StackPanel>
+                        <TextBlock x:Name="ActiveZoneHeading" Text="Master Sync — All 9 Fans + RTX 5060 Ti"
+                                   FontSize="15" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"/>
+                        <controls:ColorPickerControl x:Name="VisualColorPicker"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Right: Quick Palette + Brightness + Mode -->
+                <Border Grid.Column="1" Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource SecQuickColors}" FontSize="14" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,10"/>
+                        <WrapPanel Margin="0,0,0,16">
+                            <Button Tag="#EC4899" ToolTip="Ultra Pink" Width="34" Height="34" Margin="0,0,8,8" Cursor="Hand" Click="QuickSwatch_Click">
+                                <Button.Template><ControlTemplate TargetType="Button"><Border CornerRadius="17" Background="#EC4899" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1.5"/></ControlTemplate></Button.Template>
+                            </Button>
+                            <Button Tag="#8B5CF6" ToolTip="NZXT Violet" Width="34" Height="34" Margin="0,0,8,8" Cursor="Hand" Click="QuickSwatch_Click">
+                                <Button.Template><ControlTemplate TargetType="Button"><Border CornerRadius="17" Background="#8B5CF6" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1.5"/></ControlTemplate></Button.Template>
+                            </Button>
+                            <Button Tag="#FFFFFF" ToolTip="Pure White" Width="34" Height="34" Margin="0,0,8,8" Cursor="Hand" Click="QuickSwatch_Click">
+                                <Button.Template><ControlTemplate TargetType="Button"><Border CornerRadius="17" Background="#FFFFFF" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1.5"/></ControlTemplate></Button.Template>
+                            </Button>
+                            <Button Tag="#38BDF8" ToolTip="Ice Blue" Width="34" Height="34" Margin="0,0,8,8" Cursor="Hand" Click="QuickSwatch_Click">
+                                <Button.Template><ControlTemplate TargetType="Button"><Border CornerRadius="17" Background="#38BDF8" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1.5"/></ControlTemplate></Button.Template>
+                            </Button>
+                            <Button Tag="#06B6D4" ToolTip="Cyber Cyan" Width="34" Height="34" Margin="0,0,8,8" Cursor="Hand" Click="QuickSwatch_Click">
+                                <Button.Template><ControlTemplate TargetType="Button"><Border CornerRadius="17" Background="#06B6D4" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1.5"/></ControlTemplate></Button.Template>
+                            </Button>
+                            <Button Tag="#F472B6" ToolTip="Sakura Pastel" Width="34" Height="34" Margin="0,0,8,8" Cursor="Hand" Click="QuickSwatch_Click">
+                                <Button.Template><ControlTemplate TargetType="Button"><Border CornerRadius="17" Background="#F472B6" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1.5"/></ControlTemplate></Button.Template>
+                            </Button>
+                            <Button Tag="#10B981" ToolTip="Emerald" Width="34" Height="34" Margin="0,0,8,8" Cursor="Hand" Click="QuickSwatch_Click">
+                                <Button.Template><ControlTemplate TargetType="Button"><Border CornerRadius="17" Background="#10B981" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1.5"/></ControlTemplate></Button.Template>
+                            </Button>
+                            <Button Tag="#F59E0B" ToolTip="Warm Amber" Width="34" Height="34" Margin="0,0,8,8" Cursor="Hand" Click="QuickSwatch_Click">
+                                <Button.Template><ControlTemplate TargetType="Button"><Border CornerRadius="17" Background="#F59E0B" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1.5"/></ControlTemplate></Button.Template>
+                            </Button>
+                            <Button Tag="#EF4444" ToolTip="Crimson Red" Width="34" Height="34" Margin="0,0,8,8" Cursor="Hand" Click="QuickSwatch_Click">
+                                <Button.Template><ControlTemplate TargetType="Button"><Border CornerRadius="17" Background="#EF4444" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1.5"/></ControlTemplate></Button.Template>
+                            </Button>
+                        </WrapPanel>
+
+                        <!-- Brightness -->
+                        <Border Style="{StaticResource InnerCardStyle}" Margin="0,0,0,14">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,6">
+                                    <TextBlock Text="{DynamicResource LblBrightness}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                    <TextBlock x:Name="BrightnessValueText" Text="90%" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" HorizontalAlignment="Right"/>
+                                </Grid>
+                                <Slider x:Name="BrightnessSlider" Minimum="0" Maximum="100" Value="90" TickFrequency="5" IsSnapToTickEnabled="True"
+                                        ValueChanged="Slider_Changed" PreviewMouseLeftButtonUp="BrightnessSlider_MouseUp"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Compact Mode selector (defaults to Static) -->
+                        <TextBlock Text="{DynamicResource LblMode}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                        <ComboBox x:Name="EffectCombo" Margin="0,0,0,12" SelectionChanged="RgbSetting_Changed">
+                            <ComboBoxItem Content="Static" Tag="Static"/>
+                            <ComboBoxItem Content="Breathing" Tag="Breathing"/>
+                            <ComboBoxItem Content="Color Cycle" Tag="ColorCycle"/>
+                            <ComboBoxItem Content="Rainbow Wave" Tag="RainbowWave"/>
+                            <ComboBoxItem Content="Off" Tag="Off"/>
+                        </ComboBox>
+
+                        <Button Content="{DynamicResource BtnTurnOffLed}" Style="{StaticResource GhostButtonStyle}" Click="AllOff_Click"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Live Status Message -->
+            <TextBlock x:Name="StatusText" Text="" FontSize="12" Foreground="{DynamicResource StatusOkBrush}"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

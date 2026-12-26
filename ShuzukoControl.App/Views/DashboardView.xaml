@@ -1,0 +1,195 @@
+<UserControl x:Class="ShuzukoControl.App.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:ShuzukoControl.App.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
+        <StackPanel>
+            <!-- Header + Quick Presets -->
+            <Grid Margin="0,0,0,18">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource DashTitle}" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                    <TextBlock x:Name="HardwareSummaryText" Text="{DynamicResource DashSub}"
+                               FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,3,0,0"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Button Content="{DynamicResource BtnSilent}" Style="{StaticResource GhostButtonStyle}" Margin="0,0,8,0" Click="PresetSilent_Click"/>
+                    <Button Content="{DynamicResource BtnBalanced}" Style="{StaticResource GhostButtonStyle}" Margin="0,0,8,0" Click="PresetBalanced_Click"/>
+                    <Button Content="{DynamicResource BtnPerf}" Style="{StaticResource AccentButtonStyle}" Margin="0,0,8,0" Click="PresetPerf_Click"/>
+                    <Button Content="{DynamicResource BtnLightsOff}" Style="{StaticResource GhostButtonStyle}" Click="PresetStealth_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Primary Thermal Gauges -->
+            <UniformGrid Columns="4" Margin="0,0,0,16">
+                <Border Style="{StaticResource CardStyle}" Margin="0,0,12,0">
+                    <StackPanel HorizontalAlignment="Center">
+                        <controls:CircularGauge x:Name="CpuGauge" AccentBrush="{DynamicResource AccentPrimaryBrush}"/>
+                        <TextBlock x:Name="CpuTitleText" Text="Intel Core i5-14400F" FontSize="12" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center" Margin="0,8,0,0" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardStyle}" Margin="0,0,12,0">
+                    <StackPanel HorizontalAlignment="Center">
+                        <controls:CircularGauge x:Name="GpuGauge" AccentBrush="{DynamicResource AccentTertiaryBrush}"/>
+                        <TextBlock x:Name="GpuTitleText" Text="RTX 5060 Ti Ultra W" FontSize="12" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center" Margin="0,8,0,0" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardStyle}" Margin="0,0,12,0">
+                    <StackPanel HorizontalAlignment="Center">
+                        <controls:CircularGauge x:Name="LiquidGauge" AccentBrush="{DynamicResource AccentSecondaryBrush}"/>
+                        <TextBlock Text="{DynamicResource CardLiquid}" FontSize="12" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel HorizontalAlignment="Center">
+                        <controls:CircularGauge x:Name="RamGauge" AccentBrush="{DynamicResource StatusOkBrush}"/>
+                        <TextBlock Text="{DynamicResource CardRam}" FontSize="12" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- Connected Hardware Controllers -->
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource SecControllers}" FontSize="15" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"/>
+                    <UniformGrid Columns="4">
+                        <Border Style="{StaticResource InnerCardStyle}" Margin="0,0,10,0">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource CtrlKraken}" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                <TextBlock x:Name="KrakenStatusBadge" Text="..." FontSize="12" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource InnerCardStyle}" Margin="0,0,10,0">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource CtrlNzxtRgb}" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                <TextBlock x:Name="NzxtRgbStatusBadge" Text="..." FontSize="12" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource InnerCardStyle}" Margin="0,0,10,0">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource CtrlMsi}" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                <TextBlock x:Name="MsiStatusBadge" Text="..." FontSize="12" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource InnerCardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource CtrlGpu}" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                <TextBlock x:Name="ColorfulStatusBadge" Text="..." FontSize="12" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+                </StackPanel>
+            </Border>
+
+            <!-- Wireless Peripherals Battery (Logitech G Pro + Xinmeng M75 Pro) -->
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16">
+                <StackPanel>
+                    <Grid Margin="0,0,0,12">
+                        <TextBlock Text="{DynamicResource SecPeripherals}" FontSize="15" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                        <Button x:Name="RefreshBatteryBtn" Content="{DynamicResource BtnRefreshBattery}"
+                                Style="{StaticResource GhostButtonStyle}" HorizontalAlignment="Right"
+                                Padding="12,5" FontSize="11" Click="RefreshBattery_Click"/>
+                    </Grid>
+                    <ItemsControl x:Name="PeripheralsItemsControl">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="2"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource InnerCardStyle}" Margin="0,0,10,0">
+                                    <StackPanel>
+                                        <Grid Margin="0,0,0,8">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Border Width="34" Height="34" CornerRadius="10" Margin="0,0,10,0"
+                                                        Background="{DynamicResource BgSurfaceBrush}"
+                                                        BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1">
+                                                    <Path Data="{Binding IconGeometry}" Fill="{Binding AccentBrush}"
+                                                          Width="16" Height="16" Stretch="Uniform"
+                                                          HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                                <StackPanel VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="13.5"
+                                                               Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                    <TextBlock Text="{Binding StatusSubtitle}" FontSize="11"
+                                                               Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0"/>
+                                                </StackPanel>
+                                            </StackPanel>
+
+                                            <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding PercentLabel}" FontSize="20" FontWeight="Bold"
+                                                           Foreground="{Binding AccentBrush}" HorizontalAlignment="Right"/>
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <ProgressBar Height="7" Minimum="0" Maximum="100" Value="{Binding ProgressValue}"
+                                                     Background="{DynamicResource BorderSubtleBrush}"
+                                                     Foreground="{Binding AccentBrush}" BorderThickness="0"/>
+
+                                        <Border Visibility="{Binding LowWarningVisibility}"
+                                                Background="#26EF4444" BorderBrush="#EF4444" BorderThickness="1"
+                                                CornerRadius="8" Padding="10,6" Margin="0,10,0,0">
+                                            <TextBlock Text="{Binding LowWarningText}" FontSize="11.5" FontWeight="SemiBold"
+                                                       Foreground="#F87171"/>
+                                        </Border>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- Live Cooling Matrix -->
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource SecCoolingMatrix}" FontSize="15" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"/>
+                    <ItemsControl x:Name="FansItemsControl">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="2"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource InnerCardStyle}" Margin="0,0,10,10">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        <Grid Grid.Row="0" Margin="0,0,0,8">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                <TextBlock Text="{Binding Source}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}"/>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Rpm, StringFormat={}{0} RPM}" FontWeight="Bold" FontSize="14"
+                                                           Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,10,0"/>
+                                                <TextBlock Text="{Binding DutyPercent, StringFormat={}{0:0}%}" FontWeight="SemiBold" FontSize="13"
+                                                           Foreground="{DynamicResource AccentPrimaryBrush}"/>
+                                            </StackPanel>
+                                        </Grid>
+                                        <ProgressBar Grid.Row="1" Height="6" Minimum="0" Maximum="100" Value="{Binding DutyPercent}"
+                                                     Background="{DynamicResource BorderSubtleBrush}"
+                                                     Foreground="{DynamicResource AccentPrimaryBrush}" BorderThickness="0"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
