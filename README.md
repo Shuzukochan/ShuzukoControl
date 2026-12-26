@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <strong>All-in-One Windows PC Hardware Control Hub — Replace NZXT CAM, MSI Center / Mystic Light &amp; Colorful iGameCenter in a single lightweight native app.</strong>
+  <strong>All-in-One Windows PC Hardware Control Hub — Replace NZXT CAM, MSI Center / Mystic Light, Colorful iGameCenter &amp; Razer Synapse in a single lightweight native app.</strong>
 </p>
 
 <p align="center">
@@ -30,8 +30,12 @@
   - Đẩy hình ảnh / GIF nền độ phân giải gốc **640×640** mượt mà không nhấp nháy qua WinUSB bulk.
   - **17+ giao diện mẫu** (bao gồm 5 phong cách **★ NZXT Pure** tối giản) kết hợp tùy chọn tự do **14 thông số sống** cho Ô 1 & Ô 2.
   - **Kéo-thả di chuyển & cuộn chuột phóng to/thu nhỏ** ảnh nền trực tiếp ngay trên khung xem trước hình tròn.
-- **🔋 Pin Chuột & Bàn phím không dây + Nhắc sạc thông minh**:
-  - Đọc trực tiếp `% pin` thực tế của **Logitech G Pro Wireless** (cả USB có dây lẫn Lightspeed 2.4GHz qua HID++ 2.0) và **Xinmeng M75 Pro** (2.4GHz Dongle).
+- **🎧 Điều khiển Tai nghe Razer Hammerhead V3 X HyperSpeed (Không cần Razer Synapse)**:
+  - Hiển thị `% pin` riêng **Tai Trái (L) & Tai Phải (R)**, đồng bộ cảnh báo hết pin.
+  - Chuyển nhanh EQ phần cứng (**Game / Music / Movie / Custom**) và chỉnh trực tiếp **10 cần Equalizer** lưu thẳng vào chip tai nghe.
+  - Bật/tắt **Không làm phiền (DND)**, **Cảm ứng chạm (Touch Gestures)** và hẹn giờ **Tự động tắt tiết kiệm pin** (`5–60 phút`).
+- **🔋 Pin Chuột, Bàn phím & Tai nghe không dây + Nhắc sạc thông minh**:
+  - Đọc trực tiếp `% pin` thực tế của **Logitech G Pro Wireless** (USB & Lightspeed 2.4GHz), **Xinmeng M75 Pro** (2.4GHz Dongle) và **Razer Hammerhead V3 X HyperSpeed** (L/R).
   - Hiển thị trên Dashboard, thanh tiêu đề, System Tray và đẩy **thông báo Windows nhắc cắm sạc** khi pin xuống dưới ngưỡng tùy chỉnh (`10%–30%`).
 - **🎨 Song giao diện & Song ngữ 100%**:
   - **CAM Dark** & **Ultra White** (tông trắng-hồng-tím khớp case trắng).
@@ -53,6 +57,7 @@
 | **Case Fans** | 6× Jungle Leopard Interstellar V2 | MSI `SYS_FAN2` PWM + MSI Mystic Light ARGB |
 | **Mouse** | Logitech G Pro Wireless | USB HID++ 2.0 (`046D:C088` Wired / `046D:C539` Lightspeed) |
 | **Keyboard** | Xinmeng M75 Pro | USB 2.4GHz Dongle (`05AC:024F` 33-byte SONiX HID) |
+| **Earbuds** | Razer Hammerhead V3 X HyperSpeed | USB HID `1532:0A64` (`protocol40` 64-byte Feature Report: L/R Battery, 10-Band EQ, DND, Gestures, Auto-Off) |
 
 ---
 

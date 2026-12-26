@@ -19,7 +19,8 @@ public sealed class ShuzukoEngine : IDisposable
     public NzxtRgbController NzxtRgb { get; } = new();
     public MsiMysticLightController MsiMystic { get; } = new();
     public ColorfulGpuController ColorfulGpu { get; } = new();
-    public PeripheralBatteryService Peripherals { get; } = new();
+    public RazerHeadsetController RazerHeadset { get; } = new();
+    public PeripheralBatteryService Peripherals { get; }
 
     public AppSettings Settings { get; private set; } = new();
     public HardwareTelemetry LatestTelemetry { get; private set; } = new();
@@ -39,6 +40,7 @@ public sealed class ShuzukoEngine : IDisposable
 
     public ShuzukoEngine()
     {
+        Peripherals = new PeripheralBatteryService(RazerHeadset);
         LoadSettings();
     }
 

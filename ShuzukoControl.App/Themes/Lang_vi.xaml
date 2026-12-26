@@ -7,6 +7,7 @@
     <sys:String x:Key="NavCooling">Quạt &amp; Tản nhiệt</sys:String>
     <sys:String x:Key="NavLighting">Đèn LED RGB</sys:String>
     <sys:String x:Key="NavKrakenLcd">Màn hình Kraken</sys:String>
+    <sys:String x:Key="NavAudio">Tai nghe Razer</sys:String>
     <sys:String x:Key="NavSettings">Cài đặt</sys:String>
 
     <!-- Dashboard -->
@@ -23,7 +24,7 @@
     <sys:String x:Key="CtrlNzxtRgb">NZXT RGB (3 quạt)</sys:String>
     <sys:String x:Key="CtrlMsi">MSI Mystic Light (6 quạt)</sys:String>
     <sys:String x:Key="CtrlGpu">Colorful RTX 5060 Ti</sys:String>
-    <sys:String x:Key="SecPeripherals">Pin thiết bị không dây (Chuột &amp; Bàn phím)</sys:String>
+    <sys:String x:Key="SecPeripherals">Pin thiết bị không dây (Chuột • Bàn phím • Tai nghe)</sys:String>
     <sys:String x:Key="BtnRefreshBattery">Cập nhật pin</sys:String>
     <sys:String x:Key="SecCoolingMatrix">Tốc độ quạt &amp; bơm đang hoạt động</sys:String>
 
@@ -99,8 +100,35 @@
     <sys:String x:Key="ChkAutoApply">Tự động áp dụng màu LED &amp; màn hình Kraken khi mở app</sys:String>
     <sys:String x:Key="BtnEnableAuto">Bật tự khởi động cùng Windows</sys:String>
     <sys:String x:Key="BtnDisableAuto">Tắt tự khởi động</sys:String>
-    <sys:String x:Key="SecBatteryAlert">Thông báo nhắc sạc pin (Chuột &amp; Bàn phím)</sys:String>
-    <sys:String x:Key="ChkBatteryAlert">Bật thông báo Windows khi Logitech G Pro hoặc Xinmeng M75 Pro sắp hết pin</sys:String>
+    <sys:String x:Key="SecBatteryAlert">Thông báo nhắc sạc pin (Chuột • Bàn phím • Tai nghe)</sys:String>
+    <sys:String x:Key="ChkBatteryAlert">Bật thông báo Windows khi Logitech G Pro, Xinmeng M75 Pro hoặc Razer Hammerhead sắp hết pin</sys:String>
     <sys:String x:Key="LblBatteryThreshold">Nhắc sạc khi pin xuống dưới:</sys:String>
     <sys:String x:Key="BtnTestAlert">Thử thông báo</sys:String>
+
+    <!-- Razer Audio -->
+    <sys:String x:Key="AudioTitle">Tai nghe Razer Hammerhead</sys:String>
+    <sys:String x:Key="AudioSub">Razer Hammerhead V3 X HyperSpeed • Điều khiển phần cứng trực tiếp không cần Razer Synapse</sys:String>
+    <sys:String x:Key="BtnRefreshAudio">Đọc lại tai nghe</sys:String>
+    <sys:String x:Key="SecEarbudBat">Pin từng bên tai nghe</sys:String>
+    <sys:String x:Key="LblLeftEarbud">Tai nghe Trái (L)</sys:String>
+    <sys:String x:Key="LblRightEarbud">Tai nghe Phải (R)</sys:String>
+    <sys:String x:Key="SecHeadsetEq">Bộ chỉnh âm 10 dải tần (Hardware EQ)</sys:String>
+    <sys:String x:Key="EqDesc">Chọn nhanh chế độ âm thanh hoặc kéo 10 thanh EQ và bấm Lưu để nạp thẳng vào chip tai nghe</sys:String>
+    <sys:String x:Key="EqGame">Chơi Game</sys:String>
+    <sys:String x:Key="EqMusic">Nghe Nhạc</sys:String>
+    <sys:String x:Key="EqMovie">Xem Phim</sys:String>
+    <sys:String x:Key="EqCustom">Tùy chỉnh</sys:String>
+    <sys:String x:Key="BtnEqFlat">Đặt phẳng (0 dB)</sys:String>
+    <sys:String x:Key="BtnEqApply">Lưu EQ tùy chỉnh</sys:String>
+    <sys:String x:Key="SecHeadsetSmart">Cài đặt thông minh trên tai nghe</sys:String>
+    <sys:String x:Key="ChkHeadsetDnd">Chế độ Không làm phiền (Do Not Disturb)</sys:String>
+    <sys:String x:Key="DescHeadsetDnd">Tự động chặn cuộc gọi Bluetooth chen ngang khi bạn đang chơi game trên 2.4GHz HyperSpeed.</sys:String>
+    <sys:String x:Key="ChkHeadsetGesture">Bật cảm ứng chạm trên 2 bên tai nghe</sys:String>
+    <sys:String x:Key="DescHeadsetGesture">Tắt tùy chọn này nếu bạn muốn tránh chạm nhầm khi điều chỉnh tai nghe.</sys:String>
+    <sys:String x:Key="LblAutoOff">Tự động tắt tiết kiệm pin sau:</sys:String>
+    <sys:String x:Key="OptAutoOff5">5 phút</sys:String>
+    <sys:String x:Key="OptAutoOff10">10 phút</sys:String>
+    <sys:String x:Key="OptAutoOff15">15 phút</sys:String>
+    <sys:String x:Key="OptAutoOff30">30 phút</sys:String>
+    <sys:String x:Key="OptAutoOff60">60 phút</sys:String>
 </ResourceDictionary>

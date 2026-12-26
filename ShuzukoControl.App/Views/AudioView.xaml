@@ -1,0 +1,133 @@
+<UserControl x:Class="ShuzukoControl.App.Views.AudioView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
+        <StackPanel>
+            <!-- Header -->
+            <Grid Margin="0,0,0,18">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource AudioTitle}" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                    <TextBlock x:Name="HeadsetSubText" Text="{DynamicResource AudioSub}"
+                               FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,3,0,0"/>
+                </StackPanel>
+                <Button x:Name="RefreshAudioBtn" Content="{DynamicResource BtnRefreshAudio}"
+                        Style="{StaticResource GhostButtonStyle}" HorizontalAlignment="Right" VerticalAlignment="Center"
+                        Click="RefreshAudio_Click"/>
+            </Grid>
+
+            <!-- Battery & Connection Card (Left + Right Earbuds) -->
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16">
+                <StackPanel>
+                    <Grid Margin="0,0,0,12">
+                        <TextBlock Text="{DynamicResource SecEarbudBat}" FontSize="15" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="ConnectionStatusText" Text="..." FontSize="12" FontWeight="SemiBold"
+                                   HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                    </Grid>
+
+                    <UniformGrid Columns="2">
+                        <Border Style="{StaticResource InnerCardStyle}" Margin="0,0,10,0">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,8">
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource LblLeftEarbud}" FontSize="13.5" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                        <TextBlock Text="2.4GHz HyperSpeed" FontSize="11" Foreground="{DynamicResource TextMutedBrush}"/>
+                                    </StackPanel>
+                                    <TextBlock x:Name="LeftBatText" Text="--" FontSize="22" FontWeight="Bold"
+                                               Foreground="{DynamicResource StatusOkBrush}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                </Grid>
+                                <ProgressBar x:Name="LeftBatBar" Height="8" Minimum="0" Maximum="100" Value="0"
+                                             Background="{DynamicResource BorderSubtleBrush}"
+                                             Foreground="{DynamicResource StatusOkBrush}" BorderThickness="0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource InnerCardStyle}">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,8">
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource LblRightEarbud}" FontSize="13.5" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                        <TextBlock Text="2.4GHz HyperSpeed" FontSize="11" Foreground="{DynamicResource TextMutedBrush}"/>
+                                    </StackPanel>
+                                    <TextBlock x:Name="RightBatText" Text="--" FontSize="22" FontWeight="Bold"
+                                               Foreground="{DynamicResource StatusOkBrush}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                </Grid>
+                                <ProgressBar x:Name="RightBatBar" Height="8" Minimum="0" Maximum="100" Value="0"
+                                             Background="{DynamicResource BorderSubtleBrush}"
+                                             Foreground="{DynamicResource StatusOkBrush}" BorderThickness="0"/>
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+                </StackPanel>
+            </Border>
+
+            <!-- Hardware 10-Band Equalizer -->
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16">
+                <StackPanel>
+                    <Grid Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource SecHeadsetEq}" FontSize="15" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="{DynamicResource EqDesc}" FontSize="11.5"
+                                       Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <Button x:Name="BtnPresetGame" Content="{DynamicResource EqGame}" Style="{StaticResource GhostButtonStyle}" Margin="0,0,8,0" Click="PresetGame_Click"/>
+                            <Button x:Name="BtnPresetMusic" Content="{DynamicResource EqMusic}" Style="{StaticResource GhostButtonStyle}" Margin="0,0,8,0" Click="PresetMusic_Click"/>
+                            <Button x:Name="BtnPresetMovie" Content="{DynamicResource EqMovie}" Style="{StaticResource GhostButtonStyle}" Margin="0,0,8,0" Click="PresetMovie_Click"/>
+                            <Button x:Name="BtnPresetCustom" Content="{DynamicResource EqCustom}" Style="{StaticResource GhostButtonStyle}" Click="PresetCustom_Click"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- 10-Band Vertical Sliders Container -->
+                    <Border Style="{StaticResource InnerCardStyle}" Padding="14,16">
+                        <UniformGrid x:Name="EqSlidersGrid" Columns="10" Height="195"/>
+                    </Border>
+
+                    <Grid Margin="0,12,0,0">
+                        <TextBlock x:Name="AudioActionStatusText" FontSize="12" Foreground="{DynamicResource StatusOkBrush}"
+                                   VerticalAlignment="Center"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Content="{DynamicResource BtnEqFlat}" Style="{StaticResource GhostButtonStyle}" Margin="0,0,10,0" Click="EqFlat_Click"/>
+                            <Button Content="{DynamicResource BtnEqApply}" Style="{StaticResource AccentButtonStyle}" Click="EqApply_Click"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Smart Headset Controls (DND, Touch Gestures, Auto Power Off) -->
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource SecHeadsetSmart}" FontSize="15" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,14"/>
+
+                    <CheckBox x:Name="DndCheck" Content="{DynamicResource ChkHeadsetDnd}"
+                              Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,4"
+                              Checked="Dnd_Changed" Unchecked="Dnd_Changed"/>
+                    <TextBlock Text="{DynamicResource DescHeadsetDnd}" FontSize="11.5"
+                               Foreground="{DynamicResource TextMutedBrush}" Margin="24,0,0,14"/>
+
+                    <CheckBox x:Name="GestureCheck" Content="{DynamicResource ChkHeadsetGesture}"
+                              Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,4"
+                              Checked="Gesture_Changed" Unchecked="Gesture_Changed"/>
+                    <TextBlock Text="{DynamicResource DescHeadsetGesture}" FontSize="11.5"
+                               Foreground="{DynamicResource TextMutedBrush}" Margin="24,0,0,16"/>
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="{DynamicResource LblAutoOff}" FontSize="13"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                        <ComboBox x:Name="AutoOffCombo" Width="180" SelectionChanged="AutoOff_Changed">
+                            <ComboBoxItem Content="{DynamicResource OptAutoOff5}" Tag="300"/>
+                            <ComboBoxItem Content="{DynamicResource OptAutoOff10}" Tag="600"/>
+                            <ComboBoxItem Content="{DynamicResource OptAutoOff15}" Tag="900"/>
+                            <ComboBoxItem Content="{DynamicResource OptAutoOff30}" Tag="1800"/>
+                            <ComboBoxItem Content="{DynamicResource OptAutoOff60}" Tag="3600"/>
+                        </ComboBox>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

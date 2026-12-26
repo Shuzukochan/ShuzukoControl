@@ -177,7 +177,13 @@ public partial class App : System.Windows.Application
             foreach (var p in t.Peripherals)
             {
                 if (p.BatteryPercent < 0) continue;
-                string shortName = p.Id == "logitech_gpro" ? "G Pro" : "M75";
+                string shortName = p.Id switch
+                {
+                    "logitech_gpro" => "GPro",
+                    "xinmeng_m75_pro" => "M75",
+                    "razer_hammerhead_v3x" => "V3X",
+                    _ => "Dev"
+                };
                 string chg = p.IsCharging ? "+" : "";
                 parts.Add($"{shortName} {p.BatteryPercent}%{chg}");
             }

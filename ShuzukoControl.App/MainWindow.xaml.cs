@@ -16,6 +16,7 @@ public partial class MainWindow : Window
     private readonly CoolingView _coolingView = new();
     private readonly LightingView _lightingView = new();
     private readonly KrakenLcdView _krakenLcdView = new();
+    private readonly AudioView _audioView = new();
     private readonly SettingsView _settingsView = new();
     private int _lastFanChannelCount = -1;
     private bool _isCustomMaximized;
@@ -41,7 +42,13 @@ public partial class MainWindow : Window
             foreach (var p in t.Peripherals)
             {
                 if (p.BatteryPercent < 0) continue;
-                string shortName = p.Id == "logitech_gpro" ? "G Pro" : "M75";
+                string shortName = p.Id switch
+                {
+                    "logitech_gpro" => "G Pro",
+                    "xinmeng_m75_pro" => "M75",
+                    "razer_hammerhead_v3x" => "Razer",
+                    _ => p.Name
+                };
                 string bolt = p.IsCharging ? "⚡" : "";
                 batStr += $" • {shortName} {p.BatteryPercent}%{bolt}";
             }
@@ -71,6 +78,7 @@ public partial class MainWindow : Window
         else if (NavCooling.IsChecked == true) { _coolingView.RefreshChannelList(); MainContentHost.Content = _coolingView; }
         else if (NavLighting.IsChecked == true) MainContentHost.Content = _lightingView;
         else if (NavKrakenLcd.IsChecked == true) MainContentHost.Content = _krakenLcdView;
+        else if (NavAudio.IsChecked == true) { MainContentHost.Content = _audioView; _audioView.RefreshFromHardwareAsync(); }
         else if (NavSettings.IsChecked == true) { _settingsView.RefreshStatus(); MainContentHost.Content = _settingsView; }
     }
 

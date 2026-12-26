@@ -27,6 +27,9 @@ public partial class DashboardView : System.Windows.Controls.UserControl
     private static readonly Geometry KeyboardIcon = Geometry.Parse(
         "M 1,4 C 1,2.9 1.9,2 3,2 L 17,2 C 18.1,2 19,2.9 19,4 L 19,12 C 19,13.1 18.1,14 17,14 L 3,14 C 1.9,14 1,13.1 1,12 Z M 3,5 L 5,5 L 5,7 L 3,7 Z M 6.5,5 L 8.5,5 L 8.5,7 L 6.5,7 Z M 10,5 L 12,5 L 12,7 L 10,7 Z M 13.5,5 L 17,5 L 17,7 L 13.5,7 Z M 5,9.5 L 15,9.5 L 15,11.5 L 5,11.5 Z");
 
+    private static readonly Geometry HeadsetIcon = Geometry.Parse(
+        "M 10,2 C 5.6,2 2,5.6 2,10 L 2,15 C 2,16.7 3.3,18 5,18 L 6.5,18 L 6.5,11.5 L 4,11.5 L 4,10 C 4,6.7 6.7,4 10,4 C 13.3,4 16,6.7 16,10 L 16,11.5 L 13.5,11.5 L 13.5,18 L 15,18 C 16.7,18 18,16.7 18,15 L 18,10 C 18,5.6 14.4,2 10,2 Z");
+
     private static readonly WpfBrush BrushOk = new SolidColorBrush(WpfColor.FromRgb(16, 185, 129));
     private static readonly WpfBrush BrushWarn = new SolidColorBrush(WpfColor.FromRgb(245, 158, 11));
     private static readonly WpfBrush BrushCritical = new SolidColorBrush(WpfColor.FromRgb(239, 68, 68));
@@ -103,14 +106,16 @@ public partial class DashboardView : System.Windows.Controls.UserControl
             else accent = BrushOk;
 
             string modeText = LocalizeConnectionMode(p, vi);
-            string voltSuffix = p.VoltageMv > 0 ? $" • {p.VoltageMv / 1000.0:0.00}V" : "";
+            string detailSuffix = !string.IsNullOrWhiteSpace(p.DetailText)
+                ? $" • {p.DetailText}"
+                : (p.VoltageMv > 0 ? $" • {p.VoltageMv / 1000.0:0.00}V" : "");
             string stateTag = p.IsFull
                 ? (vi ? "Pin đầy" : "Fully Charged")
                 : (p.IsCharging ? (vi ? "⚡ Đang sạc" : "⚡ Charging") : "");
 
             string subtitle = string.IsNullOrEmpty(stateTag)
-                ? $"{modeText}{voltSuffix}"
-                : $"{stateTag} • {modeText}{voltSuffix}";
+                ? $"{modeText}{detailSuffix}"
+                : $"{stateTag} • {modeText}{detailSuffix}";
 
             string warnText = isCrit
                 ? (vi ? "🔴 Pin quá yếu — Cắm sạc ngay!" : "🔴 Critical Battery — Charge Now!")
@@ -123,7 +128,12 @@ public partial class DashboardView : System.Windows.Controls.UserControl
                 PercentLabel = hasBat ? $"{p.BatteryPercent}%" : "--",
                 ProgressValue = hasBat ? p.BatteryPercent : 0,
                 AccentBrush = accent,
-                IconGeometry = p.DeviceKind == "Keyboard" ? KeyboardIcon : MouseIcon,
+                IconGeometry = p.DeviceKind switch
+                {
+                    "Keyboard" => KeyboardIcon,
+                    "Headset" => HeadsetIcon,
+                    _ => MouseIcon
+                },
                 LowWarningVisibility = isLow ? Visibility.Visible : Visibility.Collapsed,
                 LowWarningText = warnText
             });
@@ -142,6 +152,8 @@ public partial class DashboardView : System.Windows.Controls.UserControl
             "USB Wired" => vi ? "Cắm dây USB" : "USB Wired",
             "2.4GHz Lightspeed" => vi ? "Không dây Lightspeed 2.4GHz" : "Lightspeed 2.4GHz Wireless",
             "2.4GHz Wireless" => vi ? "Không dây 2.4GHz Dongle" : "2.4GHz Wireless Dongle",
+            "2.4GHz HyperSpeed" => vi ? "2.4GHz HyperSpeed" : "2.4GHz HyperSpeed",
+            "2.4GHz (In Case / Sleep)" => vi ? "Đang trong hộp sạc / Ngủ" : "In Case / Sleeping",
             "2.4GHz (Sleep)" => vi ? "Đang ngủ (lưu mức pin gần nhất)" : "Sleeping (last known level)",
             "2.4GHz (Wake key to read)" => vi ? "Bấm 1 phím bất kỳ để đọc pin" : "Press any key to wake & read",
             "Offline" => vi ? "Chưa kết nối" : "Offline",

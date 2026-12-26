@@ -26,8 +26,14 @@ public sealed class PeripheralBatteryService
     };
 
     private readonly object _lock = new();
+    private readonly RazerHeadsetController _razerHeadset;
     private PeripheralBatteryInfo _lastLogi = new() { Id = "logitech_gpro", Name = "Logitech G Pro Wireless", DeviceKind = "Mouse" };
     private PeripheralBatteryInfo _lastXinmeng = new() { Id = "xinmeng_m75_pro", Name = "Xinmeng M75 Pro", DeviceKind = "Keyboard" };
+
+    public PeripheralBatteryService(RazerHeadsetController? razerHeadset = null)
+    {
+        _razerHeadset = razerHeadset ?? new RazerHeadsetController();
+    }
 
     public List<PeripheralBatteryInfo> ReadAll()
     {
@@ -35,8 +41,34 @@ public sealed class PeripheralBatteryService
         {
             var logi = ReadLogitechGPro();
             var xinmeng = ReadXinmengM75Pro();
-            return new List<PeripheralBatteryInfo> { logi, xinmeng };
+            var razer = ReadRazerHammerhead();
+            return new List<PeripheralBatteryInfo> { logi, xinmeng, razer };
         }
+    }
+
+    private PeripheralBatteryInfo ReadRazerHammerhead()
+    {
+        var st = _razerHeadset.ReadBatteryOnly();
+        int minBat = st.MinBatteryPercent;
+        string detail = st.LeftBatteryPercent >= 0 && st.RightBatteryPercent >= 0
+            ? $"L {st.LeftBatteryPercent}% • R {st.RightBatteryPercent}%"
+            : string.Empty;
+
+        return new PeripheralBatteryInfo
+        {
+            Id = "razer_hammerhead_v3x",
+            Name = "Razer Hammerhead V3 X",
+            DeviceKind = "Headset",
+            IsConnected = st.IsConnected,
+            BatteryPercent = minBat,
+            IsCharging = false,
+            IsFull = minBat >= 100,
+            DetailText = detail,
+            ConnectionMode = st.IsConnected
+                ? (minBat >= 0 ? "2.4GHz HyperSpeed" : "2.4GHz (In Case / Sleep)")
+                : "Offline",
+            LastUpdated = minBat >= 0 ? DateTime.Now : DateTime.MinValue
+        };
     }
 
     private PeripheralBatteryInfo ReadLogitechGPro()

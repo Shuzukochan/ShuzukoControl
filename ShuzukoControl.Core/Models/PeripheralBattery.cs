@@ -4,12 +4,13 @@ public sealed class PeripheralBatteryInfo
 {
     public string Id { get; set; } = string.Empty;
     public string Name { get; set; } = string.Empty;
-    public string DeviceKind { get; set; } = string.Empty; // "Mouse" or "Keyboard"
+    public string DeviceKind { get; set; } = string.Empty; // "Mouse", "Keyboard", or "Headset"
     public bool IsConnected { get; set; }
     public int BatteryPercent { get; set; } = -1; // -1 = unknown
     public bool IsCharging { get; set; }
     public bool IsFull { get; set; }
     public int VoltageMv { get; set; }
+    public string DetailText { get; set; } = string.Empty; // e.g., "L 98% • R 97%"
     public string ConnectionMode { get; set; } = "Offline";
     public DateTime LastUpdated { get; set; } = DateTime.MinValue;
 }

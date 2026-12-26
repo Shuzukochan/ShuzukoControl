@@ -7,6 +7,7 @@
     <sys:String x:Key="NavCooling">Cooling &amp; Fans</sys:String>
     <sys:String x:Key="NavLighting">RGB Studio</sys:String>
     <sys:String x:Key="NavKrakenLcd">Kraken LCD</sys:String>
+    <sys:String x:Key="NavAudio">Razer Audio</sys:String>
     <sys:String x:Key="NavSettings">Settings</sys:String>
 
     <!-- Dashboard -->
@@ -23,7 +24,7 @@
     <sys:String x:Key="CtrlNzxtRgb">NZXT RGB (3 Fans)</sys:String>
     <sys:String x:Key="CtrlMsi">MSI Mystic Light (6 Fans)</sys:String>
     <sys:String x:Key="CtrlGpu">Colorful RTX 5060 Ti</sys:String>
-    <sys:String x:Key="SecPeripherals">Wireless Peripherals Battery (Mouse &amp; Keyboard)</sys:String>
+    <sys:String x:Key="SecPeripherals">Wireless Peripherals Battery (Mouse • Keyboard • Earbuds)</sys:String>
     <sys:String x:Key="BtnRefreshBattery">Refresh Battery</sys:String>
     <sys:String x:Key="SecCoolingMatrix">Active Cooling Channels</sys:String>
 
@@ -99,8 +100,35 @@
     <sys:String x:Key="ChkAutoApply">Auto-apply RGB &amp; Kraken LCD profile on launch</sys:String>
     <sys:String x:Key="BtnEnableAuto">Enable Start with Windows</sys:String>
     <sys:String x:Key="BtnDisableAuto">Remove Autostart</sys:String>
-    <sys:String x:Key="SecBatteryAlert">Low Battery Charge Reminders (Mouse &amp; Keyboard)</sys:String>
-    <sys:String x:Key="ChkBatteryAlert">Show Windows notification when Logitech G Pro or Xinmeng M75 Pro battery is low</sys:String>
+    <sys:String x:Key="SecBatteryAlert">Low Battery Charge Reminders (Mouse • Keyboard • Earbuds)</sys:String>
+    <sys:String x:Key="ChkBatteryAlert">Show Windows notification when Logitech G Pro, Xinmeng M75 Pro or Razer Hammerhead battery is low</sys:String>
     <sys:String x:Key="LblBatteryThreshold">Notify when battery drops to:</sys:String>
     <sys:String x:Key="BtnTestAlert">Test Notification</sys:String>
+
+    <!-- Razer Audio -->
+    <sys:String x:Key="AudioTitle">Razer Hammerhead Audio</sys:String>
+    <sys:String x:Key="AudioSub">Razer Hammerhead V3 X HyperSpeed • Direct hardware control without Razer Synapse</sys:String>
+    <sys:String x:Key="BtnRefreshAudio">Refresh Headset</sys:String>
+    <sys:String x:Key="SecEarbudBat">Left &amp; Right Earbud Battery</sys:String>
+    <sys:String x:Key="LblLeftEarbud">Left Earbud (L)</sys:String>
+    <sys:String x:Key="LblRightEarbud">Right Earbud (R)</sys:String>
+    <sys:String x:Key="SecHeadsetEq">Hardware 10-Band Equalizer</sys:String>
+    <sys:String x:Key="EqDesc">Pick a built-in hardware preset or customize all 10 frequency bands directly on the earbuds</sys:String>
+    <sys:String x:Key="EqGame">Game</sys:String>
+    <sys:String x:Key="EqMusic">Music</sys:String>
+    <sys:String x:Key="EqMovie">Movie</sys:String>
+    <sys:String x:Key="EqCustom">Custom</sys:String>
+    <sys:String x:Key="BtnEqFlat">Reset Flat (0 dB)</sys:String>
+    <sys:String x:Key="BtnEqApply">Save Custom EQ</sys:String>
+    <sys:String x:Key="SecHeadsetSmart">Smart Headset Settings</sys:String>
+    <sys:String x:Key="ChkHeadsetDnd">Do Not Disturb (DND)</sys:String>
+    <sys:String x:Key="DescHeadsetDnd">Block incoming Bluetooth phone calls while gaming on 2.4GHz HyperSpeed wireless.</sys:String>
+    <sys:String x:Key="ChkHeadsetGesture">Enable Earbud Touch Gestures</sys:String>
+    <sys:String x:Key="DescHeadsetGesture">Disable touch controls to prevent accidental taps when adjusting earbuds.</sys:String>
+    <sys:String x:Key="LblAutoOff">Auto Power Off after inactivity:</sys:String>
+    <sys:String x:Key="OptAutoOff5">5 minutes</sys:String>
+    <sys:String x:Key="OptAutoOff10">10 minutes</sys:String>
+    <sys:String x:Key="OptAutoOff15">15 minutes</sys:String>
+    <sys:String x:Key="OptAutoOff30">30 minutes</sys:String>
+    <sys:String x:Key="OptAutoOff60">60 minutes</sys:String>
 </ResourceDictionary>
