@@ -42,7 +42,7 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; IconFilen
 [Run]
 Filename: "{app}\Drivers\PawnIO_setup.exe"; Parameters: "-install -silent"; StatusMsg: "Installing Microsoft-signed PawnIO hardware driver..."; Flags: runhidden waituntilterminated
 Filename: "schtasks.exe"; Parameters: "/Create /TN ""ShuzukoControlAutostart"" /TR ""\""{app}\{#MyAppExeName}\"""" /SC ONLOGON /RL HIGHEST /F"; StatusMsg: "Registering Windows startup task..."; Flags: runhidden waituntilterminated; Tasks: autostart
-Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent runascurrentuser
 
 [UninstallRun]
 Filename: "schtasks.exe"; Parameters: "/Delete /TN ""ShuzukoControlAutostart"" /F"; RunOnceId: "RemoveAutostartTask"; Flags: runhidden waituntilterminated
