@@ -118,6 +118,14 @@ public sealed class PeripheralBatteryService
         };
     }
 
+    private static byte _logiSwId = 2;
+
+    private static byte NextLogiSwId()
+    {
+        _logiSwId = (byte)((_logiSwId % 14) + 2); // 2..15 (never 0=event, never 1=G HUB)
+        return _logiSwId;
+    }
+
     private static bool TryQueryLogiDevice(int pid, byte devIdx, string connMode, out PeripheralBatteryInfo info)
     {
         info = new PeripheralBatteryInfo
@@ -135,32 +143,23 @@ public sealed class PeripheralBatteryService
         if (!dev.TryOpen(out var stream)) return false;
         using (stream)
         {
+            // Drain any stale queued HID++ packets before querying
+            stream.ReadTimeout = 15;
+            byte[] drain = new byte[20];
+            for (int d = 0; d < 6; d++)
+            {
+                try { if (stream.Read(drain, 0, 20) <= 0) break; }
+                catch { break; }
+            }
+
             stream.ReadTimeout = 450;
             stream.WriteTimeout = 450;
 
-            // 1) Try Feature 0x1004 (Unified Battery - newer Superlight/G Pro)
-            byte idxUnified = QueryLogiFeatureIndex(stream, devIdx, 0x1004);
-            if (idxUnified > 0)
-            {
-                var r = SendLogiHidpp(stream, devIdx, idxUnified, 0x1A); // get_status
-                if (r != null && r.Length >= 8)
-                {
-                    int pct = Math.Clamp((int)r[4], 0, 100);
-                    byte status = r[6]; // 0=discharging, 1=recharging, 2=almost full, 3=full
-                    info.IsConnected = true;
-                    info.BatteryPercent = pct;
-                    info.IsCharging = status is 1 or 2 or 3 || pid == LogiGProWiredPid;
-                    info.IsFull = status == 3 || pct >= 100;
-                    info.LastUpdated = DateTime.Now;
-                    return true;
-                }
-            }
-
-            // 2) Try Feature 0x1001 (Battery Voltage - classic G Pro Wireless 0xC088/0xC539!)
+            // 1) Try Feature 0x1001 FIRST (Battery Voltage - exact native feature on Logitech G Pro Wireless 0xC088/0xC539)
             byte idxVolt = QueryLogiFeatureIndex(stream, devIdx, 0x1001);
             if (idxVolt > 0)
             {
-                var r = SendLogiHidpp(stream, devIdx, idxVolt, 0x0A); // get_voltage
+                var r = SendLogiHidpp(stream, devIdx, idxVolt, 0x00); // func 0 = get_voltage
                 if (r != null && r.Length >= 7)
                 {
                     int mv = (r[4] << 8) | r[5];
@@ -183,11 +182,29 @@ public sealed class PeripheralBatteryService
                 }
             }
 
+            // 2) Try Feature 0x1004 (Unified Battery - newer Superlight / Pro X)
+            byte idxUnified = QueryLogiFeatureIndex(stream, devIdx, 0x1004);
+            if (idxUnified > 0)
+            {
+                var r = SendLogiHidpp(stream, devIdx, idxUnified, 0x01); // func 1 = get_status
+                if (r != null && r.Length >= 8)
+                {
+                    int pct = Math.Clamp((int)r[4], 0, 100);
+                    byte status = r[6]; // 0=discharging, 1=recharging, 2=almost full, 3=full
+                    info.IsConnected = true;
+                    info.BatteryPercent = pct;
+                    info.IsCharging = status is 1 or 2 or 3 || pid == LogiGProWiredPid;
+                    info.IsFull = status == 3 || pct >= 100;
+                    info.LastUpdated = DateTime.Now;
+                    return true;
+                }
+            }
+
             // 3) Fallback Feature 0x1000 (Battery Status)
             byte idxStat = QueryLogiFeatureIndex(stream, devIdx, 0x1000);
             if (idxStat > 0)
             {
-                var r = SendLogiHidpp(stream, devIdx, idxStat, 0x0A);
+                var r = SendLogiHidpp(stream, devIdx, idxStat, 0x00);
                 if (r != null && r.Length >= 7)
                 {
                     int pct = Math.Clamp((int)r[4], 0, 100);
@@ -207,14 +224,17 @@ public sealed class PeripheralBatteryService
 
     private static byte QueryLogiFeatureIndex(HidStream stream, byte devIdx, ushort featureId)
     {
-        var r = SendLogiHidpp(stream, devIdx, 0x00, 0x0A, (byte)(featureId >> 8), (byte)(featureId & 0xFF));
+        var r = SendLogiHidpp(stream, devIdx, 0x00, 0x00, (byte)(featureId >> 8), (byte)(featureId & 0xFF));
         return r != null && r.Length >= 5 ? r[4] : (byte)0;
     }
 
-    private static byte[]? SendLogiHidpp(HidStream stream, byte devIdx, byte featIdx, byte funcAndSwId, byte p0 = 0, byte p1 = 0)
+    private static byte[]? SendLogiHidpp(HidStream stream, byte devIdx, byte featIdx, byte funcId, byte p0 = 0, byte p1 = 0)
     {
         try
         {
+            byte swId = NextLogiSwId();
+            byte funcAndSwId = (byte)((funcId << 4) | (swId & 0x0F));
+
             byte[] req = new byte[20];
             req[0] = 0x11;
             req[1] = devIdx;
@@ -225,13 +245,14 @@ public sealed class PeripheralBatteryService
             stream.Write(req, 0, 20);
 
             byte[] resp = new byte[20];
-            for (int attempt = 0; attempt < 8; attempt++)
+            for (int attempt = 0; attempt < 12; attempt++)
             {
                 int n = stream.Read(resp, 0, 20);
                 if (n < 7) continue;
-                if (resp[0] == 0x11 && resp[1] == devIdx && resp[2] == featIdx)
+                // Strictly require exact matching devIdx, featIdx, AND funcAndSwId (prevents stale/event packet mixups!)
+                if (resp[0] == 0x11 && resp[1] == devIdx && resp[2] == featIdx && resp[3] == funcAndSwId)
                     return resp;
-                if (resp[0] == 0x11 && resp[1] == devIdx && resp[2] == 0xFF) // HID++ error reply
+                if (resp[0] == 0x11 && resp[1] == devIdx && resp[2] == 0xFF && resp[3] == featIdx && resp[4] == funcAndSwId)
                     return null;
             }
         }
