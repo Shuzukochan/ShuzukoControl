@@ -106,7 +106,7 @@ public sealed class XinmengKeyboardConfig
     public bool FnToggleMode { get; set; } = false;
 
     // TFT 128x128 Screen
-    public bool AutoSyncTimeOnStartup { get; set; } = true;
+    public bool AutoSyncTimeOnStartup { get; set; } = false;
     public string TftMediaPath { get; set; } = string.Empty;
     public double TftZoom { get; set; } = 1.0;
     public double TftOffsetX { get; set; } = 0.0;
