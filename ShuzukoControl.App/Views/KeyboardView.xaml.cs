@@ -294,7 +294,8 @@ public partial class KeyboardView : System.Windows.Controls.UserControl
         }
         TftEmptyHint.Visibility = Visibility.Collapsed;
         var cfg = App.Engine.Settings.XinmengKeyboard;
-        using var rendered = XinmengKeyboardController.RenderTransformed128(_tftSourceBitmap, cfg.TftZoom, cfg.TftOffsetX, cfg.TftOffsetY);
+        // Render preview at crisp 420x420 (2x retina for 210x210 box) while hardware upload uses exact 128x128 RGB565
+        using var rendered = XinmengKeyboardController.RenderTransformed(_tftSourceBitmap, 420, cfg.TftZoom, cfg.TftOffsetX, cfg.TftOffsetY);
         using var img = SKImage.FromBitmap(rendered);
         using var data = img.Encode(SKEncodedImageFormat.Png, 100);
         var bi = new BitmapImage();

@@ -150,8 +150,11 @@
                                     BorderBrush="{DynamicResource AccentPrimaryBrush}" BorderThickness="2" ClipToBounds="True" Cursor="SizeAll"
                                     MouseLeftButtonDown="TftPreview_MouseDown" MouseMove="TftPreview_MouseMove"
                                     MouseLeftButtonUp="TftPreview_MouseUp" MouseWheel="TftPreview_MouseWheel">
-                                <Grid>
-                                    <Image x:Name="TftPreviewImage" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                                <Grid Width="206" Height="206">
+                                    <Grid.Clip>
+                                        <RectangleGeometry Rect="0,0,206,206" RadiusX="12" RadiusY="12"/>
+                                    </Grid.Clip>
+                                    <Image x:Name="TftPreviewImage" Stretch="Fill" RenderOptions.BitmapScalingMode="HighQuality"/>
                                     <TextBlock x:Name="TftEmptyHint" Text="128 × 128&#x0a;TFT Screen" FontSize="14" FontWeight="SemiBold"
                                                Foreground="{DynamicResource TextMutedBrush}" TextAlignment="Center"
                                                HorizontalAlignment="Center" VerticalAlignment="Center"/>

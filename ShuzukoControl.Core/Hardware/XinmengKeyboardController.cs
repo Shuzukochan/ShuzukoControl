@@ -578,21 +578,28 @@ public sealed class XinmengKeyboardController
     }
 
     public static SKBitmap RenderTransformed128(SKBitmap source, double zoom, double offsetX, double offsetY)
+        => RenderTransformed(source, XinmengM75Layout.TftWidth, zoom, offsetX, offsetY);
+
+    public static SKBitmap RenderTransformed(SKBitmap source, int targetSize, double zoom, double offsetX, double offsetY)
     {
-        var bmp = new SKBitmap(XinmengM75Layout.TftWidth, XinmengM75Layout.TftHeight, SKColorType.Bgra8888, SKAlphaType.Premul);
+        var bmp = new SKBitmap(targetSize, targetSize, SKColorType.Bgra8888, SKAlphaType.Premul);
         using var canvas = new SKCanvas(bmp);
         canvas.Clear(SKColors.Black);
 
-        float scaleBase = Math.Max((float)XinmengM75Layout.TftWidth / Math.Max(1, source.Width),
-                                   (float)XinmengM75Layout.TftHeight / Math.Max(1, source.Height));
+        float scaleBase = Math.Max((float)targetSize / Math.Max(1, source.Width),
+                                   (float)targetSize / Math.Max(1, source.Height));
         float scale = scaleBase * (float)Math.Clamp(zoom, 0.5, 4.0);
         float drawW = source.Width * scale;
         float drawH = source.Height * scale;
-        float dx = (XinmengM75Layout.TftWidth - drawW) / 2f + (float)offsetX;
-        float dy = (XinmengM75Layout.TftHeight - drawH) / 2f + (float)offsetY;
+        // Offsets are stored in 128px screen units, so scale proportionally for high-res preview
+        float offsetScale = targetSize / (float)XinmengM75Layout.TftWidth;
+        float dx = (targetSize - drawW) / 2f + (float)offsetX * offsetScale;
+        float dy = (targetSize - drawH) / 2f + (float)offsetY * offsetScale;
 
-        using var paint = new SKPaint { IsAntialias = true, FilterQuality = SKFilterQuality.High };
-        canvas.DrawBitmap(source, new SKRect(dx, dy, dx + drawW, dy + drawH), paint);
+        using var srcImg = SKImage.FromBitmap(source);
+        using var paint = new SKPaint { IsAntialias = true };
+        var sampling = new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.Linear);
+        canvas.DrawImage(srcImg, new SKRect(dx, dy, dx + drawW, dy + drawH), sampling, paint);
         return bmp;
     }
 
