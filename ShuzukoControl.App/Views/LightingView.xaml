@@ -23,11 +23,11 @@
             </Grid>
 
             <!-- Zone Selector Tabs (when SyncAll is OFF) -->
-            <Border x:Name="ZoneSelectorBar" Style="{StaticResource CardStyle}" Padding="10" Margin="0,0,0,16">
+            <Border x:Name="ZoneSelectorBar" Style="{StaticResource CardStyle}" Padding="6" Margin="0,0,0,16">
                 <UniformGrid Columns="3">
-                    <RadioButton x:Name="ZoneNzxtBtn" Content="{DynamicResource ZoneNzxt}" IsChecked="True" Style="{StaticResource NavButtonStyle}" Checked="ZoneTab_Changed"/>
-                    <RadioButton x:Name="ZoneMsiBtn" Content="{DynamicResource ZoneMsi}" Style="{StaticResource NavButtonStyle}" Checked="ZoneTab_Changed"/>
-                    <RadioButton x:Name="ZoneGpuBtn" Content="{DynamicResource ZoneGpu}" Style="{StaticResource NavButtonStyle}" Checked="ZoneTab_Changed"/>
+                    <RadioButton x:Name="ZoneNzxtBtn" Content="{DynamicResource ZoneNzxt}" IsChecked="True" Style="{StaticResource SegmentedTabStyle}" Checked="ZoneTab_Changed"/>
+                    <RadioButton x:Name="ZoneMsiBtn" Content="{DynamicResource ZoneMsi}" Style="{StaticResource SegmentedTabStyle}" Checked="ZoneTab_Changed"/>
+                    <RadioButton x:Name="ZoneGpuBtn" Content="{DynamicResource ZoneGpu}" Style="{StaticResource SegmentedTabStyle}" Checked="ZoneTab_Changed"/>
                 </UniformGrid>
             </Border>
 

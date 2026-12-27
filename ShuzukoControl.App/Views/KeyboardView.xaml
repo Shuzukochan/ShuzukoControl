@@ -26,13 +26,13 @@
             </Grid>
 
             <!-- Sub-Tab Navigation Bar -->
-            <Border Style="{StaticResource CardStyle}" Padding="8" Margin="0,0,0,14">
+            <Border Style="{StaticResource CardStyle}" Padding="6" Margin="0,0,0,14">
                 <UniformGrid Columns="5">
-                    <RadioButton x:Name="TabLighting" Content="{DynamicResource KbTabLighting}" IsChecked="True" Style="{StaticResource NavButtonStyle}" Checked="SubTab_Changed"/>
-                    <RadioButton x:Name="TabTft" Content="{DynamicResource KbTabTft}" Style="{StaticResource NavButtonStyle}" Checked="SubTab_Changed"/>
-                    <RadioButton x:Name="TabPerKey" Content="{DynamicResource KbTabPerKey}" Style="{StaticResource NavButtonStyle}" Checked="SubTab_Changed"/>
-                    <RadioButton x:Name="TabRemap" Content="{DynamicResource KbTabRemap}" Style="{StaticResource NavButtonStyle}" Checked="SubTab_Changed"/>
-                    <RadioButton x:Name="TabSettings" Content="{DynamicResource KbTabSettings}" Style="{StaticResource NavButtonStyle}" Checked="SubTab_Changed"/>
+                    <RadioButton x:Name="TabLighting" Content="{DynamicResource KbTabLighting}" IsChecked="True" Style="{StaticResource SegmentedTabStyle}" Checked="SubTab_Changed"/>
+                    <RadioButton x:Name="TabTft" Content="{DynamicResource KbTabTft}" Style="{StaticResource SegmentedTabStyle}" Checked="SubTab_Changed"/>
+                    <RadioButton x:Name="TabPerKey" Content="{DynamicResource KbTabPerKey}" Style="{StaticResource SegmentedTabStyle}" Checked="SubTab_Changed"/>
+                    <RadioButton x:Name="TabRemap" Content="{DynamicResource KbTabRemap}" Style="{StaticResource SegmentedTabStyle}" Checked="SubTab_Changed"/>
+                    <RadioButton x:Name="TabSettings" Content="{DynamicResource KbTabSettings}" Style="{StaticResource SegmentedTabStyle}" Checked="SubTab_Changed"/>
                 </UniformGrid>
             </Border>
 
@@ -292,8 +292,8 @@
                                 <TextBlock Text="{DynamicResource KbDescRemap}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,2,0,0"/>
                             </StackPanel>
                             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                <RadioButton x:Name="LayerTopBtn" Content="Top Layer" IsChecked="True" Style="{StaticResource NavButtonStyle}" Padding="12,6" Margin="0,0,4,0" Checked="Layer_Changed"/>
-                                <RadioButton x:Name="LayerFnBtn" Content="Fn Layer" Style="{StaticResource NavButtonStyle}" Padding="12,6" Checked="Layer_Changed"/>
+                                <RadioButton x:Name="LayerTopBtn" Content="Top Layer" IsChecked="True" Style="{StaticResource SegmentedTabStyle}" Padding="14,7" Margin="0,0,6,0" Checked="Layer_Changed"/>
+                                <RadioButton x:Name="LayerFnBtn" Content="Fn Layer" Style="{StaticResource SegmentedTabStyle}" Padding="14,7" Checked="Layer_Changed"/>
                             </StackPanel>
                         </Grid>
 
