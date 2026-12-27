@@ -7,6 +7,7 @@
     <sys:String x:Key="NavCooling">Quạt &amp; Tản nhiệt</sys:String>
     <sys:String x:Key="NavLighting">Đèn LED RGB</sys:String>
     <sys:String x:Key="NavKrakenLcd">Màn hình Kraken</sys:String>
+    <sys:String x:Key="NavKeyboard">Bàn phím M75 Pro</sys:String>
     <sys:String x:Key="NavAudio">Tai nghe Razer</sys:String>
     <sys:String x:Key="NavSettings">Cài đặt</sys:String>
 
@@ -140,4 +141,56 @@
     <sys:String x:Key="OptAutoOff15">15 phút</sys:String>
     <sys:String x:Key="OptAutoOff30">30 phút</sys:String>
     <sys:String x:Key="OptAutoOff60">60 phút</sys:String>
+
+    <!-- Xinmeng M75 Pro Keyboard -->
+    <sys:String x:Key="KbTitle">Bàn phím Xinmeng M75 Pro</sys:String>
+    <sys:String x:Key="KbSub">Đèn LED RGB, đồng bộ màu cả Case, màn hình TFT 128×128, LED từng phím, đổi phím &amp; Macro</sys:String>
+    <sys:String x:Key="KbBtnSyncTimeQuick">🕒 Đồng bộ giờ TFT</sys:String>
+    <sys:String x:Key="KbTabLighting">Đèn LED</sys:String>
+    <sys:String x:Key="KbTabTft">Màn hình TFT</sys:String>
+    <sys:String x:Key="KbTabPerKey">LED từng phím</sys:String>
+    <sys:String x:Key="KbTabRemap">Đổi phím &amp; Macro</sys:String>
+    <sys:String x:Key="KbTabSettings">Cài đặt phím</sys:String>
+    <sys:String x:Key="KbChkSyncCase">Đồng bộ màu LED bàn phím chung với 9 quạt &amp; RTX 5060 Ti</sys:String>
+    <sys:String x:Key="KbDescSyncCase">Khi bật, mọi thay đổi màu ở tab Đèn LED RGB sẽ tự động đổi màu luôn cho Xinmeng M75 Pro.</sys:String>
+    <sys:String x:Key="KbBtnApplyLight">Áp dụng LED phím</sys:String>
+    <sys:String x:Key="KbSecLightColor">Chọn màu đèn bàn phím</sys:String>
+    <sys:String x:Key="KbLblEffect">Hiệu ứng đèn (20 chế độ)</sys:String>
+    <sys:String x:Key="KbChkColorful">Chế độ nhiều màu (Colorful / Cầu vồng)</sys:String>
+    <sys:String x:Key="KbLblSpeed">Tốc độ hiệu ứng</sys:String>
+    <sys:String x:Key="KbLblDirection">Hướng chuyển động</sys:String>
+    <sys:String x:Key="KbTftPreviewTitle">Xem trước màn hình TFT 128×128</sys:String>
+    <sys:String x:Key="KbTftDragHint">Kéo để căn góc • Lăn chuột để phóng to / thu nhỏ</sys:String>
+    <sys:String x:Key="KbSecTimeSync">1. Đồng bộ ngày giờ chuẩn Windows</sys:String>
+    <sys:String x:Key="KbDescTimeSync">Cập nhật giờ, ngày và thứ chính xác trên màn hình mini của phím (hoạt động trên cả 2.4GHz và dây USB).</sys:String>
+    <sys:String x:Key="KbChkAutoSyncTime">Tự động đồng bộ giờ bàn phím mỗi khi mở Shuzuko Control</sys:String>
+    <sys:String x:Key="KbBtnSyncTimeNow">Đồng bộ giờ ngay</sys:String>
+    <sys:String x:Key="KbSecTftMedia">2. Tải ảnh tĩnh hoặc ảnh động GIF (128×128)</sys:String>
+    <sys:String x:Key="KbDescTftMedia">Hỗ trợ PNG/JPG/GIF động. Cắm dây USB-C nạp siêu nhanh tối đa 255 khung hình; qua 2.4GHz hỗ trợ ảnh tĩnh &amp; GIF gọn (tối đa 24 khung hình).</sys:String>
+    <sys:String x:Key="KbBtnPushTft">Nạp lên màn hình TFT</sys:String>
+    <sys:String x:Key="KbLblFrameDelay">Thời gian mỗi khung hình GIF (nếu ảnh không có delay sẵn)</sys:String>
+    <sys:String x:Key="KbSecPerKey">Tô màu LED riêng từng phím (User Lighting)</sys:String>
+    <sys:String x:Key="KbDescPerKey">Chọn màu cọ bên dưới rồi bấm (hoặc kéo chuột) lên từng phím để tô, sau đó bấm Áp dụng để lưu vào bàn phím.</sys:String>
+    <sys:String x:Key="KbBtnApplyPerKey">Áp dụng LED từng phím</sys:String>
+    <sys:String x:Key="KbLblBrushColor">Màu cọ:</sys:String>
+    <sys:String x:Key="KbBtnFillAll">Tô toàn bộ</sys:String>
+    <sys:String x:Key="KbBtnClearAll">Tắt toàn bộ</sys:String>
+    <sys:String x:Key="KbSecRemap">Đổi chức năng phím (Top Layer &amp; Fn Layer)</sys:String>
+    <sys:String x:Key="KbDescRemap">Chọn lớp phím (Top hoặc Fn), bấm 1 phím bất kỳ trên sơ đồ và gán chức năng mới.</sys:String>
+    <sys:String x:Key="KbBtnApplyKey">Lưu phím này</sys:String>
+    <sys:String x:Key="KbLblActionType">Chức năng gán</sys:String>
+    <sys:String x:Key="KbSecMacro">Trình quản lý Macro phần cứng</sys:String>
+    <sys:String x:Key="KbDescMacro">Tạo chuỗi phím / click chuột và nạp thẳng vào bộ nhớ bàn phím, sau đó gán vào bất kỳ phím nào ở trên.</sys:String>
+    <sys:String x:Key="KbBtnUploadMacros">Nạp Macro xuống phím</sys:String>
+    <sys:String x:Key="KbSecSystem">Cài đặt hệ thống bàn phím</sys:String>
+    <sys:String x:Key="KbDescSystem">Thiết lập thời gian tự ngủ, độ nhạy phím (Debounce) và khóa các tổ hợp phím khi chơi game.</sys:String>
+    <sys:String x:Key="KbBtnApplySystem">Lưu cài đặt phím</sys:String>
+    <sys:String x:Key="KbLblSleep">Thời gian tự ngủ (tiết kiệm pin 2.4GHz)</sys:String>
+    <sys:String x:Key="KbLblDebounce">Độ nhạy phản hồi phím (Debounce)</sys:String>
+    <sys:String x:Key="KbSecLockKeys">Khóa phím chơi game &amp; Chế độ Fn</sys:String>
+    <sys:String x:Key="KbChkDisWin">Khóa phím Windows (Disable Win Key)</sys:String>
+    <sys:String x:Key="KbChkDisAltF4">Khóa tổ hợp Alt + F4</sys:String>
+    <sys:String x:Key="KbChkDisAltTab">Khóa tổ hợp Alt + Tab</sys:String>
+    <sys:String x:Key="KbChkFnToggle">Chế độ bấm bật/tắt Fn (thay vì phải giữ phím Fn)</sys:String>
+    <sys:String x:Key="KbBtnFactoryReset">Khôi phục mặc định bàn phím (Factory Reset)</sys:String>
 </ResourceDictionary>

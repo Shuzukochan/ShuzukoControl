@@ -1,0 +1,529 @@
+<UserControl x:Class="ShuzukoControl.App.Views.KeyboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:ShuzukoControl.App.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
+        <StackPanel>
+            <!-- Header -->
+            <Grid Margin="0,0,0,14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                    <TextBlock Text="{DynamicResource KbTitle}" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                    <TextBlock x:Name="ConnectionSubtitle" Text="{DynamicResource KbSub}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border x:Name="StatusPill" CornerRadius="10" Padding="11,5" Margin="0,0,10,0" Background="{DynamicResource BgCardAltBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="{DynamicResource StatusOkBrush}" Margin="0,0,7,0"/>
+                            <TextBlock x:Name="StatusPillText" Text="2.4GHz Wireless" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        </StackPanel>
+                    </Border>
+                    <Button Content="{DynamicResource KbBtnSyncTimeQuick}" Style="{StaticResource GhostButtonStyle}" Click="SyncTime_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Sub-Tab Navigation Bar -->
+            <Border Style="{StaticResource CardStyle}" Padding="8" Margin="0,0,0,14">
+                <UniformGrid Columns="5">
+                    <RadioButton x:Name="TabLighting" Content="{DynamicResource KbTabLighting}" IsChecked="True" Style="{StaticResource NavButtonStyle}" Checked="SubTab_Changed"/>
+                    <RadioButton x:Name="TabTft" Content="{DynamicResource KbTabTft}" Style="{StaticResource NavButtonStyle}" Checked="SubTab_Changed"/>
+                    <RadioButton x:Name="TabPerKey" Content="{DynamicResource KbTabPerKey}" Style="{StaticResource NavButtonStyle}" Checked="SubTab_Changed"/>
+                    <RadioButton x:Name="TabRemap" Content="{DynamicResource KbTabRemap}" Style="{StaticResource NavButtonStyle}" Checked="SubTab_Changed"/>
+                    <RadioButton x:Name="TabSettings" Content="{DynamicResource KbTabSettings}" Style="{StaticResource NavButtonStyle}" Checked="SubTab_Changed"/>
+                </UniformGrid>
+            </Border>
+
+            <!-- ══════════════════════════════════════════════════════════════ -->
+            <!-- PANEL 1: LIGHTING & CASE SYNC                                  -->
+            <!-- ══════════════════════════════════════════════════════════════ -->
+            <StackPanel x:Name="PanelLighting">
+                <Border Style="{StaticResource CardStyle}" Margin="0,0,0,14">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                            <CheckBox x:Name="ChkSyncWithCase" Content="{DynamicResource KbChkSyncCase}"
+                                      FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
+                                      Checked="SyncWithCase_Changed" Unchecked="SyncWithCase_Changed"/>
+                            <TextBlock Text="{DynamicResource KbDescSyncCase}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="22,4,0,0"/>
+                        </StackPanel>
+                        <Button Grid.Column="1" Content="{DynamicResource KbBtnApplyLight}" Style="{StaticResource AccentButtonStyle}" VerticalAlignment="Center" Click="ApplyLighting_Click"/>
+                    </Grid>
+                </Border>
+
+                <Grid Margin="0,0,0,14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.15*"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Style="{StaticResource CardStyle}" Margin="0,0,12,0">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource KbSecLightColor}" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,10"/>
+                            <controls:ColorPickerControl x:Name="KbColorPicker"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="1" Style="{StaticResource CardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource KbLblEffect}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                            <ComboBox x:Name="KbLightModeCombo" Margin="0,0,0,12" SelectionChanged="LightSetting_Changed">
+                                <ComboBoxItem Content="Static (Màu tĩnh)" Tag="1"/>
+                                <ComboBoxItem Content="Breath (Thở nhẹ)" Tag="7"/>
+                                <ComboBoxItem Content="Spectrum (Chuyển sắc)" Tag="8"/>
+                                <ComboBoxItem Content="Rolling (Sóng cầu vồng)" Tag="11"/>
+                                <ComboBoxItem Content="Colourful (Đa sắc)" Tag="6"/>
+                                <ComboBoxItem Content="Flowing (Dòng chảy)" Tag="16"/>
+                                <ComboBoxItem Content="Ripples (Gợn sóng khi gõ)" Tag="15"/>
+                                <ComboBoxItem Content="Single On (Sáng phím gõ)" Tag="2"/>
+                                <ComboBoxItem Content="Single Off (Tắt phím gõ)" Tag="3"/>
+                                <ComboBoxItem Content="Glittering (Lấp lánh)" Tag="4"/>
+                                <ComboBoxItem Content="Falling (Mưa rơi)" Tag="5"/>
+                                <ComboBoxItem Content="Outward (Lan tỏa)" Tag="9"/>
+                                <ComboBoxItem Content="Scrolling (Cuộn ngang)" Tag="10"/>
+                                <ComboBoxItem Content="Rotating (Xoay tròn)" Tag="12"/>
+                                <ComboBoxItem Content="Explode (Bùng nổ)" Tag="13"/>
+                                <ComboBoxItem Content="Launch (Phóng tia)" Tag="14"/>
+                                <ComboBoxItem Content="Pulsating (Nhịp đập)" Tag="17"/>
+                                <ComboBoxItem Content="Tilt (Chéo)" Tag="18"/>
+                                <ComboBoxItem Content="Shuttle (Con thoi)" Tag="19"/>
+                                <ComboBoxItem Content="LED Off (Tắt đèn)" Tag="0"/>
+                            </ComboBox>
+
+                            <CheckBox x:Name="ChkKbColorful" Content="{DynamicResource KbChkColorful}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"
+                                      Checked="LightCheck_Changed" Unchecked="LightCheck_Changed"/>
+
+                            <Border Style="{StaticResource InnerCardStyle}" Margin="0,0,0,10">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,4">
+                                        <TextBlock Text="{DynamicResource LblBrightness}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                        <TextBlock x:Name="KbBriValText" Text="5 / 5" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" HorizontalAlignment="Right"/>
+                                    </Grid>
+                                    <Slider x:Name="KbBriSlider" Minimum="0" Maximum="5" Value="5" TickFrequency="1" IsSnapToTickEnabled="True"
+                                            ValueChanged="LightSlider_Changed" PreviewMouseLeftButtonUp="LightSlider_MouseUp"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource InnerCardStyle}" Margin="0,0,0,10">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,4">
+                                        <TextBlock Text="{DynamicResource KbLblSpeed}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                        <TextBlock x:Name="KbSpdValText" Text="3 / 5" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" HorizontalAlignment="Right"/>
+                                    </Grid>
+                                    <Slider x:Name="KbSpdSlider" Minimum="1" Maximum="5" Value="3" TickFrequency="1" IsSnapToTickEnabled="True"
+                                            ValueChanged="LightSlider_Changed" PreviewMouseLeftButtonUp="LightSlider_MouseUp"/>
+                                </StackPanel>
+                            </Border>
+
+                            <TextBlock Text="{DynamicResource KbLblDirection}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                            <ComboBox x:Name="KbDirCombo" SelectionChanged="LightSetting_Changed">
+                                <ComboBoxItem Content="→ Left to Right" Tag="0"/>
+                                <ComboBoxItem Content="← Right to Left" Tag="1"/>
+                                <ComboBoxItem Content="↓ Top to Bottom" Tag="2"/>
+                                <ComboBoxItem Content="↑ Bottom to Top" Tag="3"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </StackPanel>
+
+            <!-- ══════════════════════════════════════════════════════════════ -->
+            <!-- PANEL 2: TFT 128x128 SCREEN (TIME SYNC & IMAGE / GIF)          -->
+            <!-- ══════════════════════════════════════════════════════════════ -->
+            <StackPanel x:Name="PanelTft" Visibility="Collapsed">
+                <Grid Margin="0,0,0,14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Left: Interactive 128x128 TFT Preview -->
+                    <Border Grid.Column="0" Style="{StaticResource CardStyle}" Margin="0,0,14,0" Width="280">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="{DynamicResource KbTftPreviewTitle}" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                            <Border x:Name="TftPreviewFrame" Width="210" Height="210" CornerRadius="14" Background="#000000"
+                                    BorderBrush="{DynamicResource AccentPrimaryBrush}" BorderThickness="2" ClipToBounds="True" Cursor="SizeAll"
+                                    MouseLeftButtonDown="TftPreview_MouseDown" MouseMove="TftPreview_MouseMove"
+                                    MouseLeftButtonUp="TftPreview_MouseUp" MouseWheel="TftPreview_MouseWheel">
+                                <Grid>
+                                    <Image x:Name="TftPreviewImage" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                                    <TextBlock x:Name="TftEmptyHint" Text="128 × 128&#x0a;TFT Screen" FontSize="14" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextMutedBrush}" TextAlignment="Center"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Grid>
+                            </Border>
+                            <TextBlock Text="{DynamicResource KbTftDragHint}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}"
+                                       TextAlignment="Center" TextWrapping="Wrap" Margin="0,8,0,10"/>
+
+                            <Grid Width="210" Margin="0,0,0,4">
+                                <TextBlock Text="{DynamicResource LblZoom}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                <TextBlock x:Name="TftZoomText" Text="100%" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" HorizontalAlignment="Right"/>
+                            </Grid>
+                            <Slider x:Name="TftZoomSlider" Width="210" Minimum="0.5" Maximum="3.5" Value="1.0" SmallChange="0.05"
+                                    ValueChanged="TftZoom_Changed" Margin="0,0,0,8"/>
+                            <Button Content="{DynamicResource BtnResetFit}" Style="{StaticResource GhostButtonStyle}" Width="210" Click="TftResetFit_Click"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Right: Time Sync + Media Upload Controls -->
+                    <StackPanel Grid.Column="1">
+                        <!-- Time Sync Card -->
+                        <Border Style="{StaticResource CardStyle}" Margin="0,0,0,14">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource KbSecTimeSync}" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,4"/>
+                                <TextBlock Text="{DynamicResource KbDescTimeSync}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                                <CheckBox x:Name="ChkAutoSyncTime" Content="{DynamicResource KbChkAutoSyncTime}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"
+                                          Checked="AutoSyncTime_Changed" Unchecked="AutoSyncTime_Changed"/>
+                                <Button Content="{DynamicResource KbBtnSyncTimeNow}" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Left" Click="SyncTime_Click"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Image / GIF Upload Card -->
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource KbSecTftMedia}" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,4"/>
+                                <TextBlock Text="{DynamicResource KbDescTftMedia}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+
+                                <WrapPanel Margin="0,0,0,10">
+                                    <Button Content="{DynamicResource BtnUploadMedia}" Style="{StaticResource GhostButtonStyle}" Margin="0,0,8,6" Click="TftBrowseMedia_Click"/>
+                                    <Button x:Name="BtnUploadTft" Content="{DynamicResource KbBtnPushTft}" Style="{StaticResource AccentButtonStyle}" Margin="0,0,8,6" Click="TftUpload_Click"/>
+                                    <Button x:Name="BtnCancelTft" Content="Hủy / Cancel" Style="{StaticResource GhostButtonStyle}" Visibility="Collapsed" Margin="0,0,0,6" Click="TftCancelUpload_Click"/>
+                                </WrapPanel>
+
+                                <TextBlock x:Name="TftMediaFileText" Text="Chưa chọn file ảnh / GIF" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis" Margin="0,0,0,10"/>
+
+                                <Grid Margin="0,0,0,4">
+                                    <TextBlock Text="{DynamicResource KbLblFrameDelay}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                    <TextBlock x:Name="TftDelayText" Text="80 ms" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" HorizontalAlignment="Right"/>
+                                </Grid>
+                                <Slider x:Name="TftDelaySlider" Minimum="30" Maximum="300" Value="80" TickFrequency="10" IsSnapToTickEnabled="True"
+                                        ValueChanged="TftDelay_Changed" Margin="0,0,0,10"/>
+
+                                <ProgressBar x:Name="TftUploadProgress" Height="8" Minimum="0" Maximum="100" Value="0" Visibility="Collapsed" Margin="0,0,0,6"/>
+                                <TextBlock x:Name="TftUploadStatusText" Text="" FontSize="12" Foreground="{DynamicResource StatusOkBrush}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+
+            <!-- ══════════════════════════════════════════════════════════════ -->
+            <!-- PANEL 3: PER-KEY RGB VISUAL PAINTER                            -->
+            <!-- ══════════════════════════════════════════════════════════════ -->
+            <StackPanel x:Name="PanelPerKey" Visibility="Collapsed">
+                <Border Style="{StaticResource CardStyle}" Margin="0,0,0,14">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{DynamicResource KbSecPerKey}" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                <TextBlock Text="{DynamicResource KbDescPerKey}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                            </StackPanel>
+                            <Button Grid.Column="1" Content="{DynamicResource KbBtnApplyPerKey}" Style="{StaticResource AccentButtonStyle}" VerticalAlignment="Center" Click="ApplyPerKey_Click"/>
+                        </Grid>
+
+                        <!-- Paint Brush Palette Bar -->
+                        <WrapPanel Margin="0,0,0,12" VerticalAlignment="Center">
+                            <TextBlock Text="{DynamicResource KbLblBrushColor}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,10,6"/>
+                            <Button Tag="#EC4899" Width="26" Height="26" Margin="0,0,6,6" Cursor="Hand" Click="BrushSwatch_Click">
+                                <Button.Template><ControlTemplate TargetType="Button"><Border CornerRadius="13" Background="#EC4899" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1.5"/></ControlTemplate></Button.Template>
+                            </Button>
+                            <Button Tag="#8B5CF6" Width="26" Height="26" Margin="0,0,6,6" Cursor="Hand" Click="BrushSwatch_Click">
+                                <Button.Template><ControlTemplate TargetType="Button"><Border CornerRadius="13" Background="#8B5CF6" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1.5"/></ControlTemplate></Button.Template>
+                            </Button>
+                            <Button Tag="#38BDF8" Width="26" Height="26" Margin="0,0,6,6" Cursor="Hand" Click="BrushSwatch_Click">
+                                <Button.Template><ControlTemplate TargetType="Button"><Border CornerRadius="13" Background="#38BDF8" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1.5"/></ControlTemplate></Button.Template>
+                            </Button>
+                            <Button Tag="#10B981" Width="26" Height="26" Margin="0,0,6,6" Cursor="Hand" Click="BrushSwatch_Click">
+                                <Button.Template><ControlTemplate TargetType="Button"><Border CornerRadius="13" Background="#10B981" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1.5"/></ControlTemplate></Button.Template>
+                            </Button>
+                            <Button Tag="#F59E0B" Width="26" Height="26" Margin="0,0,6,6" Cursor="Hand" Click="BrushSwatch_Click">
+                                <Button.Template><ControlTemplate TargetType="Button"><Border CornerRadius="13" Background="#F59E0B" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1.5"/></ControlTemplate></Button.Template>
+                            </Button>
+                            <Button Tag="#EF4444" Width="26" Height="26" Margin="0,0,6,6" Cursor="Hand" Click="BrushSwatch_Click">
+                                <Button.Template><ControlTemplate TargetType="Button"><Border CornerRadius="13" Background="#EF4444" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1.5"/></ControlTemplate></Button.Template>
+                            </Button>
+                            <Button Tag="#FFFFFF" Width="26" Height="26" Margin="0,0,6,6" Cursor="Hand" Click="BrushSwatch_Click">
+                                <Button.Template><ControlTemplate TargetType="Button"><Border CornerRadius="13" Background="#FFFFFF" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1.5"/></ControlTemplate></Button.Template>
+                            </Button>
+                            <Button Tag="#000000" ToolTip="Eraser (Off)" Width="26" Height="26" Margin="0,0,10,6" Cursor="Hand" Click="BrushSwatch_Click">
+                                <Button.Template><ControlTemplate TargetType="Button"><Border CornerRadius="13" Background="#111827" BorderBrush="#94A3B8" BorderThickness="1.5"><TextBlock Text="✕" FontSize="11" Foreground="#94A3B8" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border></ControlTemplate></Button.Template>
+                            </Button>
+                            <Border x:Name="ActiveBrushPreview" Width="24" Height="24" CornerRadius="6" Background="#8B5CF6" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" Margin="0,0,6,6"/>
+                            <TextBox x:Name="BrushHexBox" Text="#8B5CF6" Width="82" FontFamily="Consolas" FontSize="12" Padding="6,4" Margin="0,0,10,6" TextChanged="BrushHexBox_TextChanged"/>
+                            <Button Content="{DynamicResource KbBtnFillAll}" Style="{StaticResource GhostButtonStyle}" Padding="10,5" FontSize="12" Margin="0,0,6,6" Click="PerKeyFillAll_Click"/>
+                            <Button Content="{DynamicResource KbBtnClearAll}" Style="{StaticResource GhostButtonStyle}" Padding="10,5" FontSize="12" Margin="0,0,0,6" Click="PerKeyClearAll_Click"/>
+                        </WrapPanel>
+
+                        <!-- Visual 75% Keyboard Per-Key Canvas -->
+                        <Border Background="#0B0E17" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="12" Padding="10">
+                            <Viewbox Stretch="Uniform" MaxHeight="260">
+                                <Canvas x:Name="PerKeyCanvas" Width="640" Height="248"/>
+                            </Viewbox>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- ══════════════════════════════════════════════════════════════ -->
+            <!-- PANEL 4: KEY REMAPPING & MACRO MANAGER                         -->
+            <!-- ══════════════════════════════════════════════════════════════ -->
+            <StackPanel x:Name="PanelRemap" Visibility="Collapsed">
+                <Border Style="{StaticResource CardStyle}" Margin="0,0,0,14">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{DynamicResource KbSecRemap}" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                <TextBlock Text="{DynamicResource KbDescRemap}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <RadioButton x:Name="LayerTopBtn" Content="Top Layer" IsChecked="True" Style="{StaticResource NavButtonStyle}" Padding="12,6" Margin="0,0,4,0" Checked="Layer_Changed"/>
+                                <RadioButton x:Name="LayerFnBtn" Content="Fn Layer" Style="{StaticResource NavButtonStyle}" Padding="12,6" Checked="Layer_Changed"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Visual 75% Keyboard Remap Canvas -->
+                        <Border Background="#0B0E17" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="12" Padding="10" Margin="0,0,0,12">
+                            <Viewbox Stretch="Uniform" MaxHeight="240">
+                                <Canvas x:Name="RemapCanvas" Width="640" Height="248"/>
+                            </Viewbox>
+                        </Border>
+
+                        <!-- Selected Key Editor -->
+                        <Border Style="{StaticResource InnerCardStyle}">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,10">
+                                    <TextBlock x:Name="SelectedKeyTitle" Text="Chọn 1 phím trên sơ đồ phía trên để đổi chức năng" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                                    <Button Content="{DynamicResource KbBtnApplyKey}" Style="{StaticResource AccentButtonStyle}" Padding="14,6" HorizontalAlignment="Right" Click="ApplyKeyRemap_Click"/>
+                                </Grid>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1*"/>
+                                        <ColumnDefinition Width="1.4*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                                        <TextBlock Text="{DynamicResource KbLblActionType}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                        <ComboBox x:Name="RemapActionTypeCombo" SelectionChanged="RemapActionType_Changed">
+                                            <ComboBoxItem Content="Mặc định (Default Key)" Tag="Default"/>
+                                            <ComboBoxItem Content="Đổi sang phím / Tổ hợp phím" Tag="KeyCombo"/>
+                                            <ComboBoxItem Content="Đa phương tiện (Multimedia)" Tag="Multimedia"/>
+                                            <ComboBoxItem Content="Chức năng chuột (Mouse)" Tag="Mouse"/>
+                                            <ComboBoxItem Content="Phím tắt Windows" Tag="Shortcut"/>
+                                            <ComboBoxItem Content="Chạy Macro đã tạo" Tag="Macro"/>
+                                            <ComboBoxItem Content="Vô hiệu hóa phím (Disable)" Tag="Disable"/>
+                                        </ComboBox>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="1">
+                                        <!-- KeyCombo sub-panel -->
+                                        <StackPanel x:Name="RemapKeyComboPanel" Visibility="Collapsed">
+                                            <TextBlock Text="Tổ hợp + Phím đích" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                            <WrapPanel Margin="0,0,0,6">
+                                                <CheckBox x:Name="ModCtrl" Content="Ctrl" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,10,0"/>
+                                                <CheckBox x:Name="ModShift" Content="Shift" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,10,0"/>
+                                                <CheckBox x:Name="ModAlt" Content="Alt" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,10,0"/>
+                                                <CheckBox x:Name="ModWin" Content="Win" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                            </WrapPanel>
+                                            <ComboBox x:Name="RemapTargetKeyCombo"/>
+                                        </StackPanel>
+
+                                        <!-- Multimedia sub-panel -->
+                                        <StackPanel x:Name="RemapMediaPanel" Visibility="Collapsed">
+                                            <TextBlock Text="Lệnh Multimedia" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                            <ComboBox x:Name="RemapMediaCombo">
+                                                <ComboBoxItem Content="Play / Pause" Tag="1"/>
+                                                <ComboBoxItem Content="Stop" Tag="2"/>
+                                                <ComboBoxItem Content="Previous Track" Tag="3"/>
+                                                <ComboBoxItem Content="Next Track" Tag="4"/>
+                                                <ComboBoxItem Content="Volume +" Tag="5"/>
+                                                <ComboBoxItem Content="Volume -" Tag="6"/>
+                                                <ComboBoxItem Content="Mute" Tag="7"/>
+                                            </ComboBox>
+                                        </StackPanel>
+
+                                        <!-- Mouse sub-panel -->
+                                        <StackPanel x:Name="RemapMousePanel" Visibility="Collapsed">
+                                            <TextBlock Text="Nút chuột" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                            <ComboBox x:Name="RemapMouseCombo">
+                                                <ComboBoxItem Content="Left Click" Tag="1"/>
+                                                <ComboBoxItem Content="Middle Click" Tag="2"/>
+                                                <ComboBoxItem Content="Right Click" Tag="3"/>
+                                                <ComboBoxItem Content="Double Click" Tag="4"/>
+                                                <ComboBoxItem Content="Scroll Up" Tag="5"/>
+                                                <ComboBoxItem Content="Scroll Down" Tag="6"/>
+                                                <ComboBoxItem Content="Mouse 4 (Back)" Tag="7"/>
+                                                <ComboBoxItem Content="Mouse 5 (Forward)" Tag="8"/>
+                                            </ComboBox>
+                                        </StackPanel>
+
+                                        <!-- Shortcut sub-panel -->
+                                        <StackPanel x:Name="RemapShortcutPanel" Visibility="Collapsed">
+                                            <TextBlock Text="Phím tắt hệ thống" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                            <ComboBox x:Name="RemapShortcutCombo">
+                                                <ComboBoxItem Content="Show Desktop (Win + D)" Tag="1"/>
+                                                <ComboBoxItem Content="File Explorer (Win + E)" Tag="2"/>
+                                                <ComboBoxItem Content="Lock PC (Win + L)" Tag="3"/>
+                                                <ComboBoxItem Content="Close Tab (Ctrl + W)" Tag="4"/>
+                                                <ComboBoxItem Content="Switch Window (Alt + Tab)" Tag="5"/>
+                                                <ComboBoxItem Content="Copy (Ctrl + C)" Tag="6"/>
+                                                <ComboBoxItem Content="Paste (Ctrl + V)" Tag="7"/>
+                                                <ComboBoxItem Content="Cut (Ctrl + X)" Tag="8"/>
+                                            </ComboBox>
+                                        </StackPanel>
+
+                                        <!-- Macro sub-panel -->
+                                        <StackPanel x:Name="RemapMacroPanel" Visibility="Collapsed">
+                                            <TextBlock Text="Chọn Macro &amp; Chế độ lặp" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="1.2*"/>
+                                                    <ColumnDefinition Width="1*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <ComboBox x:Name="RemapMacroSelectCombo" Grid.Column="0" Margin="0,0,8,0"/>
+                                                <ComboBox x:Name="RemapMacroModeCombo" Grid.Column="1">
+                                                    <ComboBoxItem Content="Chạy 1 lần" Tag="1"/>
+                                                    <ComboBoxItem Content="Giữ để lặp" Tag="4"/>
+                                                    <ComboBoxItem Content="Bấm bật / Bấm tắt" Tag="3"/>
+                                                </ComboBox>
+                                            </Grid>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <!-- Macro Manager Card -->
+                <Border Style="{StaticResource CardStyle}" Margin="0,0,0,14">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{DynamicResource KbSecMacro}" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                <TextBlock Text="{DynamicResource KbDescMacro}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                            </StackPanel>
+                            <Button Grid.Column="1" Content="{DynamicResource KbBtnUploadMacros}" Style="{StaticResource AccentButtonStyle}" VerticalAlignment="Center" Click="UploadMacros_Click"/>
+                        </Grid>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Left: Macro List -->
+                            <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                                <WrapPanel Margin="0,0,0,8">
+                                    <Button Content="+ Thêm" Style="{StaticResource GhostButtonStyle}" Padding="10,5" FontSize="12" Margin="0,0,6,0" Click="MacroAdd_Click"/>
+                                    <Button Content="Xóa" Style="{StaticResource GhostButtonStyle}" Padding="10,5" FontSize="12" Click="MacroDelete_Click"/>
+                                </WrapPanel>
+                                <ListBox x:Name="MacroListBox" Height="150" Background="{DynamicResource BgCardAltBrush}" Foreground="{DynamicResource TextPrimaryBrush}"
+                                         BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" SelectionChanged="MacroList_SelectionChanged"/>
+                            </StackPanel>
+
+                            <!-- Right: Macro Step Editor -->
+                            <StackPanel Grid.Column="1">
+                                <WrapPanel Margin="0,0,0,8" VerticalAlignment="Center">
+                                    <ComboBox x:Name="MacroKeyPicker" Width="130" Margin="0,0,6,6"/>
+                                    <TextBox x:Name="MacroDelayBox" Text="30" Width="56" FontFamily="Consolas" Margin="0,0,4,6" ToolTip="Delay (ms)"/>
+                                    <TextBlock Text="ms" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,6"/>
+                                    <Button Content="+ Nhấn &amp; Nhả phím" Style="{StaticResource GhostButtonStyle}" Padding="10,5" FontSize="12" Margin="0,0,6,6" Click="MacroAddKeyTap_Click"/>
+                                    <Button Content="+ Click Trái" Style="{StaticResource GhostButtonStyle}" Padding="10,5" FontSize="12" Margin="0,0,6,6" Click="MacroAddLeftClick_Click"/>
+                                    <Button Content="Xóa bước" Style="{StaticResource GhostButtonStyle}" Padding="10,5" FontSize="12" Margin="0,0,0,6" Click="MacroRemoveStep_Click"/>
+                                </WrapPanel>
+                                <ListBox x:Name="MacroStepsListBox" Height="150" Background="{DynamicResource BgCardAltBrush}" Foreground="{DynamicResource TextPrimaryBrush}"
+                                         BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" FontFamily="Consolas" FontSize="12"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- ══════════════════════════════════════════════════════════════ -->
+            <!-- PANEL 5: KEYBOARD SYSTEM SETTINGS                              -->
+            <!-- ══════════════════════════════════════════════════════════════ -->
+            <StackPanel x:Name="PanelSettings" Visibility="Collapsed">
+                <Border Style="{StaticResource CardStyle}" Margin="0,0,0,14">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{DynamicResource KbSecSystem}" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                <TextBlock Text="{DynamicResource KbDescSystem}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                            </StackPanel>
+                            <Button Grid.Column="1" Content="{DynamicResource KbBtnApplySystem}" Style="{StaticResource AccentButtonStyle}" VerticalAlignment="Center" Click="ApplySystemSettings_Click"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1*"/>
+                                <ColumnDefinition Width="1*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" Style="{StaticResource InnerCardStyle}" Margin="0,0,10,0">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource KbLblSleep}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                                    <ComboBox x:Name="SleepTimeCombo">
+                                        <ComboBoxItem Content="Không ngủ (No Sleep)" Tag="0"/>
+                                        <ComboBoxItem Content="1 phút (1 min)" Tag="1"/>
+                                        <ComboBoxItem Content="5 phút (5 min)" Tag="2"/>
+                                        <ComboBoxItem Content="30 phút (30 min)" Tag="3"/>
+                                    </ComboBox>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="1" Style="{StaticResource InnerCardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource KbLblDebounce}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                                    <ComboBox x:Name="DebounceCombo">
+                                        <ComboBoxItem Content="Level 1 — Siêu nhạy (2–6 ms)" Tag="1"/>
+                                        <ComboBoxItem Content="Level 2 — Cân bằng mặc định (5–9 ms)" Tag="2"/>
+                                        <ComboBoxItem Content="Level 3 — Ổn định (8–12 ms)" Tag="3"/>
+                                        <ComboBoxItem Content="Level 4 — Chống double-click (13–17 ms)" Tag="4"/>
+                                        <ComboBoxItem Content="Level 5 — Lọc tối đa (17–21 ms)" Tag="5"/>
+                                    </ComboBox>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <Border Style="{StaticResource InnerCardStyle}" Margin="0,0,0,14">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource KbSecLockKeys}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                                <CheckBox x:Name="ChkDisableWin" Content="{DynamicResource KbChkDisWin}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                                <CheckBox x:Name="ChkDisableAltF4" Content="{DynamicResource KbChkDisAltF4}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                                <CheckBox x:Name="ChkDisableAltTab" Content="{DynamicResource KbChkDisAltTab}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                                <CheckBox x:Name="ChkFnToggle" Content="{DynamicResource KbChkFnToggle}" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            </StackPanel>
+                        </Border>
+
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="{DynamicResource KbBtnFactoryReset}" Style="{StaticResource GhostButtonStyle}" Click="FactoryReset_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- Bottom Status Feedback -->
+            <TextBlock x:Name="KbStatusText" Text="" FontSize="12" Foreground="{DynamicResource StatusOkBrush}" Margin="2,0,0,8"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

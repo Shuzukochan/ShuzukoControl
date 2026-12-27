@@ -27,12 +27,13 @@ public sealed class PeripheralBatteryService
 
     private readonly object _lock = new();
     private readonly RazerHeadsetController _razerHeadset;
+    private readonly XinmengKeyboardController _xinmengKeyboard;
     private PeripheralBatteryInfo _lastLogi = new() { Id = "logitech_gpro", Name = "Logitech G Pro Wireless", DeviceKind = "Mouse" };
-    private PeripheralBatteryInfo _lastXinmeng = new() { Id = "xinmeng_m75_pro", Name = "Xinmeng M75 Pro", DeviceKind = "Keyboard" };
 
-    public PeripheralBatteryService(RazerHeadsetController? razerHeadset = null)
+    public PeripheralBatteryService(RazerHeadsetController? razerHeadset = null, XinmengKeyboardController? xinmengKeyboard = null)
     {
         _razerHeadset = razerHeadset ?? new RazerHeadsetController();
+        _xinmengKeyboard = xinmengKeyboard ?? new XinmengKeyboardController();
     }
 
     public List<PeripheralBatteryInfo> ReadAll()
@@ -279,91 +280,6 @@ public sealed class PeripheralBatteryService
 
     private PeripheralBatteryInfo ReadXinmengM75Pro()
     {
-        var dev33 = DeviceList.Local.GetHidDevices(XinmengVid, XinmengPid)
-            .FirstOrDefault(d => d.GetMaxOutputReportLength() == 33 && d.GetMaxInputReportLength() == 33);
-
-        if (dev33 == null)
-        {
-            return new PeripheralBatteryInfo
-            {
-                Id = "xinmeng_m75_pro",
-                Name = "Xinmeng M75 Pro",
-                DeviceKind = "Keyboard",
-                IsConnected = false,
-                BatteryPercent = -1,
-                ConnectionMode = "Offline"
-            };
-        }
-
-        if (dev33.TryOpen(out var stream))
-        {
-            using (stream)
-            {
-                stream.ReadTimeout = 800;
-                stream.WriteTimeout = 800;
-                try
-                {
-                    // Verified SONiX 33-byte FF60:0061 battery query for Xinmeng M75 Pro (05AC:024F)
-                    byte[] req = new byte[33];
-                    req[0] = 0x00;
-                    req[1] = 0x20;
-                    req[2] = 0x01;
-                    req[32] = 0x21;
-                    stream.Write(req, 0, 33);
-
-                    byte[] resp = new byte[33];
-                    for (int attempt = 0; attempt < 6; attempt++)
-                    {
-                        int n = stream.Read(resp, 0, 33);
-                        if (n >= 6 && resp[1] == 0x20 && resp[2] == 0x01 && resp[4] >= 1 && resp[4] <= 100)
-                        {
-                            int pct = resp[4];
-                            bool charging = resp[3] == 0x01 || resp[5] == 0x01;
-                            _lastXinmeng = new PeripheralBatteryInfo
-                            {
-                                Id = "xinmeng_m75_pro",
-                                Name = "Xinmeng M75 Pro",
-                                DeviceKind = "Keyboard",
-                                IsConnected = true,
-                                BatteryPercent = pct,
-                                IsCharging = charging,
-                                IsFull = pct >= 100,
-                                ConnectionMode = "2.4GHz Wireless",
-                                LastUpdated = DateTime.Now
-                            };
-                            return _lastXinmeng;
-                        }
-                    }
-                }
-                catch { }
-            }
-        }
-
-        // Preserve last known battery % if keyboard is currently in wireless power-saving sleep
-        if (_lastXinmeng.BatteryPercent >= 0)
-        {
-            return new PeripheralBatteryInfo
-            {
-                Id = _lastXinmeng.Id,
-                Name = _lastXinmeng.Name,
-                DeviceKind = _lastXinmeng.DeviceKind,
-                IsConnected = true,
-                BatteryPercent = _lastXinmeng.BatteryPercent,
-                IsCharging = false,
-                IsFull = _lastXinmeng.IsFull,
-                ConnectionMode = "2.4GHz (Sleep)",
-                LastUpdated = _lastXinmeng.LastUpdated
-            };
-        }
-
-        return new PeripheralBatteryInfo
-        {
-            Id = "xinmeng_m75_pro",
-            Name = "Xinmeng M75 Pro",
-            DeviceKind = "Keyboard",
-            IsConnected = true,
-            BatteryPercent = -1,
-            ConnectionMode = "2.4GHz (Wake key to read)"
-        };
+        return _xinmengKeyboard.ReadBattery();
     }
 }

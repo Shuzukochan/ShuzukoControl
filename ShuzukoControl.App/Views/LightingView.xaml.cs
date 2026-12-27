@@ -145,6 +145,9 @@ public partial class LightingView : System.Windows.Controls.UserControl
     {
         App.Engine.SaveSettings();
         App.Engine.ApplyRgbProfile();
-        StatusText.Text = $"✓ Applied {GetCurrentZone().PrimaryColorHex} ({GetCurrentZone().Effect}) at {DateTime.Now:HH:mm:ss} — NZXT:{(App.Engine.NzxtRgb.IsConnected ? "OK" : "OFF")} | MSI:{(App.Engine.MsiMystic.IsConnected ? "OK" : "OFF")} | RTX 5060 Ti:{(App.Engine.ColorfulGpu.IsConnected ? "OK" : "OFF")}";
+        string kbStr = App.Engine.Settings.XinmengKeyboard.SyncWithCaseRgb
+            ? $" | M75 Pro:{(App.Engine.XinmengKeyboard.IsConnected ? "OK" : "OFF")}"
+            : "";
+        StatusText.Text = $"✓ Applied {GetCurrentZone().PrimaryColorHex} ({GetCurrentZone().Effect}) at {DateTime.Now:HH:mm:ss} — NZXT:{(App.Engine.NzxtRgb.IsConnected ? "OK" : "OFF")} | MSI:{(App.Engine.MsiMystic.IsConnected ? "OK" : "OFF")} | RTX 5060 Ti:{(App.Engine.ColorfulGpu.IsConnected ? "OK" : "OFF")}{kbStr}";
     }
 }

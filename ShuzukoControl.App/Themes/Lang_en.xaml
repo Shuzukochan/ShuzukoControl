@@ -7,6 +7,7 @@
     <sys:String x:Key="NavCooling">Cooling &amp; Fans</sys:String>
     <sys:String x:Key="NavLighting">RGB Studio</sys:String>
     <sys:String x:Key="NavKrakenLcd">Kraken LCD</sys:String>
+    <sys:String x:Key="NavKeyboard">M75 Pro Keyboard</sys:String>
     <sys:String x:Key="NavAudio">Razer Audio</sys:String>
     <sys:String x:Key="NavSettings">Settings</sys:String>
 
@@ -140,4 +141,56 @@
     <sys:String x:Key="OptAutoOff15">15 minutes</sys:String>
     <sys:String x:Key="OptAutoOff30">30 minutes</sys:String>
     <sys:String x:Key="OptAutoOff60">60 minutes</sys:String>
+
+    <!-- Xinmeng M75 Pro Keyboard -->
+    <sys:String x:Key="KbTitle">Xinmeng M75 Pro Keyboard</sys:String>
+    <sys:String x:Key="KbSub">RGB Lighting, Case Sync, 128×128 TFT Screen, Per-Key RGB, Key Remapping &amp; Hardware Macros</sys:String>
+    <sys:String x:Key="KbBtnSyncTimeQuick">🕒 Sync TFT Clock</sys:String>
+    <sys:String x:Key="KbTabLighting">Lighting</sys:String>
+    <sys:String x:Key="KbTabTft">TFT Screen</sys:String>
+    <sys:String x:Key="KbTabPerKey">Per-Key RGB</sys:String>
+    <sys:String x:Key="KbTabRemap">Remap &amp; Macro</sys:String>
+    <sys:String x:Key="KbTabSettings">Settings</sys:String>
+    <sys:String x:Key="KbChkSyncCase">Sync Keyboard RGB with 9 Case Fans &amp; RTX 5060 Ti</sys:String>
+    <sys:String x:Key="KbDescSyncCase">When enabled, color changes in RGB Studio automatically update your Xinmeng M75 Pro.</sys:String>
+    <sys:String x:Key="KbBtnApplyLight">Apply Lighting</sys:String>
+    <sys:String x:Key="KbSecLightColor">Keyboard Backlight Color</sys:String>
+    <sys:String x:Key="KbLblEffect">Lighting Effect (20 Modes)</sys:String>
+    <sys:String x:Key="KbChkColorful">Colorful / Rainbow Palette Mode</sys:String>
+    <sys:String x:Key="KbLblSpeed">Animation Speed</sys:String>
+    <sys:String x:Key="KbLblDirection">Effect Direction</sys:String>
+    <sys:String x:Key="KbTftPreviewTitle">128×128 TFT Screen Preview</sys:String>
+    <sys:String x:Key="KbTftDragHint">Drag to pan • Scroll wheel to zoom</sys:String>
+    <sys:String x:Key="KbSecTimeSync">1. Windows Clock Synchronization</sys:String>
+    <sys:String x:Key="KbDescTimeSync">Sync exact Windows time, date, and weekday to the M75 Pro TFT screen (works over both 2.4GHz and USB).</sys:String>
+    <sys:String x:Key="KbChkAutoSyncTime">Auto-sync keyboard clock whenever Shuzuko Control launches</sys:String>
+    <sys:String x:Key="KbBtnSyncTimeNow">Sync Time Now</sys:String>
+    <sys:String x:Key="KbSecTftMedia">2. Upload Custom Image or Animated GIF (128×128)</sys:String>
+    <sys:String x:Key="KbDescTftMedia">Supports PNG, JPG, and animated GIFs. USB-C wired supports fast transfer up to 255 frames; 2.4GHz supports static images and short GIFs (up to 24 frames).</sys:String>
+    <sys:String x:Key="KbBtnPushTft">Upload to TFT Screen</sys:String>
+    <sys:String x:Key="KbLblFrameDelay">Default GIF Frame Delay</sys:String>
+    <sys:String x:Key="KbSecPerKey">Per-Key RGB Lighting Painter (User Lighting)</sys:String>
+    <sys:String x:Key="KbDescPerKey">Pick a brush color below, click or drag across keys to paint, then click Apply to save to the keyboard.</sys:String>
+    <sys:String x:Key="KbBtnApplyPerKey">Apply Per-Key RGB</sys:String>
+    <sys:String x:Key="KbLblBrushColor">Brush:</sys:String>
+    <sys:String x:Key="KbBtnFillAll">Fill All</sys:String>
+    <sys:String x:Key="KbBtnClearAll">Clear All</sys:String>
+    <sys:String x:Key="KbSecRemap">Key Remapping (Top Layer &amp; Fn Layer)</sys:String>
+    <sys:String x:Key="KbDescRemap">Select Top or Fn layer, click any key on the 75% layout, and assign a new function.</sys:String>
+    <sys:String x:Key="KbBtnApplyKey">Save Key Binding</sys:String>
+    <sys:String x:Key="KbLblActionType">Assigned Action</sys:String>
+    <sys:String x:Key="KbSecMacro">Hardware Macro Manager</sys:String>
+    <sys:String x:Key="KbDescMacro">Create keystroke or mouse sequences, upload them to onboard memory, then assign to any key above.</sys:String>
+    <sys:String x:Key="KbBtnUploadMacros">Upload Macros to Keyboard</sys:String>
+    <sys:String x:Key="KbSecSystem">Keyboard System Settings</sys:String>
+    <sys:String x:Key="KbDescSystem">Configure wireless sleep timeout, key debounce level, and gaming lock keys.</sys:String>
+    <sys:String x:Key="KbBtnApplySystem">Apply Settings</sys:String>
+    <sys:String x:Key="KbLblSleep">Wireless Sleep Timeout</sys:String>
+    <sys:String x:Key="KbLblDebounce">Key Response Time (Debounce)</sys:String>
+    <sys:String x:Key="KbSecLockKeys">Gaming Key Locks &amp; Fn Mode</sys:String>
+    <sys:String x:Key="KbChkDisWin">Disable Windows Key</sys:String>
+    <sys:String x:Key="KbChkDisAltF4">Disable Alt + F4</sys:String>
+    <sys:String x:Key="KbChkDisAltTab">Disable Alt + Tab</sys:String>
+    <sys:String x:Key="KbChkFnToggle">Toggle Fn layer on press (instead of hold)</sys:String>
+    <sys:String x:Key="KbBtnFactoryReset">Factory Reset Keyboard</sys:String>
 </ResourceDictionary>

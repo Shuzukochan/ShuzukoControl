@@ -21,6 +21,7 @@ public sealed class ShuzukoEngine : IDisposable
     public MsiMysticLightController MsiMystic { get; } = new();
     public ColorfulGpuController ColorfulGpu { get; } = new();
     public RazerHeadsetController RazerHeadset { get; } = new();
+    public XinmengKeyboardController XinmengKeyboard { get; } = new();
     public WindowsAudioSwitcher AudioSwitcher { get; } = new();
     public PeripheralBatteryService Peripherals { get; }
 
@@ -45,7 +46,7 @@ public sealed class ShuzukoEngine : IDisposable
 
     public ShuzukoEngine()
     {
-        Peripherals = new PeripheralBatteryService(RazerHeadset);
+        Peripherals = new PeripheralBatteryService(RazerHeadset, XinmengKeyboard);
         LoadSettings();
     }
 
@@ -72,6 +73,11 @@ public sealed class ShuzukoEngine : IDisposable
         {
             ApplyRgbProfile();
             ApplyKrakenLcdSettings();
+        }
+
+        if (Settings.XinmengKeyboard.AutoSyncTimeOnStartup && XinmengKeyboard.IsConnected)
+        {
+            _ = Task.Run(() => XinmengKeyboard.SyncTimeNow());
         }
     }
 
@@ -465,6 +471,11 @@ public sealed class ShuzukoEngine : IDisposable
         if (NzxtRgb.IsConnected) NzxtRgb.ApplyZone(nzxtCfg);
         if (MsiMystic.IsConnected) MsiMystic.ApplyZone(msiCfg);
         if (ColorfulGpu.IsConnected) ColorfulGpu.ApplyZone(gpuCfg);
+        if (Settings.XinmengKeyboard.SyncWithCaseRgb && XinmengKeyboard.IsConnected)
+        {
+            var kbZone = rgb.SyncAllZones ? rgb.MasterZone : gpuCfg;
+            _ = Task.Run(() => XinmengKeyboard.ApplyRgbZone(kbZone, Settings.XinmengKeyboard));
+        }
     }
 
     public void ApplyKrakenLcdSettings()
