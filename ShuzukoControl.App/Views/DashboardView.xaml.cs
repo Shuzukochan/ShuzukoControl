@@ -159,7 +159,7 @@ public partial class DashboardView : System.Windows.Controls.UserControl
             "2.4GHz Lightspeed" => vi ? "Không dây Lightspeed 2.4GHz" : "Lightspeed 2.4GHz Wireless",
             "2.4GHz Wireless" => vi ? "Không dây 2.4GHz Dongle" : "2.4GHz Wireless Dongle",
             "2.4GHz HyperSpeed" => vi ? "2.4GHz HyperSpeed" : "2.4GHz HyperSpeed",
-            "Docked / Charging" => vi ? "⚡ Đang sạc trong dock" : "⚡ Charging in Dock",
+            "Docked / Charging" => vi ? "⚡ Đang sạc trong dock (mở nắp để cập nhật %)" : "⚡ Charging in Dock (open lid to refresh %)",
             "2.4GHz (In Case / Sleep)" => vi ? "Đang trong hộp sạc" : "In Charging Case",
             "2.4GHz (Sleep)" => vi ? "Đang ngủ (lưu mức pin gần nhất)" : "Sleeping (last known level)",
             "2.4GHz (Wake key to read)" => vi ? "Bấm 1 phím bất kỳ để đọc pin" : "Press any key to wake & read",

@@ -18,6 +18,7 @@ public partial class MainWindow : Window
     private readonly KrakenLcdView _krakenLcdView = new();
     private readonly KeyboardView _keyboardView = new();
     private readonly AudioView _audioView = new();
+    private readonly NetworkView _networkView = new();
     private readonly SettingsView _settingsView = new();
     private int _lastFanChannelCount = -1;
     private bool _isCustomMaximized;
@@ -87,6 +88,7 @@ public partial class MainWindow : Window
         else if (NavKrakenLcd.IsChecked == true) MainContentHost.Content = _krakenLcdView;
         else if (NavKeyboard.IsChecked == true) { MainContentHost.Content = _keyboardView; _keyboardView.RefreshStatus(); }
         else if (NavAudio.IsChecked == true) { MainContentHost.Content = _audioView; _audioView.RefreshFromHardwareAsync(); }
+        else if (NavNetwork.IsChecked == true) { MainContentHost.Content = _networkView; _networkView.RefreshState(); }
         else if (NavSettings.IsChecked == true) { _settingsView.RefreshStatus(); MainContentHost.Content = _settingsView; }
     }
 

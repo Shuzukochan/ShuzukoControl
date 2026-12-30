@@ -9,6 +9,7 @@
     <sys:String x:Key="NavKrakenLcd">Màn hình Kraken</sys:String>
     <sys:String x:Key="NavKeyboard">Bàn phím M75 Pro</sys:String>
     <sys:String x:Key="NavAudio">Tai nghe Razer</sys:String>
+    <sys:String x:Key="NavNetwork">Mạng (GoodbyeDPI)</sys:String>
     <sys:String x:Key="NavSettings">Cài đặt</sys:String>
 
     <!-- Dashboard -->
@@ -193,4 +194,27 @@
     <sys:String x:Key="KbChkDisAltTab">Khóa tổ hợp Alt + Tab</sys:String>
     <sys:String x:Key="KbChkFnToggle">Chế độ bấm bật/tắt Fn (thay vì phải giữ phím Fn)</sys:String>
     <sys:String x:Key="KbBtnFactoryReset">Khôi phục mặc định bàn phím (Factory Reset)</sys:String>
+
+    <!-- Network / GoodbyeDPI -->
+    <sys:String x:Key="NetTitle">GoodbyeDPI (Mở chặn Steam &amp; Web)</sys:String>
+    <sys:String x:Key="NetSub">Quản lý rời an toàn (không nhúng WinDivert vào bộ cài) • Chạy ngầm không hiện cửa sổ CMD • Tách biệt Riot Vanguard</sys:String>
+    <sys:String x:Key="NetBtnStart">Bật GoodbyeDPI</sys:String>
+    <sys:String x:Key="NetSecSource">1. Tệp GoodbyeDPI chính chủ (GitHub ValdikSS)</sys:String>
+    <sys:String x:Key="NetDescSource">Giữ tách rời khỏi bộ cài để Shuzuko Control sạch 100% với Windows Defender. Bấm tải bản chính chủ hoặc chọn file goodbyedpi.exe bạn đã có sẵn.</sys:String>
+    <sys:String x:Key="NetBtnDownload">Tải bản chính chủ (0.2.3rc3)</sys:String>
+    <sys:String x:Key="NetBtnBrowse">Chọn goodbyedpi.exe có sẵn...</sys:String>
+    <sys:String x:Key="NetBtnOpenFolder">Mở thư mục</sys:String>
+    <sys:String x:Key="NetSecPreset">2. Chế độ chạy &amp; Loại trừ Riot Vanguard</sys:String>
+    <sys:String x:Key="NetLblPreset">Bộ tham số GoodbyeDPI</sys:String>
+    <sys:String x:Key="NetLblCustomArgs">Tham số dòng lệnh tùy chỉnh</sys:String>
+    <sys:String x:Key="NetChkAutoStart">Tự động bật GoodbyeDPI khi mở Shuzuko Control</sys:String>
+    <sys:String x:Key="NetChkCloudflareDns">Định tuyến DNS Cloudflare (1.1.1.1:1253)</sys:String>
+    <sys:String x:Key="NetSecRiot">Bảo vệ chống xung đột Riot Vanguard</sys:String>
+    <sys:String x:Key="NetChkAutoPauseRiot">Tự tạm dừng &amp; gỡ WinDivert khi mở game Riot (KHÔNG dừng Steam / CS2)</sys:String>
+    <sys:String x:Key="NetDescRiot">Vanguard kiểm tra driver kernel WinDivert64.sys khi chơi Valorant / LoL. Khi thoát game Riot, GoodbyeDPI sẽ tự bật lại ngay.</sys:String>
+    <sys:String x:Key="NetBtnSaveApply">Lưu &amp; Áp dụng</sys:String>
+    <sys:String x:Key="NetSecDomains">3. Phạm vi tên miền áp dụng (--blacklist)</sys:String>
+    <sys:String x:Key="NetChkDomainOnly">Chỉ áp dụng cho các tên miền bên dưới (loại trừ toàn bộ traffic Riot &amp; game khác)</sys:String>
+    <sys:String x:Key="NetDescDomains">Mỗi dòng 1 tên miền. Khi bật, GoodbyeDPI chỉ xử lý đúng gói tin của Steam/web trong danh sách — không đụng tới server game hay dịch vụ khác.</sys:String>
+    <sys:String x:Key="NetSecLog">Nhật ký hoạt động trực tiếp</sys:String>
 </ResourceDictionary>

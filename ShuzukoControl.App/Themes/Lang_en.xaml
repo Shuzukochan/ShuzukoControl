@@ -9,6 +9,7 @@
     <sys:String x:Key="NavKrakenLcd">Kraken LCD</sys:String>
     <sys:String x:Key="NavKeyboard">M75 Pro Keyboard</sys:String>
     <sys:String x:Key="NavAudio">Razer Audio</sys:String>
+    <sys:String x:Key="NavNetwork">Network (GoodbyeDPI)</sys:String>
     <sys:String x:Key="NavSettings">Settings</sys:String>
 
     <!-- Dashboard -->
@@ -193,4 +194,27 @@
     <sys:String x:Key="KbChkDisAltTab">Disable Alt + Tab</sys:String>
     <sys:String x:Key="KbChkFnToggle">Toggle Fn layer on press (instead of hold)</sys:String>
     <sys:String x:Key="KbBtnFactoryReset">Factory Reset Keyboard</sys:String>
+
+    <!-- Network / GoodbyeDPI -->
+    <sys:String x:Key="NetTitle">GoodbyeDPI Manager</sys:String>
+    <sys:String x:Key="NetSub">Clean external runner (WinDivert excluded from installer) • Runs hidden • Riot Vanguard isolation</sys:String>
+    <sys:String x:Key="NetBtnStart">Start GoodbyeDPI</sys:String>
+    <sys:String x:Key="NetSecSource">1. Official GoodbyeDPI Binary (GitHub ValdikSS)</sys:String>
+    <sys:String x:Key="NetDescSource">Kept external so ShuzukoControl-Setup.exe stays 100% clean with Windows Defender. Download the official release directly or point to an existing goodbyedpi.exe.</sys:String>
+    <sys:String x:Key="NetBtnDownload">Download Official (0.2.3rc3)</sys:String>
+    <sys:String x:Key="NetBtnBrowse">Browse existing goodbyedpi.exe...</sys:String>
+    <sys:String x:Key="NetBtnOpenFolder">Open Folder</sys:String>
+    <sys:String x:Key="NetSecPreset">2. Mode &amp; Riot Vanguard Exclusion</sys:String>
+    <sys:String x:Key="NetLblPreset">GoodbyeDPI Preset</sys:String>
+    <sys:String x:Key="NetLblCustomArgs">Custom CLI Arguments</sys:String>
+    <sys:String x:Key="NetChkAutoStart">Auto-start GoodbyeDPI when Shuzuko Control launches</sys:String>
+    <sys:String x:Key="NetChkCloudflareDns">Redirect DNS via Cloudflare (1.1.1.1:1253)</sys:String>
+    <sys:String x:Key="NetSecRiot">Riot Vanguard Kernel Protection</sys:String>
+    <sys:String x:Key="NetChkAutoPauseRiot">Auto-pause &amp; unload WinDivert for Riot games only (never pauses Steam / CS2)</sys:String>
+    <sys:String x:Key="NetDescRiot">Vanguard scans kernel drivers like WinDivert64.sys when launching Valorant / LoL. GoodbyeDPI automatically resumes when you exit Riot games.</sys:String>
+    <sys:String x:Key="NetBtnSaveApply">Save &amp; Apply</sys:String>
+    <sys:String x:Key="NetSecDomains">3. Scoped Domain List (--blacklist)</sys:String>
+    <sys:String x:Key="NetChkDomainOnly">Only process domains listed below (excludes Riot &amp; all other traffic)</sys:String>
+    <sys:String x:Key="NetDescDomains">One domain per line. When checked, GoodbyeDPI only touches Steam/selected sites while leaving Riot, CS2 match servers, and all other apps untouched.</sys:String>
+    <sys:String x:Key="NetSecLog">Live Output Log</sys:String>
 </ResourceDictionary>

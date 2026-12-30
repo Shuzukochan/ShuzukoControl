@@ -22,6 +22,7 @@ public sealed class ShuzukoEngine : IDisposable
     public ColorfulGpuController ColorfulGpu { get; } = new();
     public RazerHeadsetController RazerHeadset { get; } = new();
     public XinmengKeyboardController XinmengKeyboard { get; } = new();
+    public GoodbyeDpiManager GoodbyeDpi { get; } = new();
     public WindowsAudioSwitcher AudioSwitcher { get; } = new();
     public PeripheralBatteryService Peripherals { get; }
 
@@ -78,6 +79,11 @@ public sealed class ShuzukoEngine : IDisposable
         if (Settings.XinmengKeyboard.AutoSyncTimeOnStartup && XinmengKeyboard.IsConnected)
         {
             _ = Task.Run(() => XinmengKeyboard.SyncTimeNow());
+        }
+
+        if (Settings.GoodbyeDpi.AutoStartWithApp && GoodbyeDpi.IsInstalled(Settings.GoodbyeDpi))
+        {
+            _ = Task.Run(() => GoodbyeDpi.Start(Settings.GoodbyeDpi));
         }
     }
 
@@ -353,6 +359,8 @@ public sealed class ShuzukoEngine : IDisposable
             }
             _lastGameRunning = running;
         }
+        // 3) Riot Vanguard safety: auto-pause GoodbyeDPI & unload WinDivert ONLY for Riot games (never Steam/CS2)
+        GoodbyeDpi.EvaluateRiotVanguardAutoPause(Settings.GoodbyeDpi);
     }
 
     public HardwareTelemetry CollectTelemetryOnce()
@@ -624,5 +632,6 @@ public sealed class ShuzukoEngine : IDisposable
         NzxtRgb.Dispose();
         MsiMystic.Dispose();
         ColorfulGpu.Dispose();
+        GoodbyeDpi.Dispose();
     }
 }

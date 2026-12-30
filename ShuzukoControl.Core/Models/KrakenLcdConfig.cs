@@ -86,6 +86,7 @@ public sealed class AppSettings
     public int LowBatteryThreshold { get; set; } = 20; // Notify when <= 20% and not charging
     public AudioRoutingConfig AudioRouting { get; set; } = new();
     public XinmengKeyboardConfig XinmengKeyboard { get; set; } = new();
+    public GoodbyeDpiConfig GoodbyeDpi { get; set; } = new();
     public RgbProfileConfig Rgb { get; set; } = new();
     public KrakenLcdConfig KrakenLcd { get; set; } = new();
     public List<FanChannelConfig> FanChannels { get; set; } = new();

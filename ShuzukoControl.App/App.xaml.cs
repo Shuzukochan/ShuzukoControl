@@ -118,6 +118,9 @@ public partial class App : System.Windows.Application
         menu.Items.Add("Audio: Speakers + External Mic", null, (_, _) => Engine.SwitchAudioToDesktop());
         menu.Items.Add("Audio: Razer Hammerhead", null, (_, _) => Engine.SwitchAudioToHeadset());
         menu.Items.Add(new Forms.ToolStripSeparator());
+        menu.Items.Add("GoodbyeDPI: Start", null, (_, _) => Engine.GoodbyeDpi.Start(Engine.Settings.GoodbyeDpi));
+        menu.Items.Add("GoodbyeDPI: Stop", null, (_, _) => Engine.GoodbyeDpi.Stop(unloadDriver: true));
+        menu.Items.Add(new Forms.ToolStripSeparator());
         menu.Items.Add("Exit Shuzuko Control", null, (_, _) => ExitCompletely());
 
         _trayIcon.ContextMenuStrip = menu;
