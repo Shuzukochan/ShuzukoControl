@@ -3,6 +3,7 @@ Shuzuko Control — Real-Time RVC v2 Voice Changer Engine (CUDA 12.8 / RTX 50-Se
 Fast 0.2s startup: imports only sounddevice + numpy immediately so audio devices populate instantly,
 and lazily loads PyTorch CUDA 12.8 + ContentVec768 + FCPE when loading a voice model.
 """
+import ctypes
 import json
 import math
 import os
@@ -10,6 +11,13 @@ import sys
 import time
 import threading
 import traceback
+
+# Clear any inherited SetDllDirectory (e.g. from vendor RGB DLL loaders) so PyTorch c10.dll
+# always loads the modern System32 msvcp140.dll instead of an older vendor runtime (fixes WinError 1114).
+try:
+    ctypes.windll.kernel32.SetDllDirectoryW(None)
+except Exception:
+    pass
 
 # PyTorch 2.6+ defaults torch.load(weights_only=True), which breaks bundled torchfcpe/RVC checkpoints
 os.environ.setdefault("TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD", "1")

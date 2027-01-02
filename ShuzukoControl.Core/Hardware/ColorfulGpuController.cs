@@ -17,7 +17,7 @@ public sealed class ColorfulGpuController : IDisposable
     public const string DefaultInstallDir = @"C:\Program Files\iGameCenter";
 
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
-    private static extern bool SetDllDirectory(string lpPathName);
+    private static extern bool SetDllDirectory(string? lpPathName);
 
     private readonly object _lock = new();
     private Assembly? _contractsAsm;
@@ -134,6 +134,7 @@ public sealed class ColorfulGpuController : IDisposable
             finally
             {
                 Environment.CurrentDirectory = prevCwd;
+                SetDllDirectory(null);
             }
         }
     }
@@ -214,6 +215,7 @@ public sealed class ColorfulGpuController : IDisposable
             finally
             {
                 Environment.CurrentDirectory = prevCwd;
+                SetDllDirectory(null);
             }
         }
     }
