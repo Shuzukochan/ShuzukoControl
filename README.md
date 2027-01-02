@@ -38,6 +38,14 @@
 - **🔋 Pin Chuột, Bàn phím & Tai nghe không dây + Nhắc sạc thông minh**:
   - Đọc trực tiếp `% pin` thực tế của **Logitech G Pro Wireless** (USB & Lightspeed 2.4GHz), **Xinmeng M75 Pro** (2.4GHz Dongle) và **Razer Hammerhead V3 X HyperSpeed** (L/R).
   - Hiển thị trên Dashboard, thanh tiêu đề, System Tray và đẩy **thông báo Windows nhắc cắm sạc** khi pin xuống dưới ngưỡng tùy chỉnh (`10%–30%`).
+- **🎙️ Chuyển giọng AI trực tiếp (RVC v2 CUDA 12.8 — cho CS2 & Discord)**:
+  - Đổi giọng nam sang nữ cực tự nhiên theo thời gian thực ngay trên **RTX 5060 Ti** (tải rời Python 3.11 + PyTorch CUDA 12.8 + ContentVec768 + giọng nữ mẫu 1 chạm vào `%APPDATA%` để giữ bộ cài nhẹ ~59 MB).
+  - Hỗ trợ **cài Mic ảo VB-Cable 1 chạm**, tải nhanh 3 giọng nữ mẫu miễn phí (`Female Natural`, `Shiroko Anime`, `Girlfriend Soft`) hoặc nhập bất kỳ file `.pth`/`.zip` RVC v2 nào.
+  - Tinh chỉnh trực tiếp **Pitch (Semitones)**, **Index Rate**, **Noise Gate**, **Output Gain** và nút **Chuyển nhanh Giọng nữ ↔ Giọng thật (Bypass)** ngay cả từ System Tray.
+- **⌨️ Điều khiển toàn diện Bàn phím Xinmeng M75 Pro (2.4GHz & USB)**:
+  - 20 chế độ LED RGB + đồng bộ màu chung với 9 quạt & RTX 5060 Ti, màn hình **TFT 128×128** (đồng bộ giờ Windows, nạp ảnh tĩnh/GIF động kèm kéo-thả & zoom), tô **LED từng phím**, **đổi phím 2 lớp (Top/Fn) & Macro phần cứng**, cài đặt tự ngủ/Debounce/khóa phím game.
+- **🌐 Quản lý GoodbyeDPI an toàn (Mở chặn Steam & Web)**:
+  - Tải rời bản chính chủ `ValdikSS/GoodbyeDPI` vào `%APPDATA%`, chạy ngầm không hiện cửa sổ CMD, lọc riêng theo danh sách tên miền (`--blacklist`) và tự tạm dừng + gỡ `WinDivert` chỉ khi chơi game Riot Vanguard (không dừng khi mở Steam/CS2).
 - **🎨 Song giao diện & Song ngữ 100%**:
   - **CAM Dark** & **Ultra White** (tông trắng-hồng-tím khớp case trắng).
   - Chuyển đổi sạch sẽ **Tiếng Việt / English**, không đan xen.

@@ -121,6 +121,9 @@ public partial class App : System.Windows.Application
         menu.Items.Add("GoodbyeDPI: Start", null, (_, _) => Engine.GoodbyeDpi.Start(Engine.Settings.GoodbyeDpi));
         menu.Items.Add("GoodbyeDPI: Stop", null, (_, _) => Engine.GoodbyeDpi.Stop(unloadDriver: true));
         menu.Items.Add(new Forms.ToolStripSeparator());
+        menu.Items.Add("Voice AI: Toggle Female / Real Voice", null, (_, _) => { Engine.VoiceAi.ToggleBypass(Engine.Settings.VoiceAi); Engine.SaveSettings(); });
+        menu.Items.Add("Voice AI: Stop", null, (_, _) => Engine.VoiceAi.StopStreaming());
+        menu.Items.Add(new Forms.ToolStripSeparator());
         menu.Items.Add("Exit Shuzuko Control", null, (_, _) => ExitCompletely());
 
         _trayIcon.ContextMenuStrip = menu;

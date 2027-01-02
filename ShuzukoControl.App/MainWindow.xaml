@@ -47,6 +47,7 @@
                         <RadioButton x:Name="NavKrakenLcd" Content="{DynamicResource NavKrakenLcd}" Style="{StaticResource NavButtonStyle}" Checked="Nav_Checked"/>
                         <RadioButton x:Name="NavKeyboard" Content="{DynamicResource NavKeyboard}" Style="{StaticResource NavButtonStyle}" Checked="Nav_Checked"/>
                         <RadioButton x:Name="NavAudio" Content="{DynamicResource NavAudio}" Style="{StaticResource NavButtonStyle}" Checked="Nav_Checked"/>
+                        <RadioButton x:Name="NavVoiceAi" Content="{DynamicResource NavVoiceAi}" Style="{StaticResource NavButtonStyle}" Checked="Nav_Checked"/>
                         <RadioButton x:Name="NavNetwork" Content="{DynamicResource NavNetwork}" Style="{StaticResource NavButtonStyle}" Checked="Nav_Checked"/>
                         <RadioButton x:Name="NavSettings" Content="{DynamicResource NavSettings}" Style="{StaticResource NavButtonStyle}" Checked="Nav_Checked"/>
                     </StackPanel>

@@ -9,6 +9,7 @@
     <sys:String x:Key="NavKrakenLcd">Màn hình Kraken</sys:String>
     <sys:String x:Key="NavKeyboard">Bàn phím M75 Pro</sys:String>
     <sys:String x:Key="NavAudio">Tai nghe Razer</sys:String>
+    <sys:String x:Key="NavVoiceAi">Giọng nói AI</sys:String>
     <sys:String x:Key="NavNetwork">Mạng (GoodbyeDPI)</sys:String>
     <sys:String x:Key="NavSettings">Cài đặt</sys:String>
 
@@ -217,4 +218,42 @@
     <sys:String x:Key="NetChkDomainOnly">Chỉ áp dụng cho các tên miền bên dưới (loại trừ toàn bộ traffic Riot &amp; game khác)</sys:String>
     <sys:String x:Key="NetDescDomains">Mỗi dòng 1 tên miền. Khi bật, GoodbyeDPI chỉ xử lý đúng gói tin của Steam/web trong danh sách — không đụng tới server game hay dịch vụ khác.</sys:String>
     <sys:String x:Key="NetSecLog">Nhật ký hoạt động trực tiếp</sys:String>
+
+    <!-- Voice AI Changer (RVC v2 CUDA 12.8) -->
+    <sys:String x:Key="VoiceTitle">Chuyển giọng AI trực tiếp (RVC v2)</sys:String>
+    <sys:String x:Key="VoiceSub">Đổi giọng nam sang nữ cực tự nhiên theo thời gian thực trên RTX 5060 Ti (CUDA 12.8) • Dùng trực tiếp cho CS2 &amp; Discord</sys:String>
+    <sys:String x:Key="VoiceBtnBypassFemale">🎀 Đang dùng: Giọng nữ AI</sys:String>
+    <sys:String x:Key="VoiceBtnStart">Bật Giọng AI</sys:String>
+    <sys:String x:Key="VoiceSecSetup">1. Cài đặt AI Engine &amp; Mic ảo (tải rời 1 lần — giữ bộ cài nhẹ)</sys:String>
+    <sys:String x:Key="VoiceDescSetup">Tải riêng Python 3.11 + PyTorch CUDA 12.8 + ContentVec768 vào %APPDATA% giống GoodbyeDPI, không làm nặng file cài đặt Shuzuko Control.</sys:String>
+    <sys:String x:Key="VoiceBtnInstallEngine">Cài đặt AI Engine (RTX 5060 Ti CUDA 12.8)</sys:String>
+    <sys:String x:Key="VoiceBtnInstallVbCable">Cài Mic ảo VB-Cable</sys:String>
+    <sys:String x:Key="VoiceBtnOpenModels">Mở thư mục giọng mẫu</sys:String>
+    <sys:String x:Key="VoiceBtnRefresh">Làm mới thiết bị</sys:String>
+    <sys:String x:Key="VoiceSecModels">2. Giọng nữ AI (RVC v2 .pth / .index)</sys:String>
+    <sys:String x:Key="VoiceLblSelectModel">Chọn giọng đã tải trên máy</sys:String>
+    <sys:String x:Key="VoiceBtnLoadModel">Nạp giọng lên GPU</sys:String>
+    <sys:String x:Key="VoiceBtnImportModel">+ Thêm file .pth / .zip...</sys:String>
+    <sys:String x:Key="VoiceSecStarters">Tải nhanh giọng nữ mẫu miễn phí</sys:String>
+    <sys:String x:Key="VoiceSecDevices">3. Chọn Micro &amp; Cổng xuất Mic ảo</sys:String>
+    <sys:String x:Key="VoiceLblInputMic">Micro đầu vào (Mic thật của bạn)</sys:String>
+    <sys:String x:Key="VoiceLblOutputCable">Đầu ra Mic ảo (Chọn CABLE Input)</sys:String>
+    <sys:String x:Key="VoiceChkMonitor">Nghe thử giọng nữ của chính mình (Monitor)</sys:String>
+    <sys:String x:Key="VoiceTipCs2Discord">Mẹo dùng trong CS2 &amp; Discord: Vào cài đặt Voice của CS2 / Discord và chọn Microphone là "CABLE Output (VB-Audio Virtual Cable)" để đồng đội nghe giọng nữ AI!</sys:String>
+    <sys:String x:Key="VoiceSecTuning">4. Tinh chỉnh trực tiếp (kéo là đổi ngay không cần tắt)</sys:String>
+    <sys:String x:Key="VoiceLblPitchPresets">Chọn nhanh tông giọng</sys:String>
+    <sys:String x:Key="VoicePresetMaleToFemale">Nam → Nữ (+12)</sys:String>
+    <sys:String x:Key="VoicePresetSoftFemale">Nữ trầm (+10)</sys:String>
+    <sys:String x:Key="VoicePresetAnime">Anime (+14)</sys:String>
+    <sys:String x:Key="VoicePresetOriginal">Gốc (0)</sys:String>
+    <sys:String x:Key="VoiceLblPitch">Độ cao tông giọng (Pitch — Semitones)</sys:String>
+    <sys:String x:Key="VoiceLblIndexRate">Độ giống màu giọng mẫu (Index Rate)</sys:String>
+    <sys:String x:Key="VoiceLblNoiseGate">Ngưỡng lọc tiếng ồn quạt / phím (Noise Gate)</sys:String>
+    <sys:String x:Key="VoiceLblGain">Âm lượng đầu ra (Output Gain)</sys:String>
+    <sys:String x:Key="VoiceLblLatency">Độ trễ / Độ mượt giọng (Chunk Size)</sys:String>
+    <sys:String x:Key="VoiceChunk120">120 ms — Siêu nhanh (CS2 Callout)</sys:String>
+    <sys:String x:Key="VoiceChunk160">160 ms — Cân bằng (Khuyên dùng)</sys:String>
+    <sys:String x:Key="VoiceChunk240">240 ms — Mượt &amp; ít vỡ tiếng nhất</sys:String>
+    <sys:String x:Key="VoiceLblLevels">Cường độ âm thanh &amp; Tốc độ GPU</sys:String>
+    <sys:String x:Key="VoiceSecLog">Nhật ký AI Engine</sys:String>
 </ResourceDictionary>

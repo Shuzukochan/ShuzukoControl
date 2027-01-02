@@ -23,6 +23,7 @@ public sealed class ShuzukoEngine : IDisposable
     public RazerHeadsetController RazerHeadset { get; } = new();
     public XinmengKeyboardController XinmengKeyboard { get; } = new();
     public GoodbyeDpiManager GoodbyeDpi { get; } = new();
+    public VoiceAiManager VoiceAi { get; } = new();
     public WindowsAudioSwitcher AudioSwitcher { get; } = new();
     public PeripheralBatteryService Peripherals { get; }
 
@@ -633,5 +634,6 @@ public sealed class ShuzukoEngine : IDisposable
         MsiMystic.Dispose();
         ColorfulGpu.Dispose();
         GoodbyeDpi.Dispose();
+        VoiceAi.Dispose();
     }
 }

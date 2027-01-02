@@ -9,6 +9,7 @@
     <sys:String x:Key="NavKrakenLcd">Kraken LCD</sys:String>
     <sys:String x:Key="NavKeyboard">M75 Pro Keyboard</sys:String>
     <sys:String x:Key="NavAudio">Razer Audio</sys:String>
+    <sys:String x:Key="NavVoiceAi">AI Voice Changer</sys:String>
     <sys:String x:Key="NavNetwork">Network (GoodbyeDPI)</sys:String>
     <sys:String x:Key="NavSettings">Settings</sys:String>
 
@@ -217,4 +218,42 @@
     <sys:String x:Key="NetChkDomainOnly">Only process domains listed below (excludes Riot &amp; all other traffic)</sys:String>
     <sys:String x:Key="NetDescDomains">One domain per line. When checked, GoodbyeDPI only touches Steam/selected sites while leaving Riot, CS2 match servers, and all other apps untouched.</sys:String>
     <sys:String x:Key="NetSecLog">Live Output Log</sys:String>
+
+    <!-- Voice AI Changer (RVC v2 CUDA 12.8) -->
+    <sys:String x:Key="VoiceTitle">Real-Time AI Voice Changer (RVC v2)</sys:String>
+    <sys:String x:Key="VoiceSub">Natural real-time male-to-female AI voice conversion on RTX 5060 Ti (CUDA 12.8) • Built for CS2 &amp; Discord</sys:String>
+    <sys:String x:Key="VoiceBtnBypassFemale">🎀 Mode: Female AI</sys:String>
+    <sys:String x:Key="VoiceBtnStart">Start Voice AI</sys:String>
+    <sys:String x:Key="VoiceSecSetup">1. External AI Engine &amp; Virtual Mic (One-Time Download)</sys:String>
+    <sys:String x:Key="VoiceDescSetup">Downloads standalone Python 3.11 + PyTorch CUDA 12.8 + ContentVec768 into %APPDATA% like GoodbyeDPI so the installer stays lightweight.</sys:String>
+    <sys:String x:Key="VoiceBtnInstallEngine">Install AI Engine (RTX 5060 Ti CUDA 12.8)</sys:String>
+    <sys:String x:Key="VoiceBtnInstallVbCable">Install VB-Cable Virtual Mic</sys:String>
+    <sys:String x:Key="VoiceBtnOpenModels">Open Models Folder</sys:String>
+    <sys:String x:Key="VoiceBtnRefresh">Refresh Devices</sys:String>
+    <sys:String x:Key="VoiceSecModels">2. Female Voice Models (RVC v2 .pth / .index)</sys:String>
+    <sys:String x:Key="VoiceLblSelectModel">Select Installed Voice Model</sys:String>
+    <sys:String x:Key="VoiceBtnLoadModel">Load Voice to GPU</sys:String>
+    <sys:String x:Key="VoiceBtnImportModel">+ Import .pth / .zip...</sys:String>
+    <sys:String x:Key="VoiceSecStarters">Quick-Download Free Female Starter Voices</sys:String>
+    <sys:String x:Key="VoiceSecDevices">3. Microphone &amp; Virtual Cable Routing</sys:String>
+    <sys:String x:Key="VoiceLblInputMic">Input Microphone (Your Real Mic)</sys:String>
+    <sys:String x:Key="VoiceLblOutputCable">Virtual Output (Select CABLE Input)</sys:String>
+    <sys:String x:Key="VoiceChkMonitor">Hear my own AI voice (Monitor)</sys:String>
+    <sys:String x:Key="VoiceTipCs2Discord">CS2 &amp; Discord Tip: Set your Microphone in CS2 / Discord Voice Settings to "CABLE Output (VB-Audio Virtual Cable)" so teammates hear your AI voice!</sys:String>
+    <sys:String x:Key="VoiceSecTuning">4. Live Voice Tuning (Zero-Restart Real-Time Controls)</sys:String>
+    <sys:String x:Key="VoiceLblPitchPresets">Quick Pitch Presets</sys:String>
+    <sys:String x:Key="VoicePresetMaleToFemale">Male → Female (+12)</sys:String>
+    <sys:String x:Key="VoicePresetSoftFemale">Soft Female (+10)</sys:String>
+    <sys:String x:Key="VoicePresetAnime">Anime (+14)</sys:String>
+    <sys:String x:Key="VoicePresetOriginal">Original (0)</sys:String>
+    <sys:String x:Key="VoiceLblPitch">Pitch Shift (Semitones)</sys:String>
+    <sys:String x:Key="VoiceLblIndexRate">Voice Timbre Match (Index Rate)</sys:String>
+    <sys:String x:Key="VoiceLblNoiseGate">Background Noise Gate (dB)</sys:String>
+    <sys:String x:Key="VoiceLblGain">Output Volume (Gain)</sys:String>
+    <sys:String x:Key="VoiceLblLatency">Latency / Smoothness (Chunk Size)</sys:String>
+    <sys:String x:Key="VoiceChunk120">120 ms — Ultra-Low Latency (CS2 Callouts)</sys:String>
+    <sys:String x:Key="VoiceChunk160">160 ms — Balanced (Recommended)</sys:String>
+    <sys:String x:Key="VoiceChunk240">240 ms — Smoothest Voice Quality</sys:String>
+    <sys:String x:Key="VoiceLblLevels">Live Audio Levels &amp; GPU Inference Speed</sys:String>
+    <sys:String x:Key="VoiceSecLog">AI Engine Live Log</sys:String>
 </ResourceDictionary>
