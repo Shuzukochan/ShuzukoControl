@@ -737,7 +737,7 @@ public sealed class VoiceAiManager : IDisposable
             output_gain = cfg.OutputGain,
             bypass = cfg.Bypass,
             chunk_ms = cfg.ChunkMs,
-            extra_ms = cfg.ExtraMs
+            extra_ms = Math.Max(1100, cfg.ExtraMs)
         });
 
         var done = await Task.WhenAny(tcs.Task, Task.Delay(10000));

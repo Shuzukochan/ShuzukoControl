@@ -10,7 +10,7 @@ public sealed class VoiceAiConfig
     public bool EnableMonitor { get; set; } = false;
     public int PitchSemitones { get; set; } = 9;       // +8..+10 = Natural Vietnamese Male -> Female
     public double IndexRate { get; set; } = 0.50;      // 0.0 .. 1.0
-    public int NoiseGateDb { get; set; } = -45;        // -65 .. -15 dB
+    public int NoiseGateDb { get; set; } = -52;        // -65 .. -15 dB (gentle so soft Vietnamese syllables stay intact)
     public int ChunkMs { get; set; } = 160;            // 120 / 160 / 240 ms
     public int ExtraMs { get; set; } = 1100;           // Rich 1.1s context window for smooth Vietnamese tones
     public double OutputGain { get; set; } = 1.0;      // 0.5 .. 2.0

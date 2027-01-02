@@ -3,10 +3,12 @@ Shuzuko Control — Real-Time RVC v2 Voice Changer Engine (CUDA 12.8 / RTX 50-Se
 Fast 0.2s startup: imports only sounddevice + numpy immediately so audio devices populate instantly,
 and lazily loads PyTorch CUDA 12.8 + ContentVec768 + FCPE when loading a voice model.
 """
+import collections
 import ctypes
 import json
 import math
 import os
+import queue
 import sys
 import time
 import threading
@@ -77,6 +79,16 @@ class RealtimeVoiceEngine:
         self.out_stream = None
         self.mon_stream = None
         self.lock = threading.Lock()
+        self.in_queue = queue.Queue()
+        self.in_accum = np.zeros(0, dtype=np.float32)
+        self.out_lock = threading.Lock()
+        self.out_fifo = np.zeros(0, dtype=np.float32)
+        self.out_primed = False
+        self.mon_lock = threading.Lock()
+        self.mon_fifo = np.zeros(0, dtype=np.float32)
+        self.mon_primed = False
+        self.gate_hold_ms = 0.0
+        self.was_gate_open = False
 
         # Audio buffers
         self.work_sr = 40000
@@ -353,6 +365,84 @@ class RealtimeVoiceEngine:
 
         emit({"event": "devices", "inputs": inputs, "outputs": outputs})
 
+    def _smart_mono(self, indata: np.ndarray) -> np.ndarray:
+        if indata.ndim == 1 or indata.shape[1] == 1:
+            return indata[:, 0].astype(np.float32, copy=True) if indata.ndim > 1 else indata.astype(np.float32, copy=True)
+        left = indata[:, 0].astype(np.float32, copy=False)
+        right = indata[:, 1].astype(np.float32, copy=False)
+        e_l = float(np.dot(left, left))
+        e_r = float(np.dot(right, right))
+        # If one channel is silent/weak (mono mic plugged into stereo USB interface like XOX K10), use dominant channel
+        if e_l > 4.0 * e_r + 1e-9:
+            return left.copy()
+        if e_r > 4.0 * e_l + 1e-9:
+            return right.copy()
+        # If L and R are phase-inverted (balanced/karaoke interface), summing cancels voice -> pick Left
+        denom = math.sqrt(e_l * e_r) + 1e-9
+        if float(np.dot(left, right)) / denom < -0.25:
+            return left.copy()
+        return (0.5 * (left + right)).astype(np.float32)
+
+    def _in_callback(self, indata, frames, time_info, status):
+        if not self.running:
+            return
+        mono = self._smart_mono(indata)
+        if len(self.in_accum) == 0:
+            self.in_accum = mono
+        else:
+            self.in_accum = np.concatenate((self.in_accum, mono))
+
+        while len(self.in_accum) >= self.in_block:
+            block = self.in_accum[:self.in_block].copy()
+            self.in_accum = self.in_accum[self.in_block:]
+            # Keep queue bounded (max 3 blocks) so latency never drifts
+            while self.in_queue.qsize() >= 3:
+                try:
+                    self.in_queue.get_nowait()
+                except queue.Empty:
+                    break
+            self.in_queue.put_nowait(block)
+
+    def _out_callback(self, outdata, frames, time_info, status):
+        with self.out_lock:
+            if not self.out_primed:
+                if len(self.out_fifo) >= self.out_block:
+                    self.out_primed = True
+                else:
+                    outdata.fill(0.0)
+                    return
+            if len(self.out_fifo) >= frames:
+                chunk = self.out_fifo[:frames]
+                self.out_fifo = self.out_fifo[frames:]
+                outdata[:] = chunk[:, None]
+            elif len(self.out_fifo) > 0:
+                n = len(self.out_fifo)
+                outdata[:n] = self.out_fifo[:, None]
+                outdata[n:] = 0.0
+                self.out_fifo = np.zeros(0, dtype=np.float32)
+            else:
+                outdata.fill(0.0)
+
+    def _mon_callback(self, outdata, frames, time_info, status):
+        with self.mon_lock:
+            if not self.mon_primed:
+                if len(self.mon_fifo) >= self.mon_block:
+                    self.mon_primed = True
+                else:
+                    outdata.fill(0.0)
+                    return
+            if len(self.mon_fifo) >= frames:
+                chunk = self.mon_fifo[:frames]
+                self.mon_fifo = self.mon_fifo[frames:]
+                outdata[:] = chunk[:, None]
+            elif len(self.mon_fifo) > 0:
+                n = len(self.mon_fifo)
+                outdata[:n] = self.mon_fifo[:, None]
+                outdata[n:] = 0.0
+                self.mon_fifo = np.zeros(0, dtype=np.float32)
+            else:
+                outdata.fill(0.0)
+
     def start(self, cfg: dict):
         self.stop()
         self.ensure_ml_imports()
@@ -362,8 +452,8 @@ class RealtimeVoiceEngine:
             self.noise_gate_db = float(cfg.get("noise_gate_db", self.noise_gate_db))
             self.output_gain = float(cfg.get("output_gain", self.output_gain))
             self.bypass = bool(cfg.get("bypass", self.bypass))
-            self.chunk_ms = max(80, min(500, int(cfg.get("chunk_ms", 160))))
-            self.extra_ms = max(200, min(1500, int(cfg.get("extra_ms", 640))))
+            self.chunk_ms = max(120, min(500, int(cfg.get("chunk_ms", 160))))
+            self.extra_ms = max(1000, min(1500, int(cfg.get("extra_ms", 1100))))
 
         in_idx = cfg.get("input_dev")
         out_idx = cfg.get("output_dev")
@@ -374,9 +464,9 @@ class RealtimeVoiceEngine:
         self.in_sr = int(in_info["default_samplerate"])
         self.out_sr = int(out_info["default_samplerate"])
 
-        chunk_10ms = max(8, int(round(self.chunk_ms / 10.0)))
-        sola_10ms = max(2, int(round(self.sola_ms / 10.0)))
-        extra_10ms = max(20, int(round(self.extra_ms / 10.0)))
+        chunk_10ms = max(12, int(round(self.chunk_ms / 10.0)))
+        sola_10ms = max(3, int(round(self.sola_ms / 10.0)))
+        extra_10ms = max(100, int(round(self.extra_ms / 10.0)))
 
         self.chunk_frames_100hz = chunk_10ms
         self.sola_frames_100hz = sola_10ms
@@ -386,6 +476,7 @@ class RealtimeVoiceEngine:
 
         self.in_block = int(round(self.in_sr * chunk_10ms / 100.0))
         self.out_block = int(round(self.out_sr * chunk_10ms / 100.0))
+        self.mon_block = self.out_block
         self.sola_samples = int(round(self.out_sr * sola_10ms / 100.0))
         self.sola_search = int(round(self.out_sr * 0.015))
         self.tail_samples_out = int(round(self.out_sr * self.tail_frames_100hz / 100.0))
@@ -402,49 +493,67 @@ class RealtimeVoiceEngine:
         self.resampler_model_to_out = None
         self.resampler_in_to_out = tat.Resample(self.in_sr, self.out_sr).to(self.device) if self.in_sr != self.out_sr else None
 
+        # Reset non-blocking callback FIFOs
+        while not self.in_queue.empty():
+            try:
+                self.in_queue.get_nowait()
+            except queue.Empty:
+                break
+        self.in_accum = np.zeros(0, dtype=np.float32)
+        with self.out_lock:
+            self.out_fifo = np.zeros(0, dtype=np.float32)
+            self.out_primed = False
+        with self.mon_lock:
+            self.mon_fifo = np.zeros(0, dtype=np.float32)
+            self.mon_primed = False
+        self.gate_hold_ms = 0.0
+        self.was_gate_open = False
         self.running = True
 
-        in_ch_max = max(1, int(in_info["max_input_channels"]))
+        # Open stereo natively if device has 2ch (prevents Windows mono downmix cancellation on XOX K10!)
+        in_ch = min(2, max(1, int(in_info["max_input_channels"])))
         try:
             self.in_stream = sd.InputStream(
                 device=in_idx,
                 samplerate=self.in_sr,
-                channels=1,
+                channels=in_ch,
                 dtype="float32",
-                blocksize=self.in_block,
                 latency="low",
+                callback=self._in_callback,
             )
         except Exception:
             self.in_stream = sd.InputStream(
                 device=in_idx,
                 samplerate=self.in_sr,
-                channels=min(2, in_ch_max),
+                channels=1,
                 dtype="float32",
-                blocksize=self.in_block,
                 latency="low",
+                callback=self._in_callback,
             )
+
         self.out_stream = sd.OutputStream(
             device=out_idx,
             samplerate=self.out_sr,
             channels=min(2, int(out_info["max_output_channels"])),
             dtype="float32",
-            blocksize=self.out_block,
             latency="low",
+            callback=self._out_callback,
         )
+
         self.mon_stream = None
         self.resampler_out_to_mon = None
         if mon_idx is not None and mon_idx != out_idx:
             try:
                 mon_info = sd.query_devices(mon_idx, "output")
                 mon_sr = int(mon_info["default_samplerate"])
-                mon_block = int(round(mon_sr * chunk_10ms / 100.0))
+                self.mon_block = int(round(mon_sr * chunk_10ms / 100.0))
                 self.mon_stream = sd.OutputStream(
                     device=mon_idx,
                     samplerate=mon_sr,
                     channels=min(2, int(mon_info["max_output_channels"])),
                     dtype="float32",
-                    blocksize=mon_block,
                     latency="low",
+                    callback=self._mon_callback,
                 )
                 if mon_sr != self.out_sr:
                     self.resampler_out_to_mon = tat.Resample(self.out_sr, mon_sr).to(self.device)
@@ -454,26 +563,37 @@ class RealtimeVoiceEngine:
                 self.mon_stream = None
                 self.resampler_out_to_mon = None
 
-        self.in_stream.start()
-        self.out_stream.start()
-
         self.worker = threading.Thread(target=self._audio_loop, daemon=True)
         self.worker.start()
+
+        self.in_stream.start()
+        self.out_stream.start()
         emit({"event": "started", "in_sr": self.in_sr, "out_sr": self.out_sr, "chunk_ms": chunk_10ms * 10})
 
     def _audio_loop(self):
-        out_ch = self.out_stream.channels
-        mon_ch = self.mon_stream.channels if self.mon_stream is not None else 0
+        max_fifo_out = self.out_block * 3
+        max_fifo_mon = self.mon_block * 3
 
         while self.running:
             try:
-                data, _ = self.in_stream.read(self.in_block)
-                if data.ndim > 1 and data.shape[1] > 1:
-                    mono_in = np.mean(data, axis=1).astype(np.float32, copy=False)
-                else:
-                    mono_in = data[:, 0].astype(np.float32, copy=False)
+                try:
+                    mono_in = self.in_queue.get(timeout=0.25)
+                except queue.Empty:
+                    continue
+
                 rms = float(np.sqrt(np.mean(mono_in ** 2) + 1e-12))
                 in_db = 20.0 * math.log10(max(rms, 1e-7))
+
+                # ALWAYS feed real mic audio into rolling context so word onsets are NEVER chopped!
+                self.ring_in = np.roll(self.ring_in, -len(mono_in))
+                self.ring_in[-len(mono_in):] = mono_in
+
+                # Noise gate with 380 ms hangover hold (prevents cutting off Vietnamese consonants & tails!)
+                if in_db >= self.noise_gate_db:
+                    self.gate_hold_ms = 380.0
+                else:
+                    self.gate_hold_ms = max(0.0, self.gate_hold_ms - self.chunk_ms)
+                gate_open = self.gate_hold_ms > 0.0
 
                 t0 = time.perf_counter()
 
@@ -485,24 +605,22 @@ class RealtimeVoiceEngine:
                         out_mono = mono_in
                     if len(out_mono) != self.out_block:
                         out_mono = np.resize(out_mono, self.out_block)
-                    out_mono = out_mono * float(self.output_gain)
-                elif in_db < self.noise_gate_db:
-                    self.ring_in = np.roll(self.ring_in, -len(mono_in))
-                    self.ring_in[-len(mono_in):] = 0.0
-                    self.sola_buf[:] = 0.0
-                    out_mono = np.zeros(self.out_block, dtype=np.float32)
+                    out_mono = np.clip(out_mono * float(self.output_gain), -0.98, 0.98)
+                elif not gate_open:
+                    if self.was_gate_open:
+                        # Smooth fade-out using sola tail so closing the gate has zero click
+                        out_mono = np.zeros(self.out_block, dtype=np.float32)
+                        out_mono[:self.sola_samples] = self.sola_buf * self.fade_out
+                        self.sola_buf[:] = 0.0
+                    else:
+                        out_mono = np.zeros(self.out_block, dtype=np.float32)
                 else:
-                    # Append raw contiguous mic samples & resample entire window cleanly in 1 GPU pass
-                    self.ring_in = np.roll(self.ring_in, -len(mono_in))
-                    self.ring_in[-len(mono_in):] = mono_in
-
                     ring_t = torch.from_numpy(self.ring_in).to(self.device)
                     if self.resampler_in_to_16k is not None:
                         wav_t = self.resampler_in_to_16k(ring_t)
                     else:
                         wav_t = ring_t
 
-                    # Include right-edge tail margin to prevent HiFiGAN/ContentVec edge distortion
                     ret_frames = self.chunk_frames_100hz + self.sola_frames_100hz + self.tail_frames_100hz + 2
                     skip_frames = max(0, self.total_frames_100hz - ret_frames)
 
@@ -514,7 +632,6 @@ class RealtimeVoiceEngine:
                             gen = self.resampler_model_to_out(gen)
                         gen_np = gen.cpu().numpy()
 
-                    # Discard right-edge unstable tail, keep clean core + SOLA search window
                     need_len = self.out_block + self.sola_samples + self.sola_search
                     if self.tail_samples_out > 0 and len(gen_np) > need_len + self.tail_samples_out:
                         gen_np = gen_np[:-self.tail_samples_out]
@@ -523,7 +640,6 @@ class RealtimeVoiceEngine:
                     else:
                         gen_np = gen_np[-need_len:]
 
-                    # Normalized SOLA cross-correlation (phase-locked overlap-add, eliminates metallic choppiness!)
                     search_end = min(len(gen_np) - self.sola_samples, self.sola_search)
                     best_off = 0
                     sb = self.sola_buf
@@ -548,7 +664,6 @@ class RealtimeVoiceEngine:
                     )
                     self.sola_buf = aligned[self.out_block:self.out_block + self.sola_samples].copy()
 
-                    # Gentle RMS envelope matching so whispers & normal speech keep natural dynamics
                     if self.rms_mix_rate > 0.0:
                         gen_rms = float(np.sqrt(np.mean(out_mono ** 2) + 1e-12))
                         if gen_rms > 1e-5:
@@ -558,11 +673,18 @@ class RealtimeVoiceEngine:
 
                     out_mono = np.clip(out_mono * float(self.output_gain), -0.98, 0.98)
 
+                self.was_gate_open = gate_open
                 infer_ms = (time.perf_counter() - t0) * 1000.0
                 self.last_infer_ms = infer_ms
 
-                out_frame = np.tile(out_mono[:, None], (1, out_ch))
-                self.out_stream.write(out_frame)
+                # Enqueue smoothly into non-blocking output callback FIFO
+                with self.out_lock:
+                    if len(self.out_fifo) == 0:
+                        self.out_fifo = out_mono
+                    else:
+                        self.out_fifo = np.concatenate((self.out_fifo, out_mono))
+                    if len(self.out_fifo) > max_fifo_out:
+                        self.out_fifo = self.out_fifo[-max_fifo_out:]
 
                 if self.mon_stream is not None:
                     if self.resampler_out_to_mon is not None:
@@ -570,8 +692,13 @@ class RealtimeVoiceEngine:
                         mon_mono = self.resampler_out_to_mon(t_mon).cpu().numpy()
                     else:
                         mon_mono = out_mono
-                    mon_frame = np.tile(mon_mono[:, None], (1, mon_ch))
-                    self.mon_stream.write(mon_frame)
+                    with self.mon_lock:
+                        if len(self.mon_fifo) == 0:
+                            self.mon_fifo = mon_mono
+                        else:
+                            self.mon_fifo = np.concatenate((self.mon_fifo, mon_mono))
+                        if len(self.mon_fifo) > max_fifo_mon:
+                            self.mon_fifo = self.mon_fifo[-max_fifo_mon:]
 
                 now = time.time()
                 if now - self.last_status_ts >= 0.25:
