@@ -125,6 +125,12 @@ public sealed class VoiceAiManager : IDisposable
             _logs.Enqueue(stamped);
             while (_logs.Count > 120) _logs.Dequeue();
         }
+        try
+        {
+            Directory.CreateDirectory(ToolsDir);
+            File.AppendAllText(Path.Combine(ToolsDir, "voice_ai.log"), stamped + Environment.NewLine);
+        }
+        catch { }
         LogAppended?.Invoke(stamped);
     }
 
@@ -585,15 +591,28 @@ public sealed class VoiceAiManager : IDisposable
                 StandardErrorEncoding = Encoding.UTF8
             };
             psi.Environment["PYTHONIOENCODING"] = "utf-8";
+            psi.Environment["PYTHONUTF8"] = "1";
+            psi.Environment["HF_HUB_OFFLINE"] = "1";
+            psi.Environment["TRANSFORMERS_OFFLINE"] = "1";
 
+            string lastStderr = string.Empty;
             var p = new Process { StartInfo = psi, EnableRaisingEvents = true };
             p.OutputDataReceived += (_, e) => { if (e.Data != null) HandleServerLine(e.Data); };
-            p.ErrorDataReceived += (_, e) => { if (!string.IsNullOrWhiteSpace(e.Data)) AppendLog($"[py] {e.Data}"); };
+            p.ErrorDataReceived += (_, e) =>
+            {
+                if (!string.IsNullOrWhiteSpace(e.Data))
+                {
+                    lastStderr = e.Data.Trim();
+                    AppendLog($"[py] {e.Data}");
+                }
+            };
             p.Exited += (_, _) =>
             {
                 Stats.ServerReady = false;
                 Stats.ModelLoaded = false;
                 Stats.IsStreaming = false;
+                if (!string.IsNullOrWhiteSpace(lastStderr) && string.IsNullOrWhiteSpace(LastError))
+                    LastError = $"Python exited: {lastStderr}";
                 _readyTcs?.TrySetResult(false);
                 _modelLoadedTcs?.TrySetResult(false);
                 _devicesTcs?.TrySetResult(false);
@@ -613,12 +632,20 @@ public sealed class VoiceAiManager : IDisposable
             _serverProc = p;
         }
 
-        AppendLog("Starting RVC v2 GPU server (PyTorch CUDA 12.8 — first cold load may take 20-60s)...");
+        AppendLog("Starting Voice AI sidecar...");
         var completed = await Task.WhenAny(readyTcs.Task, Task.Delay(timeoutMs));
         if (completed == readyTcs.Task && readyTcs.Task.Result)
             return true;
 
-        LastError = "Timed out waiting for PyTorch CUDA GPU server to initialize.";
+        if (completed == readyTcs.Task)
+        {
+            if (string.IsNullOrWhiteSpace(LastError))
+                LastError = "Voice AI Python process exited before ready (see log below).";
+        }
+        else
+        {
+            LastError = "Timed out waiting for Voice AI server to initialize.";
+        }
         AppendLog(LastError);
         return false;
     }
@@ -668,7 +695,7 @@ public sealed class VoiceAiManager : IDisposable
         AppendLog($"Loading voice model: {Path.GetFileName(pthPath)}...");
         SendCommand(new { cmd = "load_model", pth = pthPath, index = indexPath ?? string.Empty });
 
-        var done = await Task.WhenAny(tcs.Task, Task.Delay(120000));
+        var done = await Task.WhenAny(tcs.Task, Task.Delay(180000));
         if (done == tcs.Task && tcs.Task.Result)
             return (true, $"Loaded {Path.GetFileNameWithoutExtension(pthPath)} onto {Stats.GpuName}!");
 
@@ -794,10 +821,17 @@ public sealed class VoiceAiManager : IDisposable
             {
                 case "ready":
                     Stats.ServerReady = true;
-                    Stats.GpuName = root.TryGetProperty("gpu", out var gp) ? gp.GetString() ?? "CPU" : "CPU";
+                    Stats.GpuName = root.TryGetProperty("gpu", out var gp) ? gp.GetString() ?? "CUDA 12.8" : "CUDA 12.8";
                     Stats.TorchVersion = root.TryGetProperty("torch", out var tv) ? tv.GetString() ?? "" : "";
-                    AppendLog($"GPU Server Ready: {Stats.GpuName} (PyTorch {Stats.TorchVersion})");
+                    AppendLog($"Voice AI Sidecar Ready ({Stats.GpuName})");
                     _readyTcs?.TrySetResult(true);
+                    StateChanged?.Invoke();
+                    break;
+
+                case "gpu_ready":
+                    Stats.GpuName = root.TryGetProperty("gpu", out var ggp) ? ggp.GetString() ?? "CPU" : "CPU";
+                    Stats.TorchVersion = root.TryGetProperty("torch", out var gtv) ? gtv.GetString() ?? "" : "";
+                    AppendLog($"GPU Initialized: {Stats.GpuName} (PyTorch {Stats.TorchVersion})");
                     StateChanged?.Invoke();
                     break;
 

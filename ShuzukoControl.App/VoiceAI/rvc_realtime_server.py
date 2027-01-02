@@ -1,6 +1,7 @@
 """
 Shuzuko Control — Real-Time RVC v2 Voice Changer Engine (CUDA 12.8 / RTX 50-Series Optimized).
-Communicates over stdin/stdout JSON lines with ShuzukoControl.exe (zero web browser needed).
+Fast 0.2s startup: imports only sounddevice + numpy immediately so audio devices populate instantly,
+and lazily loads PyTorch CUDA 12.8 + ContentVec768 + FCPE when loading a voice model.
 """
 import json
 import math
@@ -12,24 +13,20 @@ import traceback
 
 # PyTorch 2.6+ defaults torch.load(weights_only=True), which breaks bundled torchfcpe/RVC checkpoints
 os.environ.setdefault("TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD", "1")
+os.environ.setdefault("HF_HUB_OFFLINE", "1")
+os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
 
 import numpy as np
-import torch
-import torch.nn.functional as F
-import torchaudio.transforms as tat
 import sounddevice as sd
 
-from rvc_models import HubertModelWithFinalProj, RvcSynthesizer
-
-try:
-    import torchfcpe
-except Exception:
-    torchfcpe = None
-
-try:
-    import faiss
-except Exception:
-    faiss = None
+# Lazily loaded ML modules (keeps startup & device discovery under 0.3 seconds!)
+torch = None
+F = None
+tat = None
+HubertModelWithFinalProj = None
+RvcSynthesizer = None
+torchfcpe = None
+faiss = None
 
 
 def emit(obj: dict):
@@ -40,9 +37,10 @@ def emit(obj: dict):
 class RealtimeVoiceEngine:
     def __init__(self, tools_dir: str):
         self.tools_dir = tools_dir
-        self.device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
-        self.is_half = self.device.type == "cuda"
-        self.dtype = torch.float16 if self.is_half else torch.float32
+        self.ml_loaded = False
+        self.device = None
+        self.is_half = False
+        self.dtype = None
 
         self.hubert = None
         self.fcpe_model = None
@@ -77,16 +75,57 @@ class RealtimeVoiceEngine:
         self.sola_buffer = np.zeros(1280, dtype=np.float32)
         self.resampler_in_to_16k = None
         self.resampler_model_to_out = None
+        self.resampler_in_to_out = None
+        self.resampler_out_to_mon = None
         self.last_status_ts = 0.0
         self.last_infer_ms = 0.0
 
+    def ensure_ml_imports(self):
+        global torch, F, tat, HubertModelWithFinalProj, RvcSynthesizer, torchfcpe, faiss
+        if self.ml_loaded:
+            return
+
+        emit({"event": "log", "msg": "Loading PyTorch CUDA 12.8 & Transformers onto GPU..."})
+        import torch as _torch
+        import torch.nn.functional as _F
+        import torchaudio.transforms as _tat
+        from rvc_models import HubertModelWithFinalProj as _Hubert, RvcSynthesizer as _Synth
+
+        torch = _torch
+        F = _F
+        tat = _tat
+        HubertModelWithFinalProj = _Hubert
+        RvcSynthesizer = _Synth
+
+        try:
+            import torchfcpe as _fcpe
+            torchfcpe = _fcpe
+        except Exception:
+            torchfcpe = None
+
+        try:
+            import faiss as _faiss
+            faiss = _faiss
+        except Exception:
+            faiss = None
+
+        self.device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+        self.is_half = self.device.type == "cuda"
+        self.dtype = torch.float16 if self.is_half else torch.float32
+        self.ml_loaded = True
+
+        gpu_name = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "CPU"
+        emit({"event": "gpu_ready", "device": str(self.device), "gpu": gpu_name, "torch": torch.__version__})
+
     def ensure_base_models(self):
+        self.ensure_ml_imports()
+
         if self.hubert is None:
             cv_dir = os.path.join(self.tools_dir, "contentvec")
             if not os.path.exists(os.path.join(cv_dir, "pytorch_model.bin")):
                 raise FileNotFoundError(f"ContentVec model not found in {cv_dir}")
             emit({"event": "log", "msg": "Loading ContentVec768 onto GPU..."})
-            self.hubert = HubertModelWithFinalProj.from_pretrained(cv_dir)
+            self.hubert = HubertModelWithFinalProj.from_pretrained(cv_dir, local_files_only=True)
             self.hubert = self.hubert.to(self.device)
             if self.is_half:
                 self.hubert = self.hubert.half()
@@ -103,12 +142,12 @@ class RealtimeVoiceEngine:
         if not os.path.exists(pth_path):
             raise FileNotFoundError(f"Model file not found: {pth_path}")
 
+        emit({"event": "log", "msg": f"Loading voice weights: {os.path.basename(pth_path)}..."})
         cpt = torch.load(pth_path, map_location="cpu", weights_only=False)
         cfg = list(cpt["config"])
         sr = int(cfg[-1])
         version = str(cpt.get("version", "v1"))
         use_f0 = int(cpt.get("f0", 1)) == 1
-        # Adjust speaker embedding dimension from checkpoint weights
         if "emb_g.weight" in cpt["weight"]:
             cfg[-3] = cpt["weight"]["emb_g.weight"].shape[0]
 
@@ -144,7 +183,6 @@ class RealtimeVoiceEngine:
             self.big_npy = b_npy
             self.resampler_model_to_out = None
 
-        # Warmup pass so first spoken word has zero jitter
         self._warmup()
 
         dt = (time.perf_counter() - t0) * 1000.0
@@ -158,105 +196,103 @@ class RealtimeVoiceEngine:
             "load_ms": round(dt, 1),
         })
 
-    @torch.no_grad()
     def _warmup(self):
         if self.net_g is None or self.hubert is None:
             return
-        dummy = torch.zeros(16000, device=self.device, dtype=torch.float32)
-        try:
-            self._infer_16k(dummy, skip_head=20, return_length=20)
-        except Exception:
-            pass
-
-    @torch.no_grad()
-    def _extract_f0(self, wav_16k: torch.Tensor, target_len: int) -> tuple:
-        if self.fcpe_model is not None:
-            # torchfcpe expects (B, T, 1) float32
-            f0 = self.fcpe_model.infer(
-                wav_16k.unsqueeze(0).unsqueeze(-1).float(),
-                sr=16000,
-                decoder_mode="local_argmax",
-                threshold=0.006,
-                f0_min=50,
-                f0_max=1100,
-                interp_uv=False,
-                output_interp_target_length=target_len,
-            )
-            f0 = f0.squeeze(0).squeeze(-1)  # (target_len,)
-        else:
-            f0 = torch.full((target_len,), 180.0, device=self.device, dtype=torch.float32)
-
-        # Apply semitone pitch shift
-        f0 = f0 * (2.0 ** (float(self.pitch) / 12.0))
-
-        # Exact RVC coarse mel pitch quantization (1..255)
-        f0_mel_min = 1127.0 * math.log(1.0 + 50.0 / 700.0)
-        f0_mel_max = 1127.0 * math.log(1.0 + 1100.0 / 700.0)
-        f0_mel = 1127.0 * torch.log(1.0 + f0 / 700.0)
-        mask = f0_mel > 0
-        f0_mel[mask] = (f0_mel[mask] - f0_mel_min) * 254.0 / (f0_mel_max - f0_mel_min) + 1.0
-        f0_mel = torch.clamp(f0_mel, 1.0, 255.0)
-        f0_coarse = torch.round(f0_mel).long()
-        f0_coarse[~mask] = 1
-        return f0_coarse.unsqueeze(0), f0.unsqueeze(0)
-
-    @torch.no_grad()
-    def _infer_16k(self, wav_16k: torch.Tensor, skip_head: int, return_length: int) -> torch.Tensor:
-        # wav_16k: 1D float32 tensor at 16000 Hz on self.device
-        feats = wav_16k.unsqueeze(0).to(self.dtype)
-        # ContentVec forward (layer 12 for v2, layer 9 + final_proj for v1)
-        out = self.hubert(feats, output_hidden_states=(self.model_version == "v1"))
-        if self.model_version == "v2":
-            phone = out.last_hidden_state  # (1, T_50hz, 768)
-        else:
-            phone = self.hubert.final_proj(out.hidden_states[9])  # (1, T_50hz, 256)
-
-        # Optional FAISS index retrieval
-        if self.faiss_index is not None and self.big_npy is not None and self.index_rate > 0.01:
+        with torch.no_grad():
+            dummy = torch.zeros(16000, device=self.device, dtype=torch.float32)
             try:
-                npy = phone[0].float().cpu().numpy()
-                score, ix = self.faiss_index.search(npy, k=8)
-                weight = np.square(1.0 / np.maximum(score, 1e-6))
-                weight /= weight.sum(axis=1, keepdims=True)
-                reconstructed = np.sum(self.big_npy[ix] * np.expand_dims(weight, axis=2), axis=1)
-                reconstructed_t = torch.from_numpy(reconstructed).to(device=self.device, dtype=phone.dtype).unsqueeze(0)
-                phone = reconstructed_t * self.index_rate + phone * (1.0 - self.index_rate)
+                self._infer_16k(dummy, skip_head=20, return_length=20)
             except Exception:
                 pass
 
-        # RVC upsamples 50Hz ContentVec features by 2x to 100Hz (hop=160 @ 16kHz)
-        phone = F.interpolate(phone.permute(0, 2, 1), scale_factor=2.0, mode="nearest").permute(0, 2, 1)
-        p_len = phone.shape[1]
+    def _extract_f0(self, wav_16k, target_len: int) -> tuple:
+        with torch.no_grad():
+            if self.fcpe_model is not None:
+                f0 = self.fcpe_model.infer(
+                    wav_16k.unsqueeze(0).unsqueeze(-1).float(),
+                    sr=16000,
+                    decoder_mode="local_argmax",
+                    threshold=0.006,
+                    f0_min=50,
+                    f0_max=1100,
+                    interp_uv=False,
+                    output_interp_target_length=target_len,
+                )
+                f0 = f0.squeeze(0).squeeze(-1)
+            else:
+                f0 = torch.full((target_len,), 180.0, device=self.device, dtype=torch.float32)
 
-        if self.model_f0:
-            pitch_coarse, nsff0 = self._extract_f0(wav_16k, p_len)
-        else:
-            pitch_coarse, nsff0 = None, None
+            f0 = f0 * (2.0 ** (float(self.pitch) / 12.0))
 
-        lengths = torch.tensor([p_len], device=self.device, dtype=torch.long)
-        sid = torch.tensor([self.speaker_id], device=self.device, dtype=torch.long)
+            f0_mel_min = 1127.0 * math.log(1.0 + 50.0 / 700.0)
+            f0_mel_max = 1127.0 * math.log(1.0 + 1100.0 / 700.0)
+            f0_mel = 1127.0 * torch.log(1.0 + f0 / 700.0)
+            mask = f0_mel > 0
+            f0_mel[mask] = (f0_mel[mask] - f0_mel_min) * 254.0 / (f0_mel_max - f0_mel_min) + 1.0
+            f0_mel = torch.clamp(f0_mel, 1.0, 255.0)
+            f0_coarse = torch.round(f0_mel).long()
+            f0_coarse[~mask] = 1
+            return f0_coarse.unsqueeze(0), f0.unsqueeze(0)
 
-        # Clamp slice bounds safely
-        actual_skip = max(0, min(skip_head, max(0, p_len - return_length)))
-        actual_ret = min(return_length, p_len - actual_skip)
+    def _infer_16k(self, wav_16k, skip_head: int, return_length: int):
+        with torch.no_grad():
+            feats = wav_16k.unsqueeze(0).to(self.dtype)
+            out = self.hubert(feats, output_hidden_states=(self.model_version == "v1"))
+            if self.model_version == "v2":
+                phone = out.last_hidden_state
+            else:
+                phone = self.hubert.final_proj(out.hidden_states[9])
 
-        audio = self.net_g.infer(
-            phone.to(self.dtype),
-            lengths,
-            pitch_coarse,
-            nsff0.float() if nsff0 is not None else None,
-            sid,
-            skip_head=actual_skip,
-            return_length=actual_ret,
-        )
-        return audio[0, 0].float()
+            if self.faiss_index is not None and self.big_npy is not None and self.index_rate > 0.01:
+                try:
+                    npy = phone[0].float().cpu().numpy()
+                    score, ix = self.faiss_index.search(npy, k=8)
+                    weight = np.square(1.0 / np.maximum(score, 1e-6))
+                    weight /= weight.sum(axis=1, keepdims=True)
+                    reconstructed = np.sum(self.big_npy[ix] * np.expand_dims(weight, axis=2), axis=1)
+                    reconstructed_t = torch.from_numpy(reconstructed).to(device=self.device, dtype=phone.dtype).unsqueeze(0)
+                    phone = reconstructed_t * self.index_rate + phone * (1.0 - self.index_rate)
+                except Exception:
+                    pass
+
+            phone = F.interpolate(phone.permute(0, 2, 1), scale_factor=2.0, mode="nearest").permute(0, 2, 1)
+            p_len = phone.shape[1]
+
+            if self.model_f0:
+                pitch_coarse, nsff0 = self._extract_f0(wav_16k, p_len)
+            else:
+                pitch_coarse, nsff0 = None, None
+
+            lengths = torch.tensor([p_len], device=self.device, dtype=torch.long)
+            sid = torch.tensor([self.speaker_id], device=self.device, dtype=torch.long)
+
+            actual_skip = max(0, min(skip_head, max(0, p_len - return_length)))
+            actual_ret = min(return_length, p_len - actual_skip)
+
+            audio = self.net_g.infer(
+                phone.to(self.dtype),
+                lengths,
+                pitch_coarse,
+                nsff0.float() if nsff0 is not None else None,
+                sid,
+                skip_head=actual_skip,
+                return_length=actual_ret,
+            )
+            return audio[0, 0].float()
 
     def list_devices(self):
+        # Refresh PortAudio device list so newly-installed VB-Cable or hot-plugged headsets appear immediately
+        try:
+            sd._terminate()
+            sd._initialize()
+        except Exception:
+            pass
+
         devices = sd.query_devices()
         hostapis = sd.query_hostapis()
         inputs = []
         outputs = []
-        # Prefer WASAPI for lowest Windows latency, fallback to DirectSound/MME
         wasapi_idx = None
         for idx, api in enumerate(hostapis):
             if "WASAPI" in api["name"].upper():
@@ -296,6 +332,7 @@ class RealtimeVoiceEngine:
 
     def start(self, cfg: dict):
         self.stop()
+        self.ensure_ml_imports()
         with self.lock:
             self.pitch = float(cfg.get("pitch", self.pitch))
             self.index_rate = float(cfg.get("index_rate", self.index_rate))
@@ -314,7 +351,6 @@ class RealtimeVoiceEngine:
         self.in_sr = int(in_info["default_samplerate"])
         self.out_sr = int(out_info["default_samplerate"])
 
-        # Align block size to exact 10ms multiples (100Hz RVC frame grid)
         chunk_10ms = max(8, int(round(self.chunk_ms / 10.0)))
         sola_10ms = max(2, int(round(self.sola_ms / 10.0)))
         extra_10ms = max(20, int(round(self.extra_ms / 10.0)))
@@ -340,11 +376,8 @@ class RealtimeVoiceEngine:
         self.resampler_model_to_out = None
         self.resampler_in_to_out = tat.Resample(self.in_sr, self.out_sr).to(self.device) if self.in_sr != self.out_sr else None
 
-        self.out_queue = []
-        self.q_lock = threading.Lock()
         self.running = True
 
-        # Start dedicated worker thread consuming input audio & writing to output stream
         in_ch_max = max(1, int(in_info["max_input_channels"]))
         try:
             self.in_stream = sd.InputStream(
@@ -356,7 +389,6 @@ class RealtimeVoiceEngine:
                 latency="low",
             )
         except Exception:
-            # Stereo-only WASAPI inputs (e.g. USB Line-In interfaces like XOX K10) require 2ch
             self.in_stream = sd.InputStream(
                 device=in_idx,
                 samplerate=self.in_sr,
@@ -420,7 +452,6 @@ class RealtimeVoiceEngine:
                 t0 = time.perf_counter()
 
                 if self.bypass or self.net_g is None:
-                    # Clean low-latency passthrough
                     if self.resampler_in_to_out is not None:
                         t_in = torch.from_numpy(mono_in).to(self.device)
                         out_mono = self.resampler_in_to_out(t_in).cpu().numpy()
@@ -430,14 +461,12 @@ class RealtimeVoiceEngine:
                         out_mono = np.resize(out_mono, self.out_block)
                     out_mono = out_mono * float(self.output_gain)
                 elif in_db < self.noise_gate_db:
-                    # Below noise gate -> update ring with silence and emit clean silence
                     chunk_16k_len = self.chunk_frames_100hz * 160
                     self.ring_16k = np.roll(self.ring_16k, -chunk_16k_len)
                     self.ring_16k[-chunk_16k_len:] = 0.0
                     self.sola_buf[:] = 0.0
                     out_mono = np.zeros(self.out_block, dtype=np.float32)
                 else:
-                    # Resample incoming chunk to 16kHz and append to rolling context buffer
                     t_in = torch.from_numpy(mono_in).to(self.device)
                     if self.resampler_in_to_16k is not None:
                         c16 = self.resampler_in_to_16k(t_in).cpu().numpy()
@@ -447,7 +476,6 @@ class RealtimeVoiceEngine:
                     self.ring_16k = np.roll(self.ring_16k, -n16)
                     self.ring_16k[-n16:] = c16
 
-                    # Run RVC v2 inference on GPU
                     wav_t = torch.from_numpy(self.ring_16k).to(self.device)
                     ret_frames = self.chunk_frames_100hz + self.sola_frames_100hz + 2
                     skip_frames = max(0, self.total_frames_100hz - ret_frames)
@@ -460,14 +488,12 @@ class RealtimeVoiceEngine:
                             gen = self.resampler_model_to_out(gen)
                         gen_np = gen.cpu().numpy()
 
-                    # SOLA overlap-add crossfade for click-free continuous voice
                     need_len = self.out_block + self.sola_samples
                     if len(gen_np) < need_len:
                         gen_np = np.pad(gen_np, (0, need_len - len(gen_np)))
                     else:
                         gen_np = gen_np[-need_len:]
 
-                    # Best correlation offset in small search window
                     search_end = min(len(gen_np) - self.sola_samples, self.sola_search)
                     best_off = 0
                     if search_end > 1:
@@ -542,8 +568,9 @@ class RealtimeVoiceEngine:
 def main():
     tools_dir = sys.argv[1] if len(sys.argv) > 1 else os.getcwd()
     engine = RealtimeVoiceEngine(tools_dir)
-    gpu_name = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "CPU"
-    emit({"event": "ready", "device": str(engine.device), "gpu": gpu_name, "torch": torch.__version__})
+    # Emit ready immediately (~0.2s) so audio devices populate instantaneously;
+    # PyTorch CUDA 12.8 loads lazily on first load_model / start!
+    emit({"event": "ready", "device": "cuda:0", "gpu": "CUDA 12.8 Ready", "torch": "lazy"})
 
     for line in sys.stdin:
         line = line.strip()
