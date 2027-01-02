@@ -58,6 +58,14 @@ public partial class VoiceAiView : System.Windows.Controls.UserControl
         }
     }
 
+    private void SetStatus(string text, bool isWarning = false)
+    {
+        ActionStatusText.Text = text;
+        ActionStatusText.Foreground = isWarning
+            ? new SolidColorBrush(System.Windows.Media.Color.FromRgb(245, 158, 11))
+            : (System.Windows.Media.Brush)FindResource("StatusOkBrush");
+    }
+
     public async void OnViewActivated()
     {
         RefreshModelsList();
@@ -65,7 +73,22 @@ public partial class VoiceAiView : System.Windows.Controls.UserControl
         if (!_devicesLoadedOnce && App.Engine.VoiceAi.IsEngineReady())
         {
             _devicesLoadedOnce = true;
-            await App.Engine.VoiceAi.RefreshDevicesAsync();
+            bool vi = App.Engine.Settings.Language == AppLanguage.Vietnamese;
+            SetStatus(vi
+                ? "Đang khởi động GPU Server (PyTorch CUDA 12.8) và quét thiết bị âm thanh..."
+                : "Starting GPU Server (PyTorch CUDA 12.8) and scanning audio devices...");
+            bool ok = await App.Engine.VoiceAi.RefreshDevicesAsync();
+            if (ok)
+            {
+                PopulateDevicesCombos();
+                SetStatus(vi ? "✓ GPU Server sẵn sàng! Chọn giọng & Micro rồi bấm Bật Giọng AI." : "✓ GPU Server ready! Pick your voice & mic, then click Start Voice AI.");
+            }
+            else
+            {
+                _devicesLoadedOnce = false;
+                SetStatus($"⚠ {App.Engine.VoiceAi.LastError}", isWarning: true);
+            }
+            RefreshState();
         }
     }
 
@@ -132,10 +155,12 @@ public partial class VoiceAiView : System.Windows.Controls.UserControl
             if (inIdx < 0 && mgr.InputDevices.Count > 0) inIdx = 0;
             InputDeviceCombo.SelectedIndex = inIdx;
 
-            // Output: match saved name, or auto-pick VB-Cable Input!
+            // Output: match saved name, or auto-pick exact "CABLE Input (VB-Audio Virtual Cable)" (avoid "CABLE In 16ch")
             int outIdx = mgr.OutputDevices.FindIndex(d => string.Equals(d.Name, cfg.OutputDeviceName, StringComparison.OrdinalIgnoreCase));
             if (outIdx < 0)
-                outIdx = mgr.OutputDevices.FindIndex(d => d.Name.Contains("CABLE Input", StringComparison.OrdinalIgnoreCase) || d.Name.Contains("VB-Audio", StringComparison.OrdinalIgnoreCase));
+                outIdx = mgr.OutputDevices.FindIndex(d => d.Name.Contains("CABLE Input", StringComparison.OrdinalIgnoreCase));
+            if (outIdx < 0)
+                outIdx = mgr.OutputDevices.FindIndex(d => d.Name.Contains("VB-Audio", StringComparison.OrdinalIgnoreCase));
             if (outIdx < 0 && mgr.OutputDevices.Count > 0) outIdx = 0;
             OutputDeviceCombo.SelectedIndex = outIdx;
 
@@ -291,13 +316,26 @@ public partial class VoiceAiView : System.Windows.Controls.UserControl
         var pctProg = new Progress<int>(p => InstallProgressBar.Value = p);
 
         var (ok, msg) = await App.Engine.VoiceAi.InstallEngineAsync(statusProg, pctProg);
-        ActionStatusText.Text = ok ? $"✓ {msg}" : $"⚠ {msg}";
+        SetStatus(ok ? $"✓ {msg}" : $"⚠ {msg}", isWarning: !ok);
 
         RefreshModelsList();
         if (ok)
         {
             _devicesLoadedOnce = true;
-            await App.Engine.VoiceAi.RefreshDevicesAsync();
+            SetStatus(vi
+                ? "✓ Đã cài xong! Đang khởi động PyTorch CUDA 12.8 lên RTX 5060 Ti (lần đầu mất ~20-40 giây)..."
+                : "✓ Installed! Warming up PyTorch CUDA 12.8 on GPU (first load takes ~20-40s)...");
+            bool devOk = await App.Engine.VoiceAi.RefreshDevicesAsync();
+            if (devOk)
+            {
+                PopulateDevicesCombos();
+                SetStatus(vi ? "✓ Sẵn sàng 100%! Bấm Bật Giọng AI để dùng ngay." : "✓ 100% Ready! Click Start Voice AI to begin.");
+            }
+            else
+            {
+                _devicesLoadedOnce = false;
+                SetStatus($"⚠ {App.Engine.VoiceAi.LastError}", isWarning: true);
+            }
         }
         RefreshState();
     }
@@ -388,7 +426,7 @@ public partial class VoiceAiView : System.Windows.Controls.UserControl
         try
         {
             var (ok, msg) = await App.Engine.VoiceAi.LoadModelAsync(m.PthPath, m.IndexPath);
-            ActionStatusText.Text = ok ? $"✓ {msg}" : $"⚠ {msg}";
+            SetStatus(ok ? $"✓ {msg}" : $"⚠ {msg}", isWarning: !ok);
         }
         finally
         {
@@ -443,7 +481,7 @@ public partial class VoiceAiView : System.Windows.Controls.UserControl
         try
         {
             var (ok, msg) = await mgr.StartStreamingAsync(App.Engine.Settings.VoiceAi, inDev.Index, outDev.Index, monIdx);
-            ActionStatusText.Text = ok ? $"✓ {msg}" : $"⚠ {msg}";
+            SetStatus(ok ? $"✓ {msg}" : $"⚠ {msg}", isWarning: !ok);
         }
         finally
         {

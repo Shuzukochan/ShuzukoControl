@@ -224,7 +224,7 @@
     <sys:String x:Key="VoiceSub">Natural real-time male-to-female AI voice conversion on RTX 5060 Ti (CUDA 12.8) • Built for CS2 &amp; Discord</sys:String>
     <sys:String x:Key="VoiceBtnBypassFemale">🎀 Mode: Female AI</sys:String>
     <sys:String x:Key="VoiceBtnStart">Start Voice AI</sys:String>
-    <sys:String x:Key="VoiceSecSetup">1. External AI Engine &amp; Virtual Mic (One-Time Download)</sys:String>
+    <sys:String x:Key="VoiceSecSetup">1. AI Engine &amp; Virtual Mic</sys:String>
     <sys:String x:Key="VoiceDescSetup">Downloads standalone Python 3.11 + PyTorch CUDA 12.8 + ContentVec768 into %APPDATA% like GoodbyeDPI so the installer stays lightweight.</sys:String>
     <sys:String x:Key="VoiceBtnInstallEngine">Install AI Engine (RTX 5060 Ti CUDA 12.8)</sys:String>
     <sys:String x:Key="VoiceBtnInstallVbCable">Install VB-Cable Virtual Mic</sys:String>

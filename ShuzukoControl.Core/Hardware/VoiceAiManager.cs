@@ -68,6 +68,7 @@ public sealed class VoiceAiManager : IDisposable
     private readonly object _lock = new();
     private readonly Queue<string> _logs = new();
     private Process? _serverProc;
+    private Task<bool>? _startingTask;
     private TaskCompletionSource<bool>? _readyTcs;
     private TaskCompletionSource<bool>? _modelLoadedTcs;
     private TaskCompletionSource<bool>? _devicesTcs;
@@ -530,11 +531,25 @@ public sealed class VoiceAiManager : IDisposable
         }
     }
 
-    public async Task<bool> EnsureServerRunningAsync(int timeoutMs = 25000)
+    public Task<bool> EnsureServerRunningAsync(int timeoutMs = 120000)
     {
         if (IsServerRunning && Stats.ServerReady)
-            return true;
+            return Task.FromResult(true);
 
+        lock (_lock)
+        {
+            if (IsServerRunning && Stats.ServerReady)
+                return Task.FromResult(true);
+            if (_startingTask != null && !_startingTask.IsCompleted)
+                return _startingTask;
+
+            _startingTask = StartServerCoreAsync(timeoutMs);
+            return _startingTask;
+        }
+    }
+
+    private async Task<bool> StartServerCoreAsync(int timeoutMs)
+    {
         if (!IsEngineReady())
         {
             LastError = "AI Engine is not installed yet.";
@@ -598,9 +613,14 @@ public sealed class VoiceAiManager : IDisposable
             _serverProc = p;
         }
 
-        AppendLog("Starting RVC v2 GPU server...");
+        AppendLog("Starting RVC v2 GPU server (PyTorch CUDA 12.8 — first cold load may take 20-60s)...");
         var completed = await Task.WhenAny(readyTcs.Task, Task.Delay(timeoutMs));
-        return completed == readyTcs.Task && readyTcs.Task.Result;
+        if (completed == readyTcs.Task && readyTcs.Task.Result)
+            return true;
+
+        LastError = "Timed out waiting for PyTorch CUDA GPU server to initialize.";
+        AppendLog(LastError);
+        return false;
     }
 
     private void SendCommand(object payload)
@@ -648,7 +668,7 @@ public sealed class VoiceAiManager : IDisposable
         AppendLog($"Loading voice model: {Path.GetFileName(pthPath)}...");
         SendCommand(new { cmd = "load_model", pth = pthPath, index = indexPath ?? string.Empty });
 
-        var done = await Task.WhenAny(tcs.Task, Task.Delay(60000));
+        var done = await Task.WhenAny(tcs.Task, Task.Delay(120000));
         if (done == tcs.Task && tcs.Task.Result)
             return (true, $"Loaded {Path.GetFileNameWithoutExtension(pthPath)} onto {Stats.GpuName}!");
 

@@ -224,7 +224,7 @@
     <sys:String x:Key="VoiceSub">Đổi giọng nam sang nữ cực tự nhiên theo thời gian thực trên RTX 5060 Ti (CUDA 12.8) • Dùng trực tiếp cho CS2 &amp; Discord</sys:String>
     <sys:String x:Key="VoiceBtnBypassFemale">🎀 Đang dùng: Giọng nữ AI</sys:String>
     <sys:String x:Key="VoiceBtnStart">Bật Giọng AI</sys:String>
-    <sys:String x:Key="VoiceSecSetup">1. Cài đặt AI Engine &amp; Mic ảo (tải rời 1 lần — giữ bộ cài nhẹ)</sys:String>
+    <sys:String x:Key="VoiceSecSetup">1. Cài đặt AI Engine &amp; Mic ảo</sys:String>
     <sys:String x:Key="VoiceDescSetup">Tải riêng Python 3.11 + PyTorch CUDA 12.8 + ContentVec768 vào %APPDATA% giống GoodbyeDPI, không làm nặng file cài đặt Shuzuko Control.</sys:String>
     <sys:String x:Key="VoiceBtnInstallEngine">Cài đặt AI Engine (RTX 5060 Ti CUDA 12.8)</sys:String>
     <sys:String x:Key="VoiceBtnInstallVbCable">Cài Mic ảo VB-Cable</sys:String>
