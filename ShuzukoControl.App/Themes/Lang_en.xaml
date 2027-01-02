@@ -242,9 +242,9 @@
     <sys:String x:Key="VoiceTipCs2Discord">CS2 &amp; Discord Tip: Set your Microphone in CS2 / Discord Voice Settings to "CABLE Output (VB-Audio Virtual Cable)" so teammates hear your AI voice!</sys:String>
     <sys:String x:Key="VoiceSecTuning">4. Live Voice Tuning (Zero-Restart Real-Time Controls)</sys:String>
     <sys:String x:Key="VoiceLblPitchPresets">Quick Pitch Presets</sys:String>
-    <sys:String x:Key="VoicePresetMaleToFemale">Male → Female (+12)</sys:String>
-    <sys:String x:Key="VoicePresetSoftFemale">Soft Female (+10)</sys:String>
-    <sys:String x:Key="VoicePresetAnime">Anime (+14)</sys:String>
+    <sys:String x:Key="VoicePresetSoftFemale">Natural Female (+9)</sys:String>
+    <sys:String x:Key="VoicePresetMaleToFemale">Bright Female (+11)</sys:String>
+    <sys:String x:Key="VoicePresetAnime">Anime (+13)</sys:String>
     <sys:String x:Key="VoicePresetOriginal">Original (0)</sys:String>
     <sys:String x:Key="VoiceLblPitch">Pitch Shift (Semitones)</sys:String>
     <sys:String x:Key="VoiceLblIndexRate">Voice Timbre Match (Index Rate)</sys:String>

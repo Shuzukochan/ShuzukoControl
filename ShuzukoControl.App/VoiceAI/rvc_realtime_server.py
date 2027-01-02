@@ -60,14 +60,16 @@ class RealtimeVoiceEngine:
         self.big_npy = None
 
         # Live runtime parameters (thread-safe updates without restarting audio)
-        self.pitch = 12.0           # +12 semitones = Male -> Female
-        self.index_rate = 0.35
+        self.pitch = 9.0            # +9..+10 semitones sounds far more natural in Vietnamese than +12
+        self.index_rate = 0.50
         self.noise_gate_db = -45.0
         self.output_gain = 1.0
         self.bypass = False
         self.chunk_ms = 160
-        self.extra_ms = 640
-        self.sola_ms = 32
+        self.extra_ms = 1100
+        self.sola_ms = 40
+        self.protect = 0.33
+        self.rms_mix_rate = 0.25
         self.speaker_id = 0
 
         self.running = False
@@ -228,6 +230,13 @@ class RealtimeVoiceEngine:
                     output_interp_target_length=target_len,
                 )
                 f0 = f0.squeeze(0).squeeze(-1)
+                # 3-frame median smoothing on voiced frames to eliminate robotic pitch chirps on Vietnamese tones
+                if f0.numel() >= 3:
+                    f0_pad = F.pad(f0.unsqueeze(0).unsqueeze(0), (1, 1), mode="replicate").squeeze(0).squeeze(0)
+                    stacked = torch.stack([f0_pad[:-2], f0_pad[1:-1], f0_pad[2:]], dim=0)
+                    med = stacked.median(dim=0).values
+                    voiced = f0 > 1.0
+                    f0 = torch.where(voiced & (med > 1.0), med, f0)
             else:
                 f0 = torch.full((target_len,), 180.0, device=self.device, dtype=torch.float32)
 
@@ -252,6 +261,7 @@ class RealtimeVoiceEngine:
             else:
                 phone = self.hubert.final_proj(out.hidden_states[9])
 
+            phone_orig = phone
             if self.faiss_index is not None and self.big_npy is not None and self.index_rate > 0.01:
                 try:
                     npy = phone[0].float().cpu().numpy()
@@ -265,10 +275,15 @@ class RealtimeVoiceEngine:
                     pass
 
             phone = F.interpolate(phone.permute(0, 2, 1), scale_factor=2.0, mode="nearest").permute(0, 2, 1)
+            phone_orig_up = F.interpolate(phone_orig.permute(0, 2, 1), scale_factor=2.0, mode="nearest").permute(0, 2, 1)
             p_len = phone.shape[1]
 
             if self.model_f0:
                 pitch_coarse, nsff0 = self._extract_f0(wav_16k, p_len)
+                # Voiceless consonant protection (preserves crisp s/x/t/ch/kh in Vietnamese)
+                if self.protect < 0.5 and phone_orig_up.shape == phone.shape:
+                    uv_mask = (nsff0 < 1.0).unsqueeze(-1).to(phone.dtype)
+                    phone = phone * (1.0 - uv_mask * (1.0 - self.protect)) + phone_orig_up * (uv_mask * (1.0 - self.protect))
             else:
                 pitch_coarse, nsff0 = None, None
 
@@ -366,15 +381,18 @@ class RealtimeVoiceEngine:
         self.chunk_frames_100hz = chunk_10ms
         self.sola_frames_100hz = sola_10ms
         self.extra_frames_100hz = extra_10ms
-        self.total_frames_100hz = extra_10ms + chunk_10ms + sola_10ms + 4
+        self.tail_frames_100hz = 4
+        self.total_frames_100hz = extra_10ms + chunk_10ms + sola_10ms + self.tail_frames_100hz + 4
 
         self.in_block = int(round(self.in_sr * chunk_10ms / 100.0))
         self.out_block = int(round(self.out_sr * chunk_10ms / 100.0))
         self.sola_samples = int(round(self.out_sr * sola_10ms / 100.0))
-        self.sola_search = int(round(self.out_sr * 0.012))
+        self.sola_search = int(round(self.out_sr * 0.015))
+        self.tail_samples_out = int(round(self.out_sr * self.tail_frames_100hz / 100.0))
 
-        self.ring_16k_len = self.total_frames_100hz * 160
-        self.ring_16k = np.zeros(self.ring_16k_len, dtype=np.float32)
+        # Keep rolling ring buffer in native input sample rate -> ZERO chunk-boundary resampling clicks!
+        self.ring_in_len = int(round(self.in_sr * self.total_frames_100hz / 100.0))
+        self.ring_in = np.zeros(self.ring_in_len, dtype=np.float32)
         self.sola_buf = np.zeros(self.sola_samples, dtype=np.float32)
 
         self.fade_in = np.sin(0.5 * np.pi * np.linspace(0.0, 1.0, self.sola_samples, dtype=np.float32)) ** 2
@@ -469,23 +487,23 @@ class RealtimeVoiceEngine:
                         out_mono = np.resize(out_mono, self.out_block)
                     out_mono = out_mono * float(self.output_gain)
                 elif in_db < self.noise_gate_db:
-                    chunk_16k_len = self.chunk_frames_100hz * 160
-                    self.ring_16k = np.roll(self.ring_16k, -chunk_16k_len)
-                    self.ring_16k[-chunk_16k_len:] = 0.0
+                    self.ring_in = np.roll(self.ring_in, -len(mono_in))
+                    self.ring_in[-len(mono_in):] = 0.0
                     self.sola_buf[:] = 0.0
                     out_mono = np.zeros(self.out_block, dtype=np.float32)
                 else:
-                    t_in = torch.from_numpy(mono_in).to(self.device)
-                    if self.resampler_in_to_16k is not None:
-                        c16 = self.resampler_in_to_16k(t_in).cpu().numpy()
-                    else:
-                        c16 = mono_in
-                    n16 = len(c16)
-                    self.ring_16k = np.roll(self.ring_16k, -n16)
-                    self.ring_16k[-n16:] = c16
+                    # Append raw contiguous mic samples & resample entire window cleanly in 1 GPU pass
+                    self.ring_in = np.roll(self.ring_in, -len(mono_in))
+                    self.ring_in[-len(mono_in):] = mono_in
 
-                    wav_t = torch.from_numpy(self.ring_16k).to(self.device)
-                    ret_frames = self.chunk_frames_100hz + self.sola_frames_100hz + 2
+                    ring_t = torch.from_numpy(self.ring_in).to(self.device)
+                    if self.resampler_in_to_16k is not None:
+                        wav_t = self.resampler_in_to_16k(ring_t)
+                    else:
+                        wav_t = ring_t
+
+                    # Include right-edge tail margin to prevent HiFiGAN/ContentVec edge distortion
+                    ret_frames = self.chunk_frames_100hz + self.sola_frames_100hz + self.tail_frames_100hz + 2
                     skip_frames = max(0, self.total_frames_100hz - ret_frames)
 
                     with self.lock:
@@ -496,20 +514,26 @@ class RealtimeVoiceEngine:
                             gen = self.resampler_model_to_out(gen)
                         gen_np = gen.cpu().numpy()
 
-                    need_len = self.out_block + self.sola_samples
+                    # Discard right-edge unstable tail, keep clean core + SOLA search window
+                    need_len = self.out_block + self.sola_samples + self.sola_search
+                    if self.tail_samples_out > 0 and len(gen_np) > need_len + self.tail_samples_out:
+                        gen_np = gen_np[:-self.tail_samples_out]
                     if len(gen_np) < need_len:
                         gen_np = np.pad(gen_np, (0, need_len - len(gen_np)))
                     else:
                         gen_np = gen_np[-need_len:]
 
+                    # Normalized SOLA cross-correlation (phase-locked overlap-add, eliminates metallic choppiness!)
                     search_end = min(len(gen_np) - self.sola_samples, self.sola_search)
                     best_off = 0
-                    if search_end > 1:
+                    sb = self.sola_buf
+                    sb_norm = float(np.sqrt(np.dot(sb, sb)) + 1e-8)
+                    if search_end > 1 and sb_norm > 1e-5:
                         best_corr = -1e18
-                        sb = self.sola_buf
                         for off in range(0, search_end, 2):
                             seg = gen_np[off:off + self.sola_samples]
-                            corr = float(np.dot(seg, sb))
+                            seg_norm = float(np.sqrt(np.dot(seg, seg)) + 1e-8)
+                            corr = float(np.dot(seg, sb)) / (seg_norm * sb_norm)
                             if corr > best_corr:
                                 best_corr = corr
                                 best_off = off
@@ -523,6 +547,15 @@ class RealtimeVoiceEngine:
                         out_mono[:self.sola_samples] * self.fade_in + self.sola_buf * self.fade_out
                     )
                     self.sola_buf = aligned[self.out_block:self.out_block + self.sola_samples].copy()
+
+                    # Gentle RMS envelope matching so whispers & normal speech keep natural dynamics
+                    if self.rms_mix_rate > 0.0:
+                        gen_rms = float(np.sqrt(np.mean(out_mono ** 2) + 1e-12))
+                        if gen_rms > 1e-5:
+                            target_rms = (rms ** self.rms_mix_rate) * (gen_rms ** (1.0 - self.rms_mix_rate))
+                            scale = min(2.2, max(0.35, target_rms / gen_rms))
+                            out_mono = out_mono * scale
+
                     out_mono = np.clip(out_mono * float(self.output_gain), -0.98, 0.98)
 
                 infer_ms = (time.perf_counter() - t0) * 1000.0

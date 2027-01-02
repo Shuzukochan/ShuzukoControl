@@ -551,10 +551,10 @@ class RvcSynthesizer(nn.Module):
         self.flow.remove_weight_norm()
 
     @torch.no_grad()
-    def infer(self, phone, phone_lengths, pitch, nsff0, sid, skip_head=0, return_length=None):
+    def infer(self, phone, phone_lengths, pitch, nsff0, sid, skip_head=0, return_length=None, noise_scale=0.33):
         g = self.emb_g(sid).unsqueeze(-1)
         m_p, logs_p, x_mask = self.enc_p(phone, pitch if self.use_f0 else None, phone_lengths)
-        z_p = (m_p + torch.exp(logs_p) * torch.randn_like(m_p) * 0.66666) * x_mask
+        z_p = (m_p + torch.exp(logs_p) * torch.randn_like(m_p) * noise_scale) * x_mask
         z = self.flow(z_p, x_mask, g=g, reverse=True)
         if skip_head > 0 and return_length is not None:
             z = z[:, :, skip_head:skip_head + return_length]

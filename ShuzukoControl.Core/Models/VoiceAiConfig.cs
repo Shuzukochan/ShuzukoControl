@@ -8,11 +8,11 @@ public sealed class VoiceAiConfig
     public string OutputDeviceName { get; set; } = string.Empty;
     public string MonitorDeviceName { get; set; } = string.Empty;
     public bool EnableMonitor { get; set; } = false;
-    public int PitchSemitones { get; set; } = 12;      // +12 = Male -> Female
-    public double IndexRate { get; set; } = 0.35;      // 0.0 .. 1.0
+    public int PitchSemitones { get; set; } = 9;       // +8..+10 = Natural Vietnamese Male -> Female
+    public double IndexRate { get; set; } = 0.50;      // 0.0 .. 1.0
     public int NoiseGateDb { get; set; } = -45;        // -65 .. -15 dB
     public int ChunkMs { get; set; } = 160;            // 120 / 160 / 240 ms
-    public int ExtraMs { get; set; } = 640;            // Context window ms
+    public int ExtraMs { get; set; } = 1100;           // Rich 1.1s context window for smooth Vietnamese tones
     public double OutputGain { get; set; } = 1.0;      // 0.5 .. 2.0
     public bool Bypass { get; set; } = false;          // Quick switch Female <-> Real voice
 }

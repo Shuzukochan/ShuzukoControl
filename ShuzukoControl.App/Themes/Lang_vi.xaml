@@ -242,9 +242,9 @@
     <sys:String x:Key="VoiceTipCs2Discord">Mẹo dùng trong CS2 &amp; Discord: Vào cài đặt Voice của CS2 / Discord và chọn Microphone là "CABLE Output (VB-Audio Virtual Cable)" để đồng đội nghe giọng nữ AI!</sys:String>
     <sys:String x:Key="VoiceSecTuning">4. Tinh chỉnh trực tiếp (kéo là đổi ngay không cần tắt)</sys:String>
     <sys:String x:Key="VoiceLblPitchPresets">Chọn nhanh tông giọng</sys:String>
-    <sys:String x:Key="VoicePresetMaleToFemale">Nam → Nữ (+12)</sys:String>
-    <sys:String x:Key="VoicePresetSoftFemale">Nữ trầm (+10)</sys:String>
-    <sys:String x:Key="VoicePresetAnime">Anime (+14)</sys:String>
+    <sys:String x:Key="VoicePresetSoftFemale">Nữ Việt thật (+9)</sys:String>
+    <sys:String x:Key="VoicePresetMaleToFemale">Nữ trẻ (+11)</sys:String>
+    <sys:String x:Key="VoicePresetAnime">Anime (+13)</sys:String>
     <sys:String x:Key="VoicePresetOriginal">Gốc (0)</sys:String>
     <sys:String x:Key="VoiceLblPitch">Độ cao tông giọng (Pitch — Semitones)</sys:String>
     <sys:String x:Key="VoiceLblIndexRate">Độ giống màu giọng mẫu (Index Rate)</sys:String>

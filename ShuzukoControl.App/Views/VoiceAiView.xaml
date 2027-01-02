@@ -90,9 +90,10 @@
                             <StackPanel>
                                 <TextBlock Text="{DynamicResource VoiceSecStarters}" FontSize="12.5" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,0,0,8"/>
                                 <WrapPanel>
-                                    <Button x:Name="BtnDlFemale1" Content="⬇ Female Natural (55 MB)" Style="{StaticResource GhostButtonStyle}" Padding="9,5" FontSize="11.5" Margin="0,0,6,6" Tag="Female_1" Click="DownloadStarter_Click"/>
+                                    <Button x:Name="BtnDlKurumiVn" Content="⬇ Nữ Việt (Kurumi VN • 53 MB)" Style="{StaticResource AccentButtonStyle}" Padding="10,5" FontSize="11.5" Margin="0,0,6,6" Tag="Kurumi_VN" Click="DownloadStarter_Click"/>
+                                    <Button x:Name="BtnDlGirlfriend" Content="⬇ Girlfriend Soft (+index • 174 MB)" Style="{StaticResource GhostButtonStyle}" Padding="9,5" FontSize="11.5" Margin="0,0,6,6" Tag="Girlfriend" Click="DownloadStarter_Click"/>
                                     <Button x:Name="BtnDlShiroko" Content="⬇ Shiroko Anime (94 MB)" Style="{StaticResource GhostButtonStyle}" Padding="9,5" FontSize="11.5" Margin="0,0,6,6" Tag="Shiroko" Click="DownloadStarter_Click"/>
-                                    <Button x:Name="BtnDlGirlfriend" Content="⬇ Girlfriend Soft (174 MB)" Style="{StaticResource GhostButtonStyle}" Padding="9,5" FontSize="11.5" Margin="0,0,0,6" Tag="Girlfriend" Click="DownloadStarter_Click"/>
+                                    <Button x:Name="BtnDlFemale1" Content="⬇ Female US (55 MB)" Style="{StaticResource GhostButtonStyle}" Padding="9,5" FontSize="11.5" Margin="0,0,0,6" Tag="Female_1" Click="DownloadStarter_Click"/>
                                 </WrapPanel>
                             </StackPanel>
                         </Border>
@@ -124,9 +125,9 @@
                         <!-- Quick Pitch Presets -->
                         <TextBlock Text="{DynamicResource VoiceLblPitchPresets}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
                         <WrapPanel Margin="0,0,0,12">
-                            <Button Content="{DynamicResource VoicePresetMaleToFemale}" Style="{StaticResource GhostButtonStyle}" Padding="10,5" FontSize="11.5" Margin="0,0,6,6" Tag="12" Click="PitchPreset_Click"/>
-                            <Button Content="{DynamicResource VoicePresetSoftFemale}" Style="{StaticResource GhostButtonStyle}" Padding="10,5" FontSize="11.5" Margin="0,0,6,6" Tag="10" Click="PitchPreset_Click"/>
-                            <Button Content="{DynamicResource VoicePresetAnime}" Style="{StaticResource GhostButtonStyle}" Padding="10,5" FontSize="11.5" Margin="0,0,6,6" Tag="14" Click="PitchPreset_Click"/>
+                            <Button Content="{DynamicResource VoicePresetSoftFemale}" Style="{StaticResource GhostButtonStyle}" Padding="10,5" FontSize="11.5" Margin="0,0,6,6" Tag="9" Click="PitchPreset_Click"/>
+                            <Button Content="{DynamicResource VoicePresetMaleToFemale}" Style="{StaticResource GhostButtonStyle}" Padding="10,5" FontSize="11.5" Margin="0,0,6,6" Tag="11" Click="PitchPreset_Click"/>
+                            <Button Content="{DynamicResource VoicePresetAnime}" Style="{StaticResource GhostButtonStyle}" Padding="10,5" FontSize="11.5" Margin="0,0,6,6" Tag="13" Click="PitchPreset_Click"/>
                             <Button Content="{DynamicResource VoicePresetOriginal}" Style="{StaticResource GhostButtonStyle}" Padding="10,5" FontSize="11.5" Margin="0,0,0,6" Tag="0" Click="PitchPreset_Click"/>
                         </WrapPanel>
 

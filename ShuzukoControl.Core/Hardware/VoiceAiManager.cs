@@ -30,11 +30,19 @@ public sealed class VoiceAiManager : IDisposable
     public static readonly IReadOnlyList<StarterVoiceModelInfo> StarterModels = new List<StarterVoiceModelInfo>
     {
         new(
+            "Kurumi_VN",
+            "Kurumi Nữ Việt (RVC VN)",
+            "53 MB",
+            "https://huggingface.co/Uchiha2026/Kurumi-RVC-v2-VietNamese/resolve/main/Kurumi.pth",
+            "Giọng nữ train tiếng Việt chuẩn dấu (Apache-2.0)",
+            "Vietnamese-trained female voice (Apache-2.0)"
+        ),
+        new(
             "Female_1",
             "Female Natural (US)",
             "55 MB",
             "https://huggingface.co/Wismut/RVC_US_Female_1/resolve/main/Female_1.pth",
-            "Giọng nữ tự nhiên, nói chuyện cực thật cho CS2 & Discord",
+            "Giọng nữ tự nhiên, nói chuyện rõ cho CS2 & Discord",
             "Natural female voice, realistic for CS2 & Discord"
         ),
         new(
