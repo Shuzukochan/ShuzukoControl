@@ -30,6 +30,7 @@ public partial class VoiceAiView : System.Windows.Controls.UserControl
         _suppress = true;
         try
         {
+            App.Engine.Settings.VoiceAi ??= new VoiceAiConfig();
             var cfg = App.Engine.Settings.VoiceAi;
             PitchSlider.Value = Math.Clamp(cfg.PitchSemitones, -12, 18);
             IndexRateSlider.Value = Math.Clamp(Math.Round(cfg.IndexRate * 100.0), 0, 100);
@@ -70,6 +71,10 @@ public partial class VoiceAiView : System.Windows.Controls.UserControl
 
     private void UpdateSliderLabels()
     {
+        if (PitchSlider == null || IndexRateSlider == null || NoiseGateSlider == null || GainSlider == null ||
+            PitchValText == null || IndexRateValText == null || NoiseGateValText == null || GainValText == null)
+            return;
+
         int pitch = (int)PitchSlider.Value;
         PitchValText.Text = pitch > 0 ? $"+{pitch} st" : $"{pitch} st";
         IndexRateValText.Text = $"{(int)IndexRateSlider.Value}%";
@@ -464,8 +469,8 @@ public partial class VoiceAiView : System.Windows.Controls.UserControl
 
     private void LiveSlider_Changed(object sender, RoutedPropertyChangedEventArgs<double> e)
     {
-        UpdateSliderLabels();
         if (_suppress) return;
+        UpdateSliderLabels();
         SaveUiToConfig();
         App.Engine.VoiceAi.UpdateLiveParams(App.Engine.Settings.VoiceAi);
     }
